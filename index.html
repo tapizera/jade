@@ -85,6 +85,7 @@
    <section class="panel">
      <h2 style="display:flex;justify-content:space-between;align-items:center">Minhas listas
      <button class="pill" id="roll" type="button" style="font-size:15px">🎡 Roleta</button>
+     <button class="pill" id="edL" type="button" style="font-size:15px;margin-left:8px">✏️ Editar</button>
      </h2>
      
      <form class="cap" id="form">
@@ -93,6 +94,7 @@
        <button class="btn" type="submit">Adicionar</button>
      </form>
      <div id="lists"></div>
+     <div class="edbox" id="listsEd" hidden></div>
      <details class="lst" id="tr">
        <summary><span>🗑️ Lixeira</span><span class="cnt" id="trn">0</span></summary>
        <ul id="trl"></ul>
@@ -104,13 +106,15 @@
 
   <div class="col">
    <section class="panel">
-     <h2>Gavetas</h2>
+     <h2 style="display:flex;justify-content:space-between;align-items:center">Gavetas <button class="pill" id="edG" type="button" style="font-size:15px">✏️</button></h2>
      <div class="grid" id="drawers"></div>
-     <p class="note">Toque para abrir. Nomes, ícones e links em ⚙️ Ajustes.</p>
+     <div class="edbox" id="drawersEd" hidden></div>
+     <p class="note">Toque para abrir. Use o ✏️ para editar nomes, ícones e links.</p>
    </section>
    <section class="panel">
-     <h2>Qual app para quê</h2>
+     <h2 style="display:flex;justify-content:space-between;align-items:center">Qual app para quê <button class="pill" id="edA" type="button" style="font-size:15px">✏️</button></h2>
      <table id="apps"></table>
+     <div class="edbox" id="appsEd" hidden></div>
      <p class="out" id="out"></p>
    </section>
   </div>

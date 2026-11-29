@@ -310,7 +310,7 @@ function renderPanel(){
   CFG.drawers.forEach(function(d){
     var c=mk("div","dr");c.setAttribute("role","link");c.tabIndex=0;
     c.appendChild(mk("b","",(d.e?d.e+" ":"")+d.n));c.appendChild(mk("span","",d.d));
-    function go(){if(d.u)window.open(d.u,"_blank","noopener");else location.hash="ajustes"}
+    function go(){if(d.u)window.open(d.u,"_blank","noopener");else if(!edG)togG()}
     c.onclick=go;c.onkeydown=function(e){if(e.key==="Enter")go()};g.appendChild(c)});
   var t=$("apps");t.textContent="";
   CFG.apps.forEach(function(a){var r=mk("tr");r.appendChild(mk("td","",a.f));var c=mk("td");
@@ -339,14 +339,24 @@ function applyBg(){
 }
 
 /* ajustes */
-function inp(ph,val,cls,fn){var i=mk("input",cls);i.type="text";i.placeholder=ph;i.value=val;i.oninput=function(){fn(i.value)};return i}
+var COMPACT=load("jv.compact",window.innerWidth>=1000);
+function fitAll(){var a=document.querySelectorAll("#set textarea, .edbox textarea");for(var q=0;q<a.length;q++){if(!a[q].offsetParent)continue;a[q].style.height="auto";a[q].style.height=a[q].scrollHeight+"px"}}
+addEventListener("hashchange",fitAll);addEventListener("resize",fitAll);
+function pairUp(s){var rows=[].slice.call(s.querySelectorAll(":scope>.rw"));for(var q=0;q+1<rows.length;q+=2){var c=mk("div","cell");s.insertBefore(c,rows[q]);c.appendChild(rows[q]);c.appendChild(rows[q+1])}}
+function inp(ph,val,cls,fn){
+  if(!COMPACT){var i=mk("input",cls);i.type="text";i.placeholder=ph;i.value=val;i.oninput=function(){fn(i.value)};return i}
+  var t=mk("textarea",cls);t.rows=1;t.placeholder=ph;t.value=val;
+  t.oninput=function(){var v=t.value.replace(/\n/g," ");if(v!==t.value)t.value=v;fitAll();fn(v)};
+  t.onkeydown=function(e){if(e.key==="Enter")e.preventDefault()};
+  setTimeout(fitAll,0);return t}
 function btn(t,fn){var b=mk("button","pill",t);b.type="button";b.onclick=fn;return b}
 function rw(kids){var r=mk("div","rw");kids.forEach(function(k){r.appendChild(k)});return r}
 function sec(t){var d=mk("div","sec");d.appendChild(mk("h2","",t));return d}
 function buildSettings(){
-  var S=$("set");S.textContent="";
+  var S=$("set");S.textContent="";S.className=COMPACT?"compact":"";
   var a=sec("Você");
-  a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()})]));S.appendChild(a);
+  a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()})]));
+  a.appendChild(rw([btn(COMPACT?"✅ Modo compacto (PC)":"⬜ Modo compacto (PC)",function(){COMPACT=!COMPACT;save("jv.compact",COMPACT);buildSettings()})]));S.appendChild(a);
 
   var isSaf=root.getAttribute("data-theme")==="safira";
   var curBG=isSaf?BG_S:BG_J;
@@ -366,43 +376,7 @@ function buildSettings(){
     applyBg();pv.hidden=true;st.textContent="Nenhuma imagem personalizada neste tema."}),f]));
   b.appendChild(pv);b.appendChild(st);b.appendChild(mk("p","note","GIF ou imagem de até 3 MB. Cada tema guarda o seu próprio fundo."));S.appendChild(b);
 
-  var g=sec("Gavetas");
-  CFG.drawers.forEach(function(w,k){
-    g.appendChild(rw([
-      inp("😀",w.e,"sm",function(v){w.e=v.slice(0,8);saveCfg();renderPanel()}),
-      inp("Nome",w.n,"",function(v){w.n=v.slice(0,40);saveCfg();renderPanel()}),
-      inp("Descrição",w.d,"",function(v){w.d=v.slice(0,60);saveCfg();renderPanel()})
-    ]));
-    g.appendChild(rw([
-      inp("Link (https://...)",w.u,"",function(v){w.u=ux(v);saveCfg();renderPanel()}),
-      btn("▲",function(){if(k>0){CFG.drawers.splice(k-1,0,CFG.drawers.splice(k,1)[0]);saveCfg();renderPanel();buildSettings()}}),
-      btn("▼",function(){if(k<CFG.drawers.length-1){CFG.drawers.splice(k+1,0,CFG.drawers.splice(k,1)[0]);saveCfg();renderPanel();buildSettings()}}),
-      btn("✕",function(){CFG.drawers.splice(k,1);saveCfg();renderPanel();buildSettings()})
-    ]));
-  });
-  if(CFG.drawers.length<12)g.appendChild(btn("+ Adicionar gaveta",function(){CFG.drawers.push({e:"📁",n:"Nova gaveta",d:"",u:""});saveCfg();renderPanel();buildSettings()}));
-  g.appendChild(mk("p","note","Link opcional, só https. Sem link, tocar na gaveta abre os Ajustes."));
-  S.appendChild(g);
 
-  var d=sec("Qual app para quê");
-  CFG.apps.forEach(function(p,k){
-    d.appendChild(rw([inp("Função (ex.: 📅 Prazos)",p.f,"",function(v){p.f=v;saveCfg();renderPanel()}),
-      inp("App (ex.: 🗓️ Agenda)",p.a,"",function(v){p.a=v;saveCfg();renderPanel()})]));
-    d.appendChild(rw([inp("Link (https://...)",p.u||"","",function(v){p.u=ux(v);saveCfg();renderPanel()}),
-      btn("▲",function(){if(k>0){CFG.apps.splice(k-1,0,CFG.apps.splice(k,1)[0]);saveCfg();renderPanel();buildSettings()}}),
-      btn("▼",function(){if(k<CFG.apps.length-1){CFG.apps.splice(k+1,0,CFG.apps.splice(k,1)[0]);saveCfg();renderPanel();buildSettings()}}),
-      btn("✕",function(){CFG.apps.splice(k,1);saveCfg();renderPanel();buildSettings()})]))});
-  if(CFG.apps.length<20)d.appendChild(btn("+ Adicionar app",function(){CFG.apps.push({f:"",a:""});saveCfg();renderPanel();buildSettings()}));
-  d.appendChild(rw([inp("Apps que ficaram de fora (texto livre)",CFG.out,"",function(v){CFG.out=v;saveCfg();renderPanel()})]));
-  S.appendChild(d);
-
-function swapL(a,b){var tmp=lists[a];lists[a]=lists[b];lists[b]=tmp;openIdx=openIdx.map(function(x){return x===a?b:(x===b?a:x)});commit();buildSettings()}
-  var e=sec("Listas");
-  lists.forEach(function(l,k){
-    e.appendChild(rw([inp("Nome da lista",l.n,"",function(v){l.n=v;save("jv.lists3",lists);render()}),
-      btn("▲",function(){if(k>0)swapL(k,k-1)}),btn("▼",function(){if(k<lists.length-1)swapL(k,k+1)}),btn("✕",function(){if(l.i.length&&!confirm("Apagar esta lista e os "+l.i.length+" itens dela?"))return;lists.splice(k,1);if(!lists.length)lists.push({n:"📥 Inbox",i:[]});commit();buildSettings()})]))});
-  if(lists.length<12)e.appendChild(btn("+ Adicionar lista",function(){lists.push({n:"Nova lista",i:[]});commit();buildSettings()}));
-  S.appendChild(e);
 
   var z=sec("Backup");
   var imp=mk("input");imp.type="file";imp.accept="application/json";imp.hidden=true;
@@ -433,6 +407,59 @@ function swapL(a,b){var tmp=lists[a];lists[a]=lists[b];lists[b]=tmp;openIdx=open
     r.readAsText(fl)};
   z.appendChild(mk("p","note","Tudo fica salvo só neste aparelho. Exporte para levar para outro ou guardar uma cópia."));
   S.appendChild(z)}
+
+
+/* edição no Painel: gavetas, apps e listas */
+var edG=false,edA=false,edL=false;
+function on(id,fn){var e=$(id);if(e)e.onclick=fn}
+function mvIn(arr,k,d){var j=k+d;if(j<0||j>=arr.length)return false;arr.splice(j,0,arr.splice(k,1)[0]);return true}
+function fillDrawersEd(c){
+  c.textContent="";
+  CFG.drawers.forEach(function(w,k){
+    var cell=mk("div","cell");
+    cell.appendChild(rw([
+      inp("😀",w.e,"sm",function(v){w.e=v.slice(0,8);saveCfg();renderPanel()}),
+      inp("Nome",w.n,"",function(v){w.n=v.slice(0,40);saveCfg();renderPanel()}),
+      inp("Descrição",w.d,"",function(v){w.d=v.slice(0,60);saveCfg();renderPanel()})]));
+    cell.appendChild(rw([
+      inp("Link (https://...)",w.u,"",function(v){w.u=ux(v);saveCfg();renderPanel()}),
+      btn("▲",function(){if(mvIn(CFG.drawers,k,-1)){saveCfg();renderPanel();fillDrawersEd(c)}}),
+      btn("▼",function(){if(mvIn(CFG.drawers,k,1)){saveCfg();renderPanel();fillDrawersEd(c)}}),
+      btn("✕",function(){CFG.drawers.splice(k,1);saveCfg();renderPanel();fillDrawersEd(c)})]));
+    c.appendChild(cell)});
+  if(CFG.drawers.length<12)c.appendChild(btn("+ Adicionar gaveta",function(){CFG.drawers.push({e:"📁",n:"Nova gaveta",d:"",u:""});saveCfg();renderPanel();fillDrawersEd(c)}));
+  c.appendChild(mk("p","note","Link opcional, só https. Sem link, tocar na gaveta abre este editor."))}
+function fillAppsEd(c){
+  c.textContent="";
+  CFG.apps.forEach(function(p,k){
+    var cell=mk("div","cell");
+    cell.appendChild(rw([
+      inp("Função (ex.: 📅 Prazos)",p.f,"",function(v){p.f=v;saveCfg();renderPanel()}),
+      inp("App (ex.: 🗓️ Agenda)",p.a,"",function(v){p.a=v;saveCfg();renderPanel()})]));
+    cell.appendChild(rw([
+      inp("Link (https://...)",p.u||"","",function(v){p.u=ux(v);saveCfg();renderPanel()}),
+      btn("▲",function(){if(mvIn(CFG.apps,k,-1)){saveCfg();renderPanel();fillAppsEd(c)}}),
+      btn("▼",function(){if(mvIn(CFG.apps,k,1)){saveCfg();renderPanel();fillAppsEd(c)}}),
+      btn("✕",function(){CFG.apps.splice(k,1);saveCfg();renderPanel();fillAppsEd(c)})]));
+    c.appendChild(cell)});
+  if(CFG.apps.length<20)c.appendChild(btn("+ Adicionar app",function(){CFG.apps.push({f:"",a:""});saveCfg();renderPanel();fillAppsEd(c)}));
+  c.appendChild(rw([inp("Apps que ficaram de fora (texto livre)",CFG.out,"",function(v){CFG.out=v;saveCfg();renderPanel()})]))}
+function swapL(a,b){var tmp=lists[a];lists[a]=lists[b];lists[b]=tmp;openIdx=openIdx.map(function(x){return x===a?b:(x===b?a:x)});commit();fillListsEd($("listsEd"))}
+function fillListsEd(c){
+  c.textContent="";
+  lists.forEach(function(l,k){
+    c.appendChild(rw([
+      inp("Nome da lista",l.n,"",function(v){l.n=v;save("jv.lists3",lists);render()}),
+      btn("▲",function(){if(k>0)swapL(k,k-1)}),
+      btn("▼",function(){if(k<lists.length-1)swapL(k,k+1)}),
+      btn("✕",function(){if(l.i.length&&!confirm("Apagar esta lista e os "+l.i.length+" itens dela?"))return;lists.splice(k,1);if(!lists.length)lists.push({n:"📥 Inbox",i:[]});commit();fillListsEd(c)})]))});
+  if(lists.length<12)c.appendChild(btn("+ Adicionar lista",function(){lists.push({n:"Nova lista",i:[]});commit();fillListsEd(c)}))}
+function togG(){edG=!edG;$("drawers").hidden=edG;$("drawersEd").hidden=!edG;$("edG").textContent=edG?"✅":"✏️";if(edG)fillDrawersEd($("drawersEd"))}
+function togA(){edA=!edA;$("apps").hidden=edA;$("appsEd").hidden=!edA;$("edA").textContent=edA?"✅":"✏️";if(edA)fillAppsEd($("appsEd"))}
+function togL(){edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;$("edL").textContent=edL?"✅ Pronto":"✏️ Editar";if(edL)fillListsEd($("listsEd"))}
+on("edG",togG);on("edA",togA);on("edL",togL);
+
+
 /* cartas SE→ENTÃO */
 var kc=load("jv.cards",[]);if(!Array.isArray(kc))kc=[];
 kc=kc.filter(function(c){return c&&typeof c.se==="string"&&typeof c.en==="string"}).slice(0,200).map(function(c){return{se:sx(c.se,120),en:sx(c.en,400),w:sx(c.w,80)}});

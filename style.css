@@ -271,3 +271,19 @@ li.it{row-gap:0}
 #apps a:hover{color:var(--warm)}
 
 #am{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:16px}
+
+.cell{display:contents}
+#set textarea{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:none;overflow:hidden;min-height:44px;line-height:1.3}
+#set textarea::placeholder{color:var(--mute)}
+.rw textarea{flex:1;min-width:110px}
+.rw textarea.sm{flex:0 0 64px;min-width:64px;text-align:center}
+
+@media (min-width:700px){
+  #v-ajustes:has(#set.compact){width:100%;max-width:750px;justify-self:center}
+}
+#set.compact .rw{align-items:flex-start}
+
+.edbox{margin-top:6px}
+.edbox textarea{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:none;overflow:hidden;min-height:44px;line-height:1.3}
+.edbox textarea::placeholder{color:var(--mute)}
+.edbox .rw{align-items:flex-start}
