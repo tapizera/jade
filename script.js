@@ -355,8 +355,7 @@ function sec(t){var d=mk("div","sec");d.appendChild(mk("h2","",t));return d}
 function buildSettings(){
   var S=$("set");S.textContent="";S.className=COMPACT?"compact":"";
   var a=sec("Você");
-  a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()})]));
-  a.appendChild(rw([btn(COMPACT?"✅ Modo compacto (PC)":"⬜ Modo compacto (PC)",function(){COMPACT=!COMPACT;save("jv.compact",COMPACT);buildSettings()})]));S.appendChild(a);
+  a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()}),btn(COMPACT?"✅ Modo compacto (PC)":"⬜ Modo compacto (PC)",function(){COMPACT=!COMPACT;save("jv.compact",COMPACT);buildSettings()})]));S.appendChild(a);
 
   var isSaf=root.getAttribute("data-theme")==="safira";
   var curBG=isSaf?BG_S:BG_J;
