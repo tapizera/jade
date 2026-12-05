@@ -300,3 +300,41 @@ li.it{row-gap:0}
 .ci.em-in{width:64px;min-height:0;text-align:center;font-size:1.2em;padding:2px 6px;margin-left:auto}
 .cc.gold{border-color:var(--warm);box-shadow:0 0 22px color-mix(in srgb,var(--warm) 55%,transparent)}
 .cc.gold .cb{color:var(--warm)}
+
+:root {
+  --gold: #eab308;       /* Dourado rico (nem amarelo-ovo, nem pálido) */
+  --gold-light: #fde047; /* Brilho claro pro texto e borda */
+}
+
+/* Parte ENTÃO (modo dividido) - vidro dourado translúcido */
+.cb {
+  background: linear-gradient(160deg, rgba(234, 179, 8, 0.28), rgba(161, 98, 7, 0.16));
+  border-top: 1px solid rgba(253, 224, 71, 0.35);
+  color: #fef9c3;
+}
+.cb small {
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+}
+.cb .ci {
+  color: #ffffff;
+  border-color: rgba(253, 224, 71, 0.4);
+}
+.cb .ci::placeholder {
+  color: rgba(254, 249, 195, 0.55);
+}
+
+/* Carta inteira virada (modo ENTÃO / .cc.gold) - fundo dourado com brilho */
+.cc.gold {
+  background: linear-gradient(145deg, rgba(234, 179, 8, 0.34), rgba(113, 63, 18, 0.45));
+  border-color: var(--gold);
+  box-shadow: 0 0 28px rgba(234, 179, 8, 0.45), inset 0 0 18px rgba(253, 224, 71, 0.15);
+  color: #fef9c3;
+}
+.cc.gold small {
+  color: var(--gold-light);
+}
+.cc.gold .cb {
+  background: transparent;
+  border-top: none;
+}
