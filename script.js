@@ -394,7 +394,7 @@ function buildSettings(){
       CFG=clean(o.cfg||DEF);saveCfg();
 
       /* salvar as cartas no backup */
-      if(Array.isArray(o.cards)){kc=o.cards.filter(function(c){return c&&typeof c.se==="string"&&typeof c.en==="string"}).slice(0,200).map(function(c){return{se:sx(c.se,120),en:sx(c.en,400),w:sx(c.w,80)}});kSave();kReset();ki=0;ke=false;kr=false;kRender()}
+      if(Array.isArray(o.cards)){kc=o.cards.filter(function(c){return c&&typeof c.se==="string"&&typeof c.en==="string"}).slice(0,200).map(function(c){return{se:sx(c.se,120),en:sx(c.en,400),w:sx(c.w,80),e:sx(c.e,8)}});kSave();kReset();ki=0;ke=false;kr=false;kRender()}
 
       /* as listas passam a ser salvas antes dos fundos */
       save("jv.lists3",lists);
@@ -461,7 +461,7 @@ on("edG",togG);on("edA",togA);on("edL",togL);
 
 /* cartas SE→ENTÃO */
 var kc=load("jv.cards",[]);if(!Array.isArray(kc))kc=[];
-kc=kc.filter(function(c){return c&&typeof c.se==="string"&&typeof c.en==="string"}).slice(0,200).map(function(c){return{se:sx(c.se,120),en:sx(c.en,400),w:sx(c.w,80)}});
+kc=kc.filter(function(c){return c&&typeof c.se==="string"&&typeof c.en==="string"}).slice(0,200).map(function(c){return{se:sx(c.se,120),en:sx(c.en,400),w:sx(c.w,80),e:sx(c.e,8)}});
 var ki=0,kr=false,ke=false,kn={},km=load("jv.view",0),kfl=false;if([0,1,2].indexOf(km)<0)km=0;
 function kSave(){save("jv.cards",kc)}
 function kReset(){$("cst").textContent="";kn={}}
@@ -470,10 +470,13 @@ function kNew(){if(kc.length>=200)return;kc.push({se:"",en:"",w:""});kReset();ki
 
 function kFill(e,i,o){
   var c=kc[i],ed=o===0&&ke,h=mk("div","ch"),b=mk("div","cb");e.textContent="";
-  h.appendChild(mk("small","","SE"));b.appendChild(mk("small","","ENTÃO"));
+  var hl=mk("div","hl");hl.appendChild(mk("small","","SE"));
+  if(ed){var ei=kIn("😀",c.e||"",8,function(v){c.e=v});ei.rows=1;ei.classList.add("em-in");hl.appendChild(ei)}
+  else if(c.e)hl.appendChild(mk("span","em",c.e));
+  h.appendChild(hl);b.appendChild(mk("small","","ENTÃO"));
   if(ed){h.appendChild(kIn("SE…",c.se,120,function(v){c.se=v}));b.appendChild(kIn("ENTÃO…",c.en,400,function(v){c.en=v}))}
   else{h.appendChild(mk("span","",c.se||"…"));b.appendChild(mk("span","",c.en||"…"))}
-  e.className="cc m"+(ed?0:km);
+  e.className="cc m"+(ed?0:km)+((km===2&&o===0&&kr&&!ed)?" gold":"");
   if(km===2&&!ed){var fc=(o===0&&kr)?b:h;e.appendChild(fc);if(kfl&&o===0)fc.classList.add("fl")}
   else{e.appendChild(h);e.appendChild(b)}
   e.onclick=function(){if(o!==0)kGo(i);else if(km===2&&!ed){kr=!kr;kfl=true;kRender();kfl=false}}}
@@ -496,7 +499,8 @@ $("cprev").onclick=function(){kGo(ki-1)};
 $("cnext").onclick=function(){kGo(ki+1)};
 */
 
-$("cnew").onclick=kNew; 
+$("cnew").onclick=kNew;
+if($("crnd"))$("crnd").onclick=function(){var n=kc.length;if(n<2)return;var j;do{j=Math.floor(Math.random()*n)}while(j===ki);kGo(j)};
 function kV(){$("cview").textContent=["📄","⚖️","🔄"][km];$("cview").title=["Padrão","Metade","Virar"][km]}
 $("cview").onclick=function(){km=(km+1)%3;save("jv.view",km);kr=false;kV();kRender()};
 kV();
@@ -511,6 +515,19 @@ addEventListener("keydown",function(e){if(location.hash!=="#cartas")return;var t
   if(t==="TEXTAREA"||t==="INPUT"){if(e.key==="Escape")e.target.blur();return}
   if(e.key==="ArrowLeft")kGo(ki-1);else if(e.key==="ArrowRight")kGo(ki+1);else if(e.key==="Escape")toPainel()});
 kRender();
+/* barra flutuante só com ícones (PC) */
+(function(){
+  var tabs=document.querySelector(".tabs");if(!tabs||!window.IntersectionObserver)return;
+  var f=document.createElement("div");f.id="fnav";f.setAttribute("aria-label","Navegação rápida");document.body.appendChild(f);
+  var items=["theme","t-relaxar","t-painel","graphbtn","t-ajustes"].map(function(id){var o=$(id),el;
+    if(o.tagName==="A"){el=document.createElement("a");el.href=o.href;el.target="_blank";el.rel="noopener"}
+    else{el=document.createElement("button");el.type="button";el.onclick=function(){o.click()}}
+    el.className="pill";f.appendChild(el);return{o:o,el:el}});
+  function sync(){items.forEach(function(it){var t=it.o.textContent.trim();it.el.textContent=t.split(" ")[0];it.el.title=t;it.el.setAttribute("aria-label",t);it.el.setAttribute("aria-selected",it.o.getAttribute("aria-selected")||"false")})}
+  sync();
+  new MutationObserver(sync).observe(tabs,{attributes:true,subtree:true,childList:true,characterData:true});
+  new IntersectionObserver(function(e){f.classList.toggle("show",!e[0].isIntersecting)}).observe(tabs);
+})();
 applyBg();renderPanel();buildSettings();tick();tdraw();
 render();
 })();

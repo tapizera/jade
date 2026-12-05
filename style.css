@@ -287,3 +287,16 @@ li.it{row-gap:0}
 .edbox textarea{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:none;overflow:hidden;min-height:44px;line-height:1.3}
 .edbox textarea::placeholder{color:var(--mute)}
 .edbox .rw{align-items:flex-start}
+
+#fnav{position:fixed;top:12px;left:50%;transform:translate(-50%,-90px);display:flex;gap:6px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--panel) 62%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:var(--sh);z-index:30;opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s ease}
+#fnav.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#fnav .pill{border:0;box-shadow:none;background:transparent;font-size:20px;line-height:1;padding:6px 14px}
+#fnav .pill[aria-selected="true"]{background:color-mix(in srgb,var(--acc) 85%,transparent);color:var(--bg)}
+.v-foco #fnav,.v-relaxar #fnav{display:none}
+@media (max-width:699px){#fnav{display:none}}
+
+.hl{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hl .em{font-size:1.5em;line-height:1}
+.ci.em-in{width:64px;min-height:0;text-align:center;font-size:1.2em;padding:2px 6px;margin-left:auto}
+.cc.gold{border-color:var(--warm);box-shadow:0 0 22px color-mix(in srgb,var(--warm) 55%,transparent)}
+.cc.gold .cb{color:var(--warm)}
