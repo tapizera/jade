@@ -18,15 +18,18 @@ var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* tema */
 var root=document.documentElement;
-function setTheme(t){root.setAttribute("data-theme",t);$("theme").textContent=t==="jade"?"🫧 Safira":"🌲 Jade";save("jv.theme2",t);applyBg()}
+function setTheme(t){root.setAttribute("data-theme",t);$("theme").innerHTML=t==="jade"?'🫧 <span class="lt">Safira</span>':'🌲 <span class="lt">Jade</span>';var bi=$("b-theme");if(bi&&bi.querySelector("i"))bi.querySelector("i").textContent=t==="jade"?"🫧":"🌲";save("jv.theme2",t);applyBg()}
 setTheme(load("jv.theme2","jade")==="safira"?"safira":"jade");
 $("theme").onclick=function(){setTheme(root.getAttribute("data-theme")==="jade"?"safira":"jade");buildSettings()};
 $("b-theme").onclick=$("theme").onclick;
 
+
 /* abas */ 
 var VIEWS=["painel","ajustes","foco","relaxar","cartas"];
 function view(){var h=location.hash.slice(1);if(VIEWS.indexOf(h)<0)h="painel";
-  VIEWS.forEach(function(v){var s=$("v-"+v);if(s)s.hidden=v!==h;var t=$("t-"+v);if(t)t.setAttribute("aria-selected",String(v===h));var b=$("b-"+v);if(b)b.setAttribute("aria-selected",String(v===h))}); document.body.className="v-"+h+(h==="cartas"?" v-foco":"");$("exit").hidden=h!=="relaxar"}
+  VIEWS.forEach(function(v){var s=$("v-"+v);if(s)s.hidden=v!==h;var t=$("t-"+v);if(t)t.setAttribute("aria-selected",String(v===h));var b=$("b-"+v);if(b)b.setAttribute("aria-selected",String(v===h))});
+  VIEWS.forEach(function(v){document.body.classList.toggle("v-"+v,v===h||(v==="foco"&&h==="cartas"))});
+  $("exit").hidden=h!=="relaxar"}
   VIEWS.forEach(function(v){var t=$("t-"+v);if(t)t.onclick=function(){location.hash=v};var b=$("b-"+v);if(b)b.onclick=function(){location.hash=v}});
 function toPainel(){location.hash="painel"}
 $("exit").onclick=toPainel;$("fback").onclick=toPainel;
@@ -340,6 +343,9 @@ function applyBg(){
 
 /* ajustes */
 var COMPACT=load("jv.compact",window.innerWidth>=1000);
+var NAV_OLD=load("jv.navold",false),NAV_TXT=load("jv.navtxt",true);
+document.body.classList.toggle("nav-old",NAV_OLD);
+document.body.classList.toggle("nav-notxt",!NAV_TXT);
 function fitAll(){var a=document.querySelectorAll("#set textarea, .edbox textarea");for(var q=0;q<a.length;q++){if(!a[q].offsetParent)continue;a[q].style.height="auto";a[q].style.height=a[q].scrollHeight+"px"}}
 addEventListener("hashchange",fitAll);addEventListener("resize",fitAll);
 function pairUp(s){var rows=[].slice.call(s.querySelectorAll(":scope>.rw"));for(var q=0;q+1<rows.length;q+=2){var c=mk("div","cell");s.insertBefore(c,rows[q]);c.appendChild(rows[q]);c.appendChild(rows[q+1])}}
@@ -353,9 +359,18 @@ function btn(t,fn){var b=mk("button","pill",t);b.type="button";b.onclick=fn;retu
 function rw(kids){var r=mk("div","rw");kids.forEach(function(k){r.appendChild(k)});return r}
 function sec(t){var d=mk("div","sec");d.appendChild(mk("h2","",t));return d}
 function buildSettings(){
+  /* NAV: classes ficam no <html>, porque o body é trocado pelas abas */
+  function navCfg(){return{old:load("jv.navOld",false),txt:load("jv.navTxt",true)}}
+  var nc=navCfg();
+  root.classList.toggle("nav-old",nc.old);root.classList.toggle("nav-notxt",!nc.txt);
   var S=$("set");S.textContent="";S.className=COMPACT?"compact":"";
   var a=sec("Você");
-  a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()}),btn(COMPACT?"✅ Modo compacto (PC)":"⬜ Modo compacto (PC)",function(){COMPACT=!COMPACT;save("jv.compact",COMPACT);buildSettings()})]));S.appendChild(a);
+  a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()}),btn(COMPACT?"✅ Modo compacto (PC)":"⬜ Modo compacto (PC)",function(){COMPACT=!COMPACT;save("jv.compact",COMPACT);buildSettings()})]));
+  a.appendChild(rw([
+    btn(nc.old?"📱 Barra: clássica":"💊 Barra: pílula",function(){save("jv.navOld",!nc.old);buildSettings()}),
+    btn(nc.txt?"🔤 Texto: sim":"🔤 Texto: não",function(){save("jv.navTxt",!nc.txt);buildSettings()})]));
+  S.appendChild(a);
+
 
   var isSaf=root.getAttribute("data-theme")==="safira";
   var curBG=isSaf?BG_S:BG_J;
