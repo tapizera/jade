@@ -401,3 +401,11 @@ html.nav-old.v-relaxar #bnav,html.nav-old.v-foco #bnav{grid-template-columns:1fr
   html.nav-notxt .tabs .lt{display:none}
   html.nav-notxt .tabs .pill{gap:0}
 }
+
+@media (max-width:699px){
+  #bnav .bn{font-size:13px;min-width:0;padding:4px 2px}
+  #bnav .bn i{font-size:22px}
+  #bnav .bn.mid i{font-size:26px}
+}
+
+html.nav-old.nav-notxt #bnav .bn{font-size:0}
