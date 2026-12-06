@@ -413,18 +413,20 @@ html.nav-old.nav-notxt #bnav .bn{font-size:0}
 html.nav-old.nav-notxt #bnav .bn{min-height:72px}
 html.nav-old.nav-notxt #bnav .bn i{font-size:30px}
 
-/* pílula mobile glass, controlada pelas variáveis dos Ajustes */
+/* pílula mobile glass (só quando "Barra: pílula" está ativa) */
 @media (max-width:699px){
   html:not(.nav-old) #bnav{
+    display:grid!important;
     width:calc(100vw - 24px);max-width:420px;
-    display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:6px 8px;
+    grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 10px;
+    align-items:center;
     background:color-mix(in srgb,var(--panel) var(--nav-op,45%),transparent);
     backdrop-filter:blur(var(--nav-blur,14px)) saturate(160%);
     -webkit-backdrop-filter:blur(var(--nav-blur,14px)) saturate(160%);
     border:1px solid color-mix(in srgb,var(--acc) 25%,transparent);
     box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);
   }
-  html:not(.nav-old) #bnav .bn{min-width:0;padding:6px 2px;gap:4px;font-size:12px}
-  html:not(.nav-old) #bnav .bn i{font-size:var(--nav-icon,24px)}
+  html:not(.nav-old) #bnav .bn{min-width:0;min-height:60px;padding:8px 2px;gap:5px;font-size:12px;justify-content:center}
+  html:not(.nav-old) #bnav .bn i{font-size:var(--nav-icon,28px)}
   html:not(.nav-old) #bnav .bn[aria-selected="true"]{background:color-mix(in srgb,var(--acc) 22%,transparent)}
 }

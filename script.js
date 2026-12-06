@@ -373,14 +373,16 @@ function buildSettings(){
   var a=sec("Você");
   a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()}),btn(COMPACT?"✅ Modo compacto (PC)":"⬜ Modo compacto (PC)",function(){COMPACT=!COMPACT;save("jv.compact",COMPACT);buildSettings()})]));
   a.appendChild(rw([
-    btn(nc.old?"📱 Barra: clássica":"💊 Barra: pílula",function(){save("jv.navOld",!nc.old);buildSettings()}),
-    btn(nc.txt?"🔤 Texto: sim":"🔤 Texto: não",function(){save("jv.navTxt",!nc.txt);buildSettings()})]));
-  var gl=sec("Barra mobile (glass)");
-  gl.appendChild(sl("Transparência",NAVV.op,20,90,"%",function(x){NAVV.op=x;setNav()}));
-  gl.appendChild(sl("Blur",NAVV.blur,0,30,"px",function(x){NAVV.blur=x;setNav()}));
-  gl.appendChild(sl("Tamanho ícones",NAVV.icon,16,34,"px",function(x){NAVV.icon=x;setNav()}));
-  S.appendChild(gl);
+    btn(nc.old?"📱 Padrão":"💊 Pílula",function(){save("jv.navOld",!nc.old);buildSettings()}),
+    btn(nc.txt?"✅ Texto":"❌ Texto",function(){save("jv.navTxt",!nc.txt);buildSettings()})]));
   S.appendChild(a);
+  if(!nc.old){
+    var gl=sec("Barra de Navegação (Celular)");
+    gl.appendChild(sl("Transparência",NAVV.op,20,90,"%",function(x){NAVV.op=x;setNav()}));
+    gl.appendChild(sl("Desfoque",NAVV.blur,0,30,"px",function(x){NAVV.blur=x;setNav()}));
+    gl.appendChild(sl("Tamanho",NAVV.icon,16,34,"px",function(x){NAVV.icon=x;setNav()}));
+    S.appendChild(gl);
+  }
 
 
   var isSaf=root.getAttribute("data-theme")==="safira";
