@@ -231,7 +231,7 @@ input.sbar{width:min(360px,90vw);text-align:center;border-radius:999px;padding:1
 }
 
 .csrow{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px}
-#cnew,.cico{width:46px;height:46px;padding:0;border-radius:50%;font-size:24px;display:grid;place-items:center}
+#cnew,.cico{width:46px;height:46px;padding:0;border-radius:50%;font-size:0!important;display:grid;place-items:center}
 .cst:empty{cursor:pointer}
 .cst:empty::after{content:"➕\A Nova carta";white-space:pre;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--w);height:var(--h);display:grid;place-items:center;text-align:center;border:5px dashed var(--line);border-radius:var(--r);color:var(--mute);font-weight:800;font-size:clamp(16px,1.3vw,20px)}
 .cst:empty:hover::after{border-color:var(--acc);color:var(--acc)}
@@ -435,3 +435,27 @@ html.nav-old.nav-notxt #bnav .bn i{font-size:30px}
 html:not(.nav-old) #bnav .bn.mid i{font-size:calc(var(--nav-icon,28px) + 4px)}
 
 html:not(.nav-old) #bnav .bn i{height:var(--nav-icon,28px);line-height:var(--nav-icon,28px);display:block;overflow:visible}
+
+/* Relaxar / Foco / Cartas (celular, barra pílula): botão redondo centralizado, texto ligado ou não */
+@media (max-width:699px){
+  html:not(.nav-old) .v-relaxar #bnav,
+  html:not(.nav-old) .v-foco #bnav{
+    display:flex!important;justify-content:center;align-items:center;
+    width:auto;max-width:none;padding:0;gap:0;
+    background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+    left:50%;right:auto;transform:translateX(-50%);
+  }
+  html:not(.nav-old) .v-relaxar #bnav .bn,
+  html:not(.nav-old) .v-foco #bnav .bn{
+    width:auto;height:65px;min-width:65px;min-height:65px;
+    padding:0 14px;border-radius:999px;font-size:11px;white-space:nowrap;justify-content:center;
+    background:color-mix(in srgb,var(--panel) 45%,transparent);
+    border:1px solid color-mix(in srgb,var(--acc) 25%,transparent);
+  }
+  html:not(.nav-old) .v-relaxar #bnav .bn i,
+  html:not(.nav-old) .v-foco #bnav .bn i{font-size:24px}
+  html:not(.nav-old).nav-notxt .v-relaxar #bnav .bn,
+  html:not(.nav-old).nav-notxt .v-foco #bnav .bn{width:65px;padding:0;border-radius:50%;font-size:0!important}
+  html:not(.nav-old).nav-notxt .v-relaxar #bnav .bn i,
+  html:not(.nav-old).nav-notxt .v-foco #bnav .bn i{font-size:28px!important}
+}
