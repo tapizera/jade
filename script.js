@@ -343,9 +343,7 @@ function applyBg(){
 
 /* ajustes */
 var COMPACT=load("jv.compact",window.innerWidth>=1000);
-var NAV_OLD=load("jv.navold",false),NAV_TXT=load("jv.navtxt",true);
-document.body.classList.toggle("nav-old",NAV_OLD);
-document.body.classList.toggle("nav-notxt",!NAV_TXT);
+var NAV_OLD=load("jv.navOld",false),NAV_TXT=load("jv.navTxt",true);
 function fitAll(){var a=document.querySelectorAll("#set textarea, .edbox textarea");for(var q=0;q<a.length;q++){if(!a[q].offsetParent)continue;a[q].style.height="auto";a[q].style.height=a[q].scrollHeight+"px"}}
 addEventListener("hashchange",fitAll);addEventListener("resize",fitAll);
 function pairUp(s){var rows=[].slice.call(s.querySelectorAll(":scope>.rw"));for(var q=0;q+1<rows.length;q+=2){var c=mk("div","cell");s.insertBefore(c,rows[q]);c.appendChild(rows[q]);c.appendChild(rows[q+1])}}
