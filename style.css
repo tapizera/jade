@@ -429,6 +429,7 @@ html.nav-old.nav-notxt #bnav .bn i{font-size:30px}
   html:not(.nav-old) #bnav .bn{min-width:0;min-height:60px;padding:8px 2px;gap:5px;font-size:12px;justify-content:center}
   html:not(.nav-old) #bnav .bn i{font-size:var(--nav-icon,28px)}
   html:not(.nav-old) #bnav .bn[aria-selected="true"]{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+  html:not(.nav-old).nav-notxt #bnav .bn{font-size:0}
 }
 
 html:not(.nav-old) #bnav .bn.mid i{font-size:calc(var(--nav-icon,28px) + 4px)}
