@@ -23,6 +23,14 @@ setTheme(load("jv.theme2","jade")==="safira"?"safira":"jade");
 $("theme").onclick=function(){setTheme(root.getAttribute("data-theme")==="jade"?"safira":"jade");buildSettings()};
 $("b-theme").onclick=$("theme").onclick;
 
+/* barra de navegação: pílula ou clássica + tamanho */
+var NAV=load("jv.nav",{m:"pill",s:1});
+if(!NAV||typeof NAV!=="object")NAV={m:"pill",s:1};
+if(NAV.m!=="classic")NAV.m="pill";
+NAV.s=Math.min(1.3,Math.max(.7,Number(NAV.s)||1));
+function applyNav(){root.setAttribute("data-nav",NAV.m);root.style.setProperty("--nav-s",NAV.s)}
+applyNav();
+
 
 /* abas */ 
 var VIEWS=["painel","ajustes","foco","relaxar","cartas"];
@@ -403,8 +411,11 @@ function buildSettings(){
     applyBg();pv.hidden=true;st.textContent="Nenhuma imagem personalizada neste tema."}),f]));
   b.appendChild(pv);b.appendChild(st);b.appendChild(mk("p","note","GIF ou imagem de até 3 MB. Cada tema guarda o seu próprio fundo."));S.appendChild(b);
 
-
-
+  var nv=sec("Barra de navegação (celular)");
+  var rg=mk("input");rg.type="range";rg.min="70";rg.max="130";rg.step="5";rg.value=Math.round(NAV.s*100);
+  rg.oninput=function(){NAV.s=rg.value/100;applyNav();save("jv.nav",NAV)};
+  nv.appendChild(rw([btn(NAV.m==="pill"?"💎 Trocar p/ clássica":"⚪ Trocar p/ pílula",function(){NAV.m=NAV.m==="pill"?"classic":"pill";save("jv.nav",NAV);applyNav();buildSettings()})]));
+  nv.appendChild(rg);S.appendChild(nv);
   var z=sec("Backup");
   var imp=mk("input");imp.type="file";imp.accept="application/json";imp.hidden=true;
   z.appendChild(rw([btn("⬇️ Exportar tudo",function(){
