@@ -23,12 +23,10 @@ setTheme(load("jv.theme2","jade")==="safira"?"safira":"jade");
 $("theme").onclick=function(){setTheme(root.getAttribute("data-theme")==="jade"?"safira":"jade");buildSettings()};
 $("b-theme").onclick=$("theme").onclick;
 
-/* barra de navegação: pílula ou clássica + tamanho */
-var NAV=load("jv.nav",{m:"pill",s:1});
-if(!NAV||typeof NAV!=="object")NAV={m:"pill",s:1};
-if(NAV.m!=="classic")NAV.m="pill";
-NAV.s=Math.min(1.3,Math.max(.7,Number(NAV.s)||1));
-function applyNav(){root.setAttribute("data-nav",NAV.m);root.style.setProperty("--nav-s",NAV.s)}
+/* barra de navegação (celular): uma config só */
+var NAV_DEF={m:"pill",txt:false,op:45,blur:14,s:24,h:46};
+var NAV=Object.assign({},NAV_DEF,load("jv.nav2",{}));
+function applyNav(){var r=root.style;root.setAttribute("data-nav",NAV.m);root.setAttribute("data-txt",NAV.txt?"1":"0");r.setProperty("--nav-op",NAV.op+"%");r.setProperty("--nav-blur",NAV.blur+"px");r.setProperty("--nav-icon",NAV.s+"px");r.setProperty("--nav-h",NAV.h+"px");save("jv.nav2",NAV)}
 applyNav();
 
 
@@ -351,16 +349,28 @@ function applyBg(){
 
 /* ajustes */
 var COMPACT=load("jv.compact",window.innerWidth>=1000);
-var NAV_OLD=load("jv.navOld",false),NAV_TXT=load("jv.navTxt",true);
+
 function fitAll(){var a=document.querySelectorAll("#set textarea, .edbox textarea");for(var q=0;q<a.length;q++){if(!a[q].offsetParent)continue;a[q].style.height="auto";a[q].style.height=a[q].scrollHeight+"px"}}
-var NAVV=load("jv.navvis",{op:45,blur:14,icon:24});
-function setNav(){var r=root.style;r.setProperty("--nav-op",NAVV.op+"%");r.setProperty("--nav-blur",NAVV.blur+"px");r.setProperty("--nav-icon",NAVV.icon+"px");save("jv.navvis",NAVV)}
+
+
 function sl(label,val,min,max,unit,fn){
-  var w=mk("div","rw"),o=mk("span","note",val+unit),i=mk("input");
+  var w=mk("div","nsl"),h=mk("div","nsl-h"),o=mk("span","note",val+unit),i=mk("input");
   i.type="range";i.min=min;i.max=max;i.value=val;
   i.oninput=function(){o.textContent=i.value+unit;fn(+i.value)};
-  w.appendChild(mk("span","note",label));w.appendChild(i);w.appendChild(o);return w}
-setNav();
+  h.appendChild(mk("span","note",label));h.appendChild(o);w.appendChild(h);w.appendChild(i);return w}
+
+function navAjustes(){
+  var g=sec("Barra de navegação (celular)");
+  g.appendChild(rw([
+    btn(NAV.m==="pill"?"💊 Pílula":"📱 Padrão",function(){NAV.m=NAV.m==="pill"?"classic":"pill";applyNav();buildSettings()}),
+    btn(NAV.txt?"✅ Texto":"❌ Texto",function(){NAV.txt=!NAV.txt;applyNav();buildSettings()}),
+    btn("↩️ Resetar",function(){NAV=Object.assign({},NAV_DEF);applyNav();buildSettings()})]));
+  g.appendChild(sl("Transparência",NAV.op,20,90,"%",function(x){NAV.op=x;applyNav()}));
+  g.appendChild(sl("Desfoque",NAV.blur,0,30,"px",function(x){NAV.blur=x;applyNav()}));
+  g.appendChild(sl("Tamanho dos ícones",NAV.s,16,34,"px",function(x){NAV.s=x;applyNav()}));
+  g.appendChild(sl("Espessura da barra",NAV.h,40,70,"px",function(x){NAV.h=x;applyNav()}));
+  return g}
+
 addEventListener("hashchange",fitAll);addEventListener("resize",fitAll);
 function pairUp(s){var rows=[].slice.call(s.querySelectorAll(":scope>.rw"));for(var q=0;q+1<rows.length;q+=2){var c=mk("div","cell");s.insertBefore(c,rows[q]);c.appendChild(rows[q]);c.appendChild(rows[q+1])}}
 function inp(ph,val,cls,fn){
@@ -372,25 +382,16 @@ function inp(ph,val,cls,fn){
 function btn(t,fn){var b=mk("button","pill",t);b.type="button";b.onclick=fn;return b}
 function rw(kids){var r=mk("div","rw");kids.forEach(function(k){r.appendChild(k)});return r}
 function sec(t){var d=mk("div","sec");d.appendChild(mk("h2","",t));return d}
+
+
 function buildSettings(){
-  /* NAV: classes ficam no <html>, porque o body é trocado pelas abas */
-  function navCfg(){return{old:load("jv.navOld",false),txt:load("jv.navTxt",true)}}
-  var nc=navCfg();
-  root.classList.toggle("nav-old",nc.old);root.classList.toggle("nav-notxt",!nc.txt);
+
   var S=$("set");S.textContent="";S.className=COMPACT?"compact":"";
   var a=sec("Você");
-  a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()}),btn(COMPACT?"✅ Modo compacto (PC)":"⬜ Modo compacto (PC)",function(){COMPACT=!COMPACT;save("jv.compact",COMPACT);buildSettings()})]));
-  a.appendChild(rw([
-    btn(nc.old?"📱 Padrão":"💊 Pílula",function(){save("jv.navOld",!nc.old);buildSettings()}),
-    btn(nc.txt?"✅ Texto":"❌ Texto",function(){save("jv.navTxt",!nc.txt);buildSettings()})]));
+  a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()}),btn(COMPACT?"✅ Compacto (PC)":"⬜ Compacto (PC)",function(){COMPACT=!COMPACT;save("jv.compact",COMPACT);buildSettings()})]));
+
   S.appendChild(a);
-  if(!nc.old){
-    var gl=sec("Barra de Navegação (Celular)");
-    gl.appendChild(sl("Transparência",NAVV.op,20,90,"%",function(x){NAVV.op=x;setNav()}));
-    gl.appendChild(sl("Desfoque",NAVV.blur,0,30,"px",function(x){NAVV.blur=x;setNav()}));
-    gl.appendChild(sl("Tamanho",NAVV.icon,16,34,"px",function(x){NAVV.icon=x;setNav()}));
-    S.appendChild(gl);
-  }
+
 
 
   var isSaf=root.getAttribute("data-theme")==="safira";
@@ -410,12 +411,9 @@ function buildSettings(){
     if(isSaf){BG_S="";save("safira.bg","")}else{BG_J="";save("jade.bg","")}
     applyBg();pv.hidden=true;st.textContent="Nenhuma imagem personalizada neste tema."}),f]));
   b.appendChild(pv);b.appendChild(st);b.appendChild(mk("p","note","GIF ou imagem de até 3 MB. Cada tema guarda o seu próprio fundo."));S.appendChild(b);
+  S.appendChild(navAjustes());
 
-  var nv=sec("Barra de navegação (celular)");
-  var rg=mk("input");rg.type="range";rg.min="70";rg.max="130";rg.step="5";rg.value=Math.round(NAV.s*100);
-  rg.oninput=function(){NAV.s=rg.value/100;applyNav();save("jv.nav",NAV)};
-  nv.appendChild(rw([btn(NAV.m==="pill"?"💎 Trocar p/ clássica":"⚪ Trocar p/ pílula",function(){NAV.m=NAV.m==="pill"?"classic":"pill";save("jv.nav",NAV);applyNav();buildSettings()})]));
-  nv.appendChild(rg);S.appendChild(nv);
+
   var z=sec("Backup");
   var imp=mk("input");imp.type="file";imp.accept="application/json";imp.hidden=true;
   z.appendChild(rw([btn("⬇️ Exportar tudo",function(){
@@ -596,3 +594,6 @@ const aoMudar = () => trocarIcone(temaAtual());
 new MutationObserver(aoMudar).observe(document.documentElement, { attributes: true });
 new MutationObserver(aoMudar).observe(document.body, { attributes: true });
 aoMudar();
+
+addEventListener("focusin",function(e){var t=e.target;if(t.matches&&t.matches("input,textarea,select")&&t.type!=="range")document.body.dataset.kb="1"});
+addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement;if(!a||!a.matches||!a.matches("input,textarea,select"))delete document.body.dataset.kb},150)});
