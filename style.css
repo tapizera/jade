@@ -459,3 +459,18 @@ html:not(.nav-old) #bnav .bn i{height:var(--nav-icon,28px);line-height:var(--nav
   html:not(.nav-old).nav-notxt .v-relaxar #bnav .bn i,
   html:not(.nav-old).nav-notxt .v-foco #bnav .bn i{font-size:28px!important}
 }
+
+/* ===== barra de navegação: pílula ou clássica + tamanho ===== */
+:root{--nav-s:1}
+input[type=range]{width:100%;accent-color:var(--acc)}
+@media (max-width:699px){
+  .bn i{font-size:calc(24px*var(--nav-s))}
+  .bn.mid i{font-size:calc(30px*var(--nav-s))}
+  :root[data-nav="pill"] main{padding-bottom:calc(88px*var(--nav-s))}
+  :root[data-nav="pill"] #bnav{left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(94vw,calc(340px*var(--nav-s)));padding:4px 6px;border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh)}
+  :root[data-nav="pill"] .bn{font-size:0;min-height:calc(46px*var(--nav-s));padding:0;border-radius:999px}
+  :root[data-nav="pill"] .bn i,:root[data-nav="pill"] .bn.mid i{font-size:calc(21px*var(--nav-s))}
+  :root[data-nav="classic"] .bn.mid{min-height:calc(62px*var(--nav-s))}
+  :root[data-nav="classic"] .bn.mid i{width:calc(58px*var(--nav-s));height:calc(58px*var(--nav-s));border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--bg);margin-top:calc(-30px*var(--nav-s));box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 45%,transparent)}
+  :root[data-nav="classic"] .bn.mid[aria-selected="false"] i{background:var(--panel);color:var(--acc);border:2px solid var(--acc)}
+}
