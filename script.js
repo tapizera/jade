@@ -407,7 +407,7 @@ function buildSettings(){
       applyBg();pv.src=r.result;pv.hidden=false;st.textContent="Imagem aplicada ✓"};r.onerror=function(){alert("Não consegui ler o arquivo")};r.readAsDataURL(x)};
   var st=mk("p","note",curBG?"Imagem personalizada ativa neste tema.":"Nenhuma imagem personalizada neste tema.");
   var pv=mk("img");pv.alt="Prévia";pv.style.cssText="max-width:180px;border-radius:10px;margin:6px 0";pv.hidden=!curBG;if(curBG)pv.src=curBG;
-  b.appendChild(rw([btn("Escolher imagem",function(){f.click()}),btn("Remover imagem",function(){
+  b.appendChild(rw([btn("Escolher",function(){f.click()}),btn("Remover",function(){
     if(isSaf){BG_S="";save("safira.bg","")}else{BG_J="";save("jade.bg","")}
     applyBg();pv.hidden=true;st.textContent="Nenhuma imagem personalizada neste tema."}),f]));
   b.appendChild(pv);b.appendChild(st);b.appendChild(mk("p","note","GIF ou imagem de até 3 MB. Cada tema guarda o seu próprio fundo."));S.appendChild(b);

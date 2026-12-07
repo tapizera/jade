@@ -379,3 +379,7 @@ li.it{row-gap:0}
 /* ajustes da barra: % alinhado à direita do nome */
 .nsl-h{display:flex;justify-content:space-between;margin-top:8px}
 .nsl-h .note{margin:0}
+
+/* sliders da barra: largura total e cor do tema */
+input[type=range]{width:100%;accent-color:var(--acc);display:block;margin:6px 0 10px}
+.nsl{width:100%}
