@@ -45,7 +45,7 @@
     <button class="pill" id="theme" type="button">🫧 <span class="lt">Safira</span></button>
     <button class="pill tab" id="t-relaxar" role="tab" type="button" aria-selected="false">🍃 <span class="lt">Relaxar</span></button>
     <button class="pill tab" id="t-painel" role="tab" type="button" aria-selected="true">💎 <span class="lt">Painel</span></button>
-    <a class="pill" id="graphbtn" href="https://ivgraph.com/app/" target="_blank" rel="noopener">🕸️ <span class="lt">Grafo</span></a>
+    <a class="pill" id="graphbtn" href="#habitos">📅 <span class="lt">Hábitos</span></a>
     <button class="pill tab" id="t-ajustes" role="tab" type="button" aria-selected="false">⚙️ <span class="lt">Ajustes</span></button>
   </div>
   <button class="pill" id="exit" type="button" hidden>🍃 Sair do relaxar</button>
@@ -106,7 +106,7 @@
 
   <div class="col">
    <section class="panel">
-     <h2 style="display:flex;justify-content:space-between;align-items:center">Gavetas <button class="pill" id="edG" type="button" style="font-size:15px">✏️</button></h2>
+     <h2 style="display:flex;justify-content:space-between;align-items:center">Gavetas <a class="pill" href="https://ivgraph.com/app/" target="_blank" rel="noopener" style="font-size:15px;margin-left:auto;margin-right:8px">🕸️ Grafo</a><button class="pill" id="edG" type="button" style="font-size:15px">✏️</button></h2>
      <div class="grid" id="drawers"></div>
      <div class="edbox" id="drawersEd" hidden></div>
      <p class="note">Toque para abrir. Use o ✏️ para editar nomes, ícones e links.</p>
@@ -121,10 +121,33 @@
  </div>
 </div>
 
+
 <section class="panel" id="v-ajustes" hidden>
   <h2 style="font-size:26px;margin:0 0 14px">⚙️ Ajustes</h2>
   <div id="set"></div>
 </section>
+
+<section class="panel" id="v-habitos" hidden>
+  <div class="hh-top">
+    <h2>📅 Hábitos</h2>
+    <p class="hh-hoje" id="hhoje"></p>
+    <div class="cnt hh-pg" id="hpg"></div>
+  </div>
+  <div class="hh-nav">
+    <button class="pill" id="hprev" type="button" aria-label="Semana anterior">‹</button>
+    <button class="pill" id="hnext" type="button" aria-label="Próxima semana">›</button>
+    <b id="hwk"></b>
+    <button class="pill" id="hhoj" type="button">Hoje</button>
+  </div>
+  <div id="hgrid" class="hgrid"></div>
+  <details class="lst" id="hmore" hidden>
+    <summary><span>📦 Pausados e arquivados</span><span class="cnt" id="hmn">0</span></summary>
+    <ul id="hml"></ul>
+  </details>
+  <p class="note">Toque num quadradinho para marcar. Nos hábitos com número, ele abre para digitar a quantidade.</p>
+</section>
+<button class="btn" id="hnew" type="button" aria-label="Novo hábito">＋</button>
+
 <section class="foco" id="v-foco" hidden>
   <button class="pill back" id="fback" type="button">← Painel</button>
   <div class="tm">
@@ -196,7 +219,7 @@
   <button class="bn" id="b-theme" type="button"><i>🫧</i>Tema</button>
   <button class="bn" id="b-relaxar" type="button" aria-selected="false"><i>🍃</i>Relaxar</button>
   <button class="bn mid" id="b-painel" type="button" aria-selected="true"><i>💎</i>Painel</button>
-  <a class="bn" id="b-grafo" href="https://ivgraph.com/app/" target="_blank" rel="noopener"><i>🕸️</i>Grafo</a>
+  <a class="bn" id="b-habitos" href="#habitos"><i>📅</i>Hábitos</a>
   <button class="bn" id="b-ajustes" type="button" aria-selected="false"><i>⚙️</i>Ajustes</button>
   <button class="bn" id="b-exit" type="button"><i>↩️</i>Voltar</button>
   <button class="bn" id="b-back" type="button"><i>↩️</i>Voltar</button>

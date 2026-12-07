@@ -383,3 +383,69 @@ li.it{row-gap:0}
 /* sliders da barra: largura total e cor do tema */
 input[type=range]{width:100%;accent-color:var(--acc);display:block;margin:6px 0 10px}
 .nsl{width:100%}
+
+/* hábitos */
+#v-habitos{display:grid;gap:12px;width:min(560px,100%);justify-self:center}
+
+.hh-top h2{margin:0;font-size:26px}
+.hh-hoje{margin:4px 0 8px;color:var(--mute)}
+.hh-hoje::first-letter{text-transform:uppercase}
+.hh-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hh-nav b{margin:0 6px;font-size:16px}
+.hgrid{display:grid;gap:4px}
+.hrow{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.hrow.hhead{border-top:0;padding:0}
+
+.hhead .hinfo{display:none}
+.hinfo{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+.hic{grid-row:span 2;width:44px;height:44px;padding:0;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 50%,transparent);font-size:24px;display:grid;place-items:center}
+.htx b{display:block;font-size:17px;overflow-wrap:anywhere}
+.htx small{color:var(--mute);font-size:13px}
+.hpr{grid-column:2;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px;font-weight:700}
+.hdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.hdl{display:grid;justify-items:center;padding:4px 0;border-radius:10px;color:var(--mute)}
+.hdl small{font-size:11px;font-weight:800}
+.hdl b{font:700 15px "Rajdhani",var(--font)}
+.hdl.hoje{background:var(--ink);color:var(--bg)}
+.hc{position:relative;aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 55%,transparent);color:var(--ink);font:700 17px "Rajdhani",var(--font)}
+.hc::before{content:"";position:absolute;inset:auto 0 0 0;height:var(--f,0%);background:var(--c);opacity:.85;transition:height .35s ease}
+.hc span{position:relative;z-index:1}
+.hc.full{color:var(--bg)}
+.hc.full::before{opacity:1}
+.hc.off{opacity:.4}
+.hc.hoje{border-color:var(--c)}
+.hvazio{display:grid;gap:4px;padding:26px 8px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:var(--r)}
+.hvazio b{color:var(--ink);font-size:18px}
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:16px}
+.hed{width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;justify-items:stretch;position:relative;padding-top:24px}
+.hed h2{margin:0;padding-right:36px}
+.hlb{margin:6px 0 0;font-weight:800;color:var(--mute);font-size:14px}
+.hdsel{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.hdb{padding:10px 0;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:13px}
+.hdb.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.hsw{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid transparent}
+.hsw.on{border-color:var(--ink)}
+input[type=color]{width:38px;height:30px;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent}
+
+.hc{text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.hc.full{text-shadow:none}
+.hc.skip{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--mute);font-size:22px}
+.hc.skip::before{display:none}
+.hh-pg{color:var(--mute);font-weight:700;font-size:15px}
+.hh-pg .pb{flex:1;width:auto}
+.hx{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:18px;z-index:2}
+.hq-box{position:relative;width:min(380px,100%);padding:26px 18px 18px;gap:10px}
+.hbig{width:76px;height:76px;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 50%,transparent);display:grid;place-items:center;font-size:40px}
+.hnm{font-size:19px;text-align:center}
+.hnum{display:flex;align-items:baseline;justify-content:center;gap:8px;color:var(--mute)}
+.hnum b{font:800 46px/1 "Rajdhani",var(--font);color:var(--ink)}
+.pb.big{width:100%;height:10px}
+.hbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.hbt.in{grid-template-columns:1fr auto}
+.hbt .pill{border-radius:14px;padding:12px;text-align:center}
+.hbt input{min-width:0;border-radius:14px}
+.hbt .hok{border-color:var(--ok);color:var(--ok)}
+.hsk{width:100%;border-radius:14px;padding:12px;color:var(--mute);background:transparent;box-shadow:none}
+#hnew{display:none;position:fixed;right:20px;bottom:24px;z-index:15;width:58px;height:58px;padding:0;border-radius:50%;font-size:32px;line-height:1;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+body.v-habitos #hnew{display:grid}
+@media (max-width:699px){#hnew{bottom:calc(var(--nav-h,46px) + 32px + env(safe-area-inset-bottom,0px))}}
