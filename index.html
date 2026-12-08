@@ -134,22 +134,24 @@
     <div class="cnt hh-pg" id="hpg"></div>
   </div>
   <div class="hh-nav">
-    <button class="pill" id="hprev" type="button" aria-label="Semana anterior">‹</button>
-    <button class="pill" id="hnext" type="button" aria-label="Próxima semana">›</button>
-    <b id="hwk"></b>
     <button class="pill" id="hhoj" type="button">Hoje</button>
-  </div>
+    <b id="hwk"></b>
+    <div class="hh-arr">
+      <button class="pill" id="hprev" type="button" aria-label="Semana anterior">‹</button>
+      <button class="pill" id="hnext" type="button" aria-label="Próxima semana">›</button>
+    </div>
+</div>
   <div id="hgrid" class="hgrid"></div>
   <details class="lst" id="hmore" hidden>
     <summary><span>📦 Pausados e arquivados</span><span class="cnt" id="hmn">0</span></summary>
     <ul id="hml"></ul>
   </details>
   <p class="note">Toque num quadradinho para marcar. Nos hábitos com número, ele abre para digitar a quantidade.</p>
+  <button class="btn" id="hnew" type="button" aria-label="Novo hábito">＋</button>
 </section>
-<button class="btn" id="hnew" type="button" aria-label="Novo hábito">＋</button>
+
 
 <section class="foco" id="v-foco" hidden>
-  <button class="pill back" id="fback" type="button">← Painel</button>
   <div class="tm">
     <svg viewBox="0 0 200 200" aria-hidden="true">
       <circle cx="100" cy="100" r="88" fill="none" stroke="var(--track)" stroke-opacity=".8" stroke-width="9"/>
@@ -163,10 +165,11 @@
     <input type="number" id="tmin" min="1" max="180" aria-label="Minutos"><span class="mode">min</span>
   </div>
   <div class="rw ctr"><button class="btn" id="tgo" type="button">Iniciar</button><button class="pill" id="trs" type="button">Resetar</button></div>
+  <button class="pill" id="fback" type="button">↩️ Voltar</button>
 </section>
 
 <section class="foco" id="v-cartas" hidden>
-  <button class="pill back" id="cback" type="button">← Painel</button>
+  <button class="pill" id="cback" type="button">↩️ Voltar</button>
   <b id="cnum">0/0</b>
   <div class="cwrap">
     <div class="cst" id="cst"></div>

@@ -231,7 +231,7 @@ input.sbar{width:min(360px,90vw);text-align:center;border-radius:999px;padding:1
 }
 
 .csrow{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px}
-#cnew,.cico{width:46px;height:46px;padding:0;border-radius:50%;font-size:0!important;display:grid;place-items:center}
+#cnew,.cico{width:46px;height:46px;padding:0;border-radius:50%;font-size:22px;display:grid;place-items:center}
 .cst:empty{cursor:pointer}
 .cst:empty::after{content:"➕\A Nova carta";white-space:pre;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--w);height:var(--h);display:grid;place-items:center;text-align:center;border:5px dashed var(--line);border-radius:var(--r);color:var(--mute);font-weight:800;font-size:clamp(16px,1.3vw,20px)}
 .cst:empty:hover::after{border-color:var(--acc);color:var(--acc)}
@@ -390,13 +390,13 @@ input[type=range]{width:100%;accent-color:var(--acc);display:block;margin:6px 0 
 .hh-top h2{margin:0;font-size:26px}
 .hh-hoje{margin:4px 0 8px;color:var(--mute)}
 .hh-hoje::first-letter{text-transform:uppercase}
-.hh-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.hh-nav b{margin:0 6px;font-size:16px}
+.hh-nav{display:flex;align-items:center;gap:8px}
+.hh-nav b{flex:1;text-align:center;font-size:16px}
 .hgrid{display:grid;gap:4px}
 .hrow{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
 .hrow.hhead{border-top:0;padding:0}
 
-.hhead .hinfo{display:none}
+@media (max-width:699px){.hhead .hinfo{display:none}}
 .hinfo{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
 .hic{grid-row:span 2;width:44px;height:44px;padding:0;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 50%,transparent);font-size:24px;display:grid;place-items:center}
 .htx b{display:block;font-size:17px;overflow-wrap:anywhere}
@@ -449,3 +449,28 @@ input[type=color]{width:38px;height:30px;padding:0;border:1px solid var(--line);
 #hnew{display:none;position:fixed;right:20px;bottom:24px;z-index:15;width:58px;height:58px;padding:0;border-radius:50%;font-size:32px;line-height:1;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 body.v-habitos #hnew{display:grid}
 @media (max-width:699px){#hnew{bottom:calc(var(--nav-h,46px) + 32px + env(safe-area-inset-bottom,0px))}}
+
+.hh-arr{display:flex;gap:6px}
+.htx{cursor:pointer}
+@media (min-width:700px){
+  #v-habitos{position:relative}
+  .hh-top{padding-right:56px}
+  #hnew{position:absolute;top:14px;right:14px;bottom:auto;width:46px;height:46px;font-size:26px}
+}
+@media (max-width:699px){#v-habitos{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+.hbt.p4{grid-template-columns:1fr 1fr 1fr 52px}
+.hbt .hm{padding:12px 0;font-size:20px}
+.hopt.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.hst{margin:0;font-weight:800;text-align:center;min-height:1.4em}
+.hst.ok{color:var(--ok)}
+.hst.no{color:#ef6a63}
+.hc.miss{border-color:#ef6a63}
+.hc.miss::before{height:100%;background:#ef6a63;opacity:.4}
+input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px}
+@media (min-width:700px){
+  #v-habitos{width:min(740px,100%)}
+  .hhead .hinfo{visibility:hidden}
+  .hrow{grid-template-columns:230px 1fr;align-items:center;gap:16px}
+  .hdays{max-width:460px;width:100%;justify-self:end}
+}
