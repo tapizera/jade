@@ -365,7 +365,7 @@ function navAjustes(){
   g.appendChild(rw([
     btn(NAV.m==="pill"?"💊 Pílula":"📱 Padrão",function(){NAV.m=NAV.m==="pill"?"classic":"pill";applyNav();buildSettings()}),
     btn(NAV.txt?"✅ Texto":"❌ Texto",function(){NAV.txt=!NAV.txt;applyNav();buildSettings()}),
-    btn("↩️ Resetar",function(){NAV=Object.assign({},NAV_DEF);applyNav();buildSettings()})]));
+    btn("↩️ Resetar",function(){if(!confirm("Resetar os ajustes da barra de navegação?"))return;NAV=Object.assign({},NAV_DEF);applyNav();buildSettings()})]));
   var nd=mk("details","lst");nd.appendChild(mk("summary","","🎚️ Ajustar tamanhos e transparência"));
   nd.appendChild(sl("Transparência",NAV.op,20,90,"%",function(x){NAV.op=x;applyNav()}));
   nd.appendChild(sl("Desfoque",NAV.blur,0,30,"px",function(x){NAV.blur=x;applyNav()}));
