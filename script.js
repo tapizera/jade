@@ -629,7 +629,7 @@ function hRow(h,mon,tk){
 
 if(prev&&feitos===prev){r.classList.add("hall");r.style.setProperty("--c",h.c)}
   
-if(hEd){var ar=mk("div","hmv"),p=HB.h.indexOf(h),up=mk("button","pill","▲"),dn=mk("button","pill","▼");up.onclick=function(){if(p>0){HB.h.splice(p-1,0,HB.h.splice(p,1)[0]);hSave();hRender()}};dn.onclick=function(){if(p<HB.h.length-1){HB.h.splice(p+1,0,HB.h.splice(p,1)[0]);hSave();hRender()}};ar.appendChild(up);ar.appendChild(dn);inf.appendChild(ar)}
+if(hEd){var ar=mk("div","hmv"),p=HB.h.indexOf(h),up=mk("button","pill","▲"),dn=mk("button","pill","▼");up.onclick=function(){if(p>0){HB.h.splice(p-1,0,HB.h.splice(p,1)[0]);hSave();hRender()}};dn.onclick=function(){if(p<HB.h.length-1){HB.h.splice(p+1,0,HB.h.splice(p,1)[0]);hSave();hRender()}};ar.appendChild(up);ar.appendChild(dn);r.appendChild(ar);r.classList.add("hedit")}
   inf.appendChild(ic);inf.appendChild(tx);inf.appendChild(pr);r.appendChild(inf);r.appendChild(ds);return r}
 
 function hHora(h,k,dd){
