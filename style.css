@@ -488,3 +488,13 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
 .hrow.hedit .hdays{display:none}
 .hh-top h2{font-size:30px;margin:0}
 #v-habitos>h2{font-size:30px;margin:0}
+
+/* roda à esquerda + Foco/Cartas à direita, só no celular */
+.side{display:contents}
+@media (max-width:699px){
+  .hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:12px;align-items:center}
+  .hero .core{padding:12px}
+  .hero .reactor{width:min(160px,40vw)}
+  .side{display:grid;gap:12px;align-content:center;min-width:0}
+  .side .timer{flex-wrap:wrap}
+}
