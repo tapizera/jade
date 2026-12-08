@@ -173,10 +173,11 @@ function render(){
   var open=total-done;
   $("bar").style.strokeDashoffset=490.1*(1-(total?done/total:1));
   $("bar").style.stroke=open?"var(--warm)":"var(--ok)";
-  $("num").textContent=open;
+  var mob=window.matchMedia("(max-width:699px)").matches;
+  $("num").textContent=mob?(total?Math.round(done/total*100):100)+"%":open;
   var st=$("status");
   if(!open){st.textContent="Tudo feito";st.className="status good"}
-  else{st.textContent=done+" de "+total+" feitos";st.className="status warn"}}
+  else{st.textContent=done+(mob?"/":" de ")+total+" feitos";st.className="status warn"}}
   
 $("form").onsubmit=function(e){
   e.preventDefault();var v=$("in").value.trim();if(!v)return;
