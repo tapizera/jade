@@ -493,12 +493,13 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
 .side{display:contents}
 @media (max-width:699px){
   .hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:12px;align-items:center}
-  .hero .core{padding:12px}
-  .hero .reactor{width:min(160px,40vw)}
-  .side{display:grid;gap:12px;align-content:center;min-width:0}
-  .side .timer{flex-wrap:wrap}
   .hero .core{min-width:0;width:100%;box-sizing:border-box;padding:12px 8px}
+  .hero .reactor{width:min(160px,40vw)}
   .hero .status{font-size:14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
-  .hero .side .timer h2{font-size:16px;line-height:1.2}
-  .hero .side .btn{padding:8px 14px}
+  .side{display:grid;gap:12px;align-content:center;min-width:0}
+  .side .timer{position:relative;display:block;padding:14px 64px 14px 14px;min-height:112px}
+  .side .timer h2{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.15;margin:0}
+  .side .ico{font-size:44px;line-height:1;flex:none}
+  .side .ttl span{display:block}
+  .side .timer .btn{position:absolute;top:14px;right:14px;width:42px;height:48px;padding:0;font-size:0;border-radius:0;clip-path:polygon(0 0,100% 50%,0 100%)}
 }
