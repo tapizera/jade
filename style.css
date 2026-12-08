@@ -486,3 +486,4 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
 .hmv{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
 .hmv .pill{padding:4px 10px}
 .hrow.hedit .hdays{display:none}
+.hh-top h2{font-size:30px;margin:0}
