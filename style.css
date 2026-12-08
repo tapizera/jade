@@ -481,3 +481,15 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
 .hrow.hall::before{content:"✔";position:absolute;top:10px;right:12px;color:var(--c);font-size:22px;font-weight:800;line-height:1}
 .hrow.hall .hdays{position:relative}
 .hrow.hall .hdays::after{content:"";position:absolute;left:-2%;right:-2%;top:50%;height:4px;background:var(--ink);border-radius:4px;transform:rotate(-1.5deg);z-index:2;pointer-events:none}
+
+/* desliga as regras antigas */
+.hrow.hall .htx b{text-decoration:none;color:inherit}
+.hrow.hall .htx b::after{content:none}
+.hrow.hall .hc::after{content:none}
+
+/* visual novo */
+.hrow{position:relative}
+.hrow.hall .htx{padding-right:28px}
+.hrow.hall::before{content:"✔";position:absolute;top:10px;right:12px;color:var(--c);font-size:22px;font-weight:800;line-height:1}
+.hrow.hall .hdays{position:relative}
+.hrow.hall .hdays::after{content:"";position:absolute;left:-2%;right:-2%;top:50%;height:4px;background:var(--ink);border-radius:4px;transform:rotate(-1.5deg);z-index:2;pointer-events:none}
