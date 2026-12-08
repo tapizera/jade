@@ -489,17 +489,30 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
 .hh-top h2{font-size:30px;margin:0}
 #v-habitos>h2{font-size:30px;margin:0}
 
-/* roda à esquerda + Foco/Cartas à direita, só no celular */
+/* painel mobile: roda à esquerda, cards à direita, listas compactas */
 .side{display:contents}
+.ar{display:none}
 @media (max-width:699px){
   .hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:12px;align-items:center}
   .hero .core{min-width:0;width:100%;box-sizing:border-box;padding:12px 8px}
   .hero .reactor{width:min(160px,40vw)}
-  .hero .status{font-size:14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
-  .side{display:grid;gap:12px;align-content:center;min-width:0}
-  .side .timer{position:relative;display:block;padding:14px 64px 14px 14px;min-height:112px}
-  .side .timer h2{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.15;margin:0}
-  .side .ico{font-size:44px;line-height:1;flex:none}
-  .side .ttl span{display:block}
-  .side .timer .btn{position:absolute;top:14px;right:14px;width:42px;height:48px;padding:0;font-size:0;border-radius:0;clip-path:polygon(0 0,100% 50%,0 100%)}
+  .hero .lbl{display:none}
+  .hero .big{font-size:46px;transform:translateY(5px)}
+  .hero .status{font-size:14px;line-height:1.2;white-space:nowrap}
+  .side{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:center;min-width:0}
+  .side .timer{position:relative;overflow:hidden;display:flex;align-items:center;min-height:96px;padding:10px 46px 10px 10px}
+  .side .timer h2{display:flex;align-items:center;gap:6px;margin:0;font-size:14px;line-height:1.15;min-width:0}
+  .side .ico{font-size:32px;line-height:1;flex:none}
+  .side .ttl{min-width:0}
+  .side .ttl span{display:block;white-space:nowrap}
+  .side .timer .btn{position:absolute;top:0;right:0;bottom:0;width:38px;height:auto;padding:0;font-size:0;border-radius:0;clip-path:polygon(100% 0,100% 100%,0 50%)}
+
+  h2:has(#roll){white-space:nowrap;gap:8px}
+  #roll,#edL{flex:none;width:56px;height:56px;padding:0;margin:0!important;border-radius:50%;font-size:12px!important;line-height:1.15;text-align:center;white-space:normal;word-spacing:60px}
+  form.cap{flex-wrap:nowrap;align-items:center}
+  #sel{flex:0 0 32%;width:32%;min-width:0;padding:10px 6px}
+  #in{flex:1;min-width:0}
+  form.cap .btn{flex:none;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center}
+  form.cap .btn .t{display:none}
+  form.cap .btn .ar{display:block;width:22px;height:22px}
 }
