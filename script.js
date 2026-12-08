@@ -625,6 +625,8 @@ function hRow(h,mon,tk){
   if(h.q)tx.appendChild(mk("small","",tm?"acordar até "+hHM(h.m):"meta "+hFmt(h.m)+(h.u?" "+h.u:"")));
   var pr=mk("div","hpr"),pb=mk("span","pb"),pf=mk("i");pf.style.width=(prev?Math.round(feitos/prev*100):0)+"%";pf.style.background=h.c;
   pb.appendChild(pf);pr.appendChild(pb);pr.appendChild(mk("span","",feitos+"/"+prev));
+
+if(prev&&feitos===prev){r.classList.add("hall");r.style.setProperty("--c",h.c)}
   inf.appendChild(ic);inf.appendChild(tx);inf.appendChild(pr);r.appendChild(inf);r.appendChild(ds);return r}
 
 function hHora(h,k,dd){
@@ -742,7 +744,7 @@ function hRender(){
   if(!sch)pg.textContent="Nada previsto hoje";
   else{var pb=mk("span","pb"),pf=mk("i");pf.style.width=pc+"%";pb.appendChild(pf);pg.appendChild(mk("span","",dn+"/"+sch));pg.appendChild(pb);pg.appendChild(mk("span","",pc+"%"))}
   g.textContent="";
-  if(!act.length){var em=mk("div","hvazio");em.appendChild(mk("b","","Nenhum hábito por aqui"));em.appendChild(mk("span","","Crie o primeiro: escolha um emoji, os dias e, se quiser, uma meta com número."));g.appendChild(em)}
+  if(!act.length){var em=mk("div","hvazio");em.appendChild(mk("b","","+ Novo Hábito"));em.onclick=function(){hEdit(null)};g.appendChild(em)}
   else{
     var hd=mk("div","hrow hhead"),dh=mk("div","hdays");hd.appendChild(mk("div","hinfo"));
     for(var i=0;i<7;i++){var dd=hDay(mon,i),s=mk("span","hdl"+(hKey(dd)===tk?" hoje":""));s.appendChild(mk("small","",HDIA[i]));s.appendChild(mk("b","",String(dd.getDate())));dh.appendChild(s)}
