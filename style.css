@@ -493,30 +493,63 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
 .side{display:contents}
 .ar{display:none}
 @media (max-width:699px){
-  .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:stretch}
+  /* proporção: roda à esquerda : cards à direita (aumenta o 2º número pra cards mais largos) */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
   .hero .core{min-width:0;width:100%;box-sizing:border-box;padding:12px 8px}
-  .hero .reactor{width:min(150px,38vw)}
+
+  /* roda da % */
+  .hero .reactor{width:min(150px,38vw)} 
   .hero .lbl{display:none}
   .hero .big{font-size:46px;transform:translateY(5px)}
   .hero .status{font-size:14px;line-height:1.2;white-space:nowrap}
   .side{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:center;min-width:0}
+
+  /* foco e pausa */
+  /* espaço reservado pro triângulo dentro de cada card (aumenta pra texto não passar por baixo dele) */
   .side .timer{position:relative;overflow:hidden;display:flex;align-items:center;min-height:84px;padding:10px 46px 10px 10px}
-  .side .timer h2{display:flex;align-items:center;gap:6px;margin:0;font-size:14px;line-height:1.15;min-width:0}
+  .side .timer h2{display:flex;align-items:center;gap:6px;margin:0;font-size:16px;line-height:1.15;min-width:0}
   .side .ico{font-size:32px;line-height:1;flex:none}
   .side .ttl{min-width:0}
   .side .ttl span{display:block;white-space:nowrap}
+
+  /* triangulo abrir */
   .side .timer .btn{position:absolute;top:0;right:0;bottom:0;width:38px;height:auto;padding:0;font-size:0;border-radius:0;clip-path:polygon(100% 0,100% 100%,0 50%)}
 
-h2:has(#roll){white-space:nowrap;gap:8px;font-size:22px}
-  #roll,#edL{flex:none;width:60px;height:60px;padding:0;margin:0!important;border-radius:16px;font-size:12px!important;line-height:1.15;text-align:center;white-space:normal;word-spacing:60px}
-#roll{margin-left:auto!important;margin-right:8px!important}
-form.cap{flex-wrap:nowrap;align-items:center}
+  /* roleta e editar */
+  h2:has(#roll){
+    white-space:nowrap;
+    gap:8px;
+    font-size:22px
+  }
+  #roll,#edL{
+    flex:none;
+    width:auto;
+    height:40px;
+    padding:0 11px;
+    margin:0!important;
+    border-radius:999px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:1px;
+    font-size:15px!important;
+    line-height:1;
+    white-space:nowrap;
+    word-spacing:normal
+  }
+  #roll{
+    margin-left:auto!important;
+    margin-right:0px!important /*distancia entre editar e roleta*/
+  }
+  form.cap{flex-wrap:nowrap;align-items:center}
   #sel{flex:0 0 32%;width:32%;min-width:0;padding:10px 6px}
   #in{flex:1;min-width:0}
   form.cap .btn{flex:none;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center}
   form.cap .btn .t{display:none}
   form.cap .btn .ar{display:block;width:22px;height:22px}
-  .cols{grid-template-columns:minmax(0,1fr)}
+
+  /* minhas listas */
+  .cols{grid-template-columns:minmax(0,2fr)}
   .panel{min-width:0;max-width:100%}
   #fback,#cback{display:none}
 }
