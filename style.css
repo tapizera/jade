@@ -474,3 +474,8 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
   .hrow{grid-template-columns:230px 1fr;align-items:center;gap:16px}
   .hdays{max-width:460px;width:100%;justify-self:end}
 }
+
+.hvazio{cursor:pointer}
+.hrow.hall .htx b{text-decoration:line-through;color:var(--mute)}
+.hrow.hall .htx b::after{content:" ✔";color:var(--c)}
+.hrow.hall .hc::after{content:"";position:absolute;left:14%;right:14%;top:50%;height:3px;background:var(--ink);transform:rotate(-35deg);border-radius:3px;z-index:2}
