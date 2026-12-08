@@ -553,3 +553,18 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
   .panel{min-width:0;max-width:100%}
   #fback,#cback{display:none}
 }
+
+/* PC: "+ Novo hábito" no canto superior direito, ✏️ Editar à esquerda dele */
+@media (min-width:700px){
+  #v-habitos #hnew{position:absolute;top:14px;right:14px;bottom:auto;width:auto;height:44px;padding:0 18px;border-radius:999px;font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  #v-habitos #hedit{position:absolute!important;top:14px!important;right:184px!important;height:44px;display:inline-flex;align-items:center}
+}
+
+#hnew .hn-txt{display:none}
+@media (min-width:700px){#hnew .hn-txt{display:inline}}
+
+/* PC: mais espaço entre Editar e Novo hábito, e emoji descolado do texto */
+@media (min-width:700px){
+  #v-habitos #hedit{right:171px!important}
+  #v-habitos #hedit .he-ico{margin-right:4px}
+}
