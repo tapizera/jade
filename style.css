@@ -588,11 +588,10 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
   }
 }
 
-/* triângulo estilo carta nos cards Foco e Cartas (PC) */
-.side .timer{position:relative;overflow:hidden}
-.side .timer::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
-  border-right:140px solid var(--acc);
-  border-top:80px solid transparent;
-  border-bottom:80px solid transparent;
-  z-index:0 }
-.side .timer>*{position:relative;z-index:1}
+/* triângulo estilo carta nos cards Foco e Cartas (só PC) */
+@media (min-width:700px){
+  .side .timer{position:relative;overflow:hidden}
+  .side .timer::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
+    border-right:180px solid var(--acc);border-top:52px solid transparent;border-bottom:52px solid transparent;z-index:0}
+  .side .timer>*{position:relative;z-index:1}
+}
