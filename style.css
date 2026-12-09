@@ -47,7 +47,7 @@ h2{margin:0 0 10px;font-size:19px;font-weight:800;color:var(--acc)}
 .spin{transform-origin:100px 100px;animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bar{transition:stroke-dashoffset .6s ease,stroke .3s}
-.big{font:800 56px var(--font);fill:var(--ink)}
+.big{font:750 47px var(--font);fill:var(--ink)}
 .lbl{font:600 13px var(--font);fill:var(--mute)}
 .status{margin:6px 0 0;text-align:center;font-size:17px;font-weight:700}
 .status.warn{color:var(--warm)}.status.good{color:var(--ok)}
@@ -587,3 +587,12 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
     gap: 6px !important;
   }
 }
+
+/* triângulo estilo carta nos cards Foco e Cartas (PC) */
+.side .timer{position:relative;overflow:hidden}
+.side .timer::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
+  border-right:140px solid var(--acc);
+  border-top:80px solid transparent;
+  border-bottom:80px solid transparent;
+  z-index:0 }
+.side .timer>*{position:relative;z-index:1}
