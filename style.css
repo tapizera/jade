@@ -518,21 +518,21 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
   /* roleta e editar */
   h2:has(#roll){
     white-space:nowrap;
-    gap:8px;
-    font-size:22px
+    gap:6px;
+    font-size:17px
   }
   #roll,#edL{
     flex:none;
     width:auto;
-    height:40px;
-    padding:0 11px;
+    height:36px;
+    padding:0 9px;
     margin:0!important;
     border-radius:999px;
     display:inline-flex;
     align-items:center;
     justify-content:center;
     gap:1px;
-    font-size:15px!important;
+    font-size:13px!important;
     line-height:1;
     white-space:nowrap;
     word-spacing:normal
@@ -598,6 +598,6 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
 .side .timer h2{padding-right:22px}
 
 @media (max-width:699px){
-  .col h2{font-size:17px}
-  #roll,#edL{font-size:13px!important;padding:5px 10px}
+  #v-habitos #hedit{position:absolute;top:16px;right:16px;height:40px;padding:0 14px}
+  .hh-top{padding-right:100px}
 }
