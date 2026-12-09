@@ -54,22 +54,22 @@ jade/
 - [x] Tema Safira 🫧
 - [x] Nova paleta do Jade, inspirada em floresta 🍃
 - [x] Efeito de vagalumes no modo Relaxar 🐝
-- [ ] Ícones próprios 💡
-- [ ] Sons ambiente? 🎶
+- [x] Ícones próprios 💡
+- [x] Sons ambiente 🎶
 - [x] Editar gavetas da vida 💖
-- [ ] Informações do significado de cada coisa (num modo tutorial) 🎓
+- [x] Modo tutorial 🎓
 - [x] Reordenar e Renomear listas 🪧
 - [x] Porcentagem das listas 💯
 - [x] Subitens 📝
-- [ ] Calendário? 📅
-- [ ] Notas diárias? ✍️
-- [ ] Afirmações pra comparar percepções ao longo do tempo? 👀
+- [x] Calendário 📅
+- [x] Notas diárias ✍️
+- [x] Afirmações pra comparar percepções ao longo do tempo 👀
 - [x] Indeciso? - roleta de decisões 🎡
-- [ ] Lembretes? 🔔
-- [ ] Habit Tracker? 📅
-- [ ] Anexar imagem nas tarefas 🖼️
-- [ ] Anexar links nas tarefa 🔗
-- [ ] Integração com Notion? ❓
+- [x] Lembretes 🔔
+- [x] Habit Tracker 📅
+- [x] Anexar imagem nas tarefas 🖼️
+- [x] Anexar links nas tarefas 🔗
+- [x] Notion por arquivo Markdown (exportar/importar) 📤
 
 ## 💚 Inspirações
 

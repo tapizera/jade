@@ -71,6 +71,10 @@
      <p class="status" id="status"></p>
    </section>
    <div class="side">
+   <section class="panel timer">
+     <h2 style="margin:0"><span class="ico">📓</span> <span class="ttl"><span>Diário</span> <span>e Agenda</span></span></h2>
+     <a class="btn" href="#diario" aria-label="Abrir Diário e Agenda">Abrir</a>
+   </section>
     <section class="panel timer">
      <h2 style="margin:0"><span class="ico">⌛</span> <span class="ttl"><span>Foco e</span> <span>Pausa</span></span></h2>
      <a class="btn" href="#foco" aria-label="Abrir Foco e Pausa">Abrir</a>
@@ -143,7 +147,7 @@
       <button class="pill" id="hprev" type="button" aria-label="Semana anterior">‹</button>
       <button class="pill" id="hnext" type="button" aria-label="Próxima semana">›</button>
     </div>
-</div>
+  </div>
   <div id="hgrid" class="hgrid"></div>
   <details class="lst" id="hmore" hidden>
     <summary><span>📦 Pausados e arquivados</span><span class="cnt" id="hmn">0</span></summary>
@@ -151,6 +155,16 @@
   </details>
   <p class="note">Toque num quadradinho para marcar. Nos hábitos com número, ele abre para digitar a quantidade.</p>
   <button class="btn" id="hnew" type="button" aria-label="Novo hábito">＋<span class="hn-txt"> Novo hábito</span></button>
+</section>
+
+
+<section class="panel" id="v-diario" hidden>
+  <div class="dtabs">
+    <button class="pill on" data-d="cal" type="button">📅 Calendário</button>
+    <button class="pill" data-d="rem" type="button">🔔 Lembretes</button>
+    <button class="pill" data-d="aff" type="button">👀 Afirmações</button>
+  </div>
+  <div id="dbody"></div>
 </section>
 
 
@@ -193,6 +207,17 @@
   <button class="pill" id="cback" type="button">↩️ Voltar</button>
 
 </section>
+
+<section class="foco" id="v-relaxar" hidden>
+  <div class="rw ctr">
+    <button class="pill snd" type="button" data-k="rain">🌧️ Chuva</button>
+    <button class="pill snd" type="button" data-k="waves">🌊 Ondas</button>
+    <button class="pill snd" type="button" data-k="wind">🍃 Vento</button>
+    <button class="pill snd" type="button" data-k="fire">🔥 Fogueira</button>
+  </div>
+  <input type="range" id="svol" min="0" max="100" aria-label="Volume dos sons">
+</section>
+
 <div id="am" hidden>
   <div class="rbox">
     <b id="amt">Ações</b>
