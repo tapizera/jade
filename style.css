@@ -598,5 +598,6 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
 .side .timer h2{padding-right:22px}
 
 @media (max-width:699px){
-  .col h2:first-child{font-size:17px}
+  .col h2{font-size:17px}
+  #roll,#edL{font-size:13px!important;padding:5px 10px}
 }
