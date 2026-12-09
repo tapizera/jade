@@ -507,7 +507,7 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
   /* foco e pausa */
   /* espaço reservado pro triângulo dentro de cada card (aumenta pra texto não passar por baixo dele) */
   .side .timer{position:relative;overflow:hidden;display:flex;align-items:center;min-height:84px;padding:10px 46px 10px 10px}
-  .side .timer h2{display:flex;align-items:center;gap:6px;margin:0;font-size:16px;line-height:1.15;min-width:0}
+  .side .timer h2{display:flex;align-items:center;gap:6px;margin:0;font-size:16px;line-height:1.15;min-width:0;padding-right:22px}
   .side .ico{font-size:32px;line-height:1;flex:none}
   .side .ttl{min-width:0}
   .side .ttl span{display:block;white-space:nowrap}
@@ -594,4 +594,9 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
   .side .timer::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
     border-right:180px solid var(--acc);border-top:52px solid transparent;border-bottom:52px solid transparent;z-index:0}
   .side .timer>*{position:relative;z-index:1}
+}
+.side .timer h2{padding-right:22px}
+
+@media (max-width:699px){
+  .col h2:first-child{font-size:17px}
 }
