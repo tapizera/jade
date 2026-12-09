@@ -519,7 +519,7 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
   /* espaço reservado pro triângulo dentro de cada card (aumenta pra texto não passar por baixo dele) */
 
   .side .timer{position:relative;overflow:hidden;display:flex;align-items:center;min-height:84px;padding:10px 46px 10px 10px}
-  .side .timer h2{display:flex;align-items:center;gap:6px;margin:0;font-size:16px;line-height:1.15;min-width:0}
+  .side .timer h2{display:flex;align-items:center;gap:6px;margin:0;font-size:16px;line-height:1.15;min-width:0;padding-right:22px}
   .side .ico{font-size:32px;line-height:1;flex:none}
   .side .ttl{min-width:0}
   .side .ttl span{display:block;white-space:nowrap}
@@ -530,21 +530,21 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
   /* roleta e editar */
   h2:has(#roll){
     white-space:nowrap;
-    gap:8px;
-    font-size:22px
+    gap:6px;
+    font-size:17px
   }
   #roll,#edL{
     flex:none;
     width:auto;
-    height:40px;
-    padding:0 11px;
+    height:36px;
+    padding:0 9px;
     margin:0!important;
     border-radius:999px;
     display:inline-flex;
     align-items:center;
     justify-content:center;
     gap:1px;
-    font-size:15px!important;
+    font-size:13px!important;
     line-height:1;
     white-space:nowrap;
     word-spacing:normal
@@ -619,20 +619,9 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
 
 /* triângulo estilo carta nos cards Foco e Cartas (PC) */
 .side .timer{position:relative;overflow:hidden}
-
-/* .side .timer::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
+.side .timer::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
   border-right:140px solid var(--acc);
   border-top:80px solid transparent;
   border-bottom:80px solid transparent;
-  z-index:0 
-} */
-
-.side .timer::before{content:"";position:absolute;right:0;top:0;bottom:0;width:125px;background:var(--acc);border-radius:60px 0 0 60px;z-index:0}
+  z-index:0 }
 .side .timer>*{position:relative;z-index:1}
-#cback{margin-top:-6px}
-.timer .btn{clip-path:none;border-radius:12px}
-
-.hh-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.hh-top h2{margin:0;flex:1}
-.hh-top .hh-hoje,.hh-top .hh-pg{flex-basis:100%}
-#v-habitos #hedit{width:auto;margin-left:auto}
