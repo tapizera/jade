@@ -26,29 +26,16 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10.5" ry="13.8" fill="var(--acc)" fill-opacity=".22" stroke="var(--acc)" stroke-width="1.8"/></svg>
     <div><h1>Jade</h1><p class="sub" id="greet">Olá</p></div>
   </div>
-  <!--
-  <div class="right">
-    <div class="tabs" role="tablist">
-      <button class="pill tab" id="t-painel" role="tab" type="button" aria-selected="true">💎 Painel</button>
-      <button class="pill tab" id="t-relaxar" role="tab" type="button" aria-selected="false">🍃 Relaxar</button>
-      <button class="pill tab" id="t-ajustes" role="tab" type="button" aria-selected="false">⚙️ Ajustes</button>
-    </div>
-    <a class="pill" id="graphbtn" href="https://ivgraph.com/app/" target="_blank" rel="noopener">🕸️ Grafo</a>
-    <button class="pill" id="exit" type="button" hidden>🍃 Sair do relaxar</button>
-    <button class="pill" id="theme" type="button">🫧 Safira</button>
-    <div class="clock"><span id="clk">--:--</span><small id="dt"></small></div>
-  </div>
-  -->
+
   <!-- Abas centralizadas (PC) -->
   <div class="right">
   <div class="tabs" role="tablist">
     <button class="pill" id="theme" type="button">🫧 <span class="lt">Safira</span></button>
-    <button class="pill tab" id="t-relaxar" role="tab" type="button" aria-selected="false">🍃 <span class="lt">Relaxar</span></button>
+    <button class="pill tab" id="t-diario" role="tab" type="button" aria-selected="false">📓 <span class="lt">Diário</span></button>
     <button class="pill tab" id="t-painel" role="tab" type="button" aria-selected="true">💎 <span class="lt">Painel</span></button>
-    <a class="pill" id="graphbtn" href="#habitos">📅 <span class="lt">Hábitos</span></a>
+    <a class="pill tab" id="t-habitos" href="#habitos">📅 <span class="lt">Hábitos</span></a>
     <button class="pill tab" id="t-ajustes" role="tab" type="button" aria-selected="false">⚙️ <span class="lt">Ajustes</span></button>
   </div>
-  <button class="pill" id="exit" type="button" hidden>🍃 Sair do relaxar</button>
   <div class="clock"><span id="clk">--:--</span><small id="dt"></small></div>
 </div>
 </header>
@@ -71,9 +58,14 @@
      <p class="status" id="status"></p>
    </section>
    <div class="side">
-   <section class="panel timer">
-     <h2 style="margin:0"><span class="ico">📓</span> <span class="ttl"><span>Diário</span> <span>e Agenda</span></span></h2>
+   <!-- <section class="panel timer">
+     <h2 style="margin:0"><span class="ico">🍃</span> <span class="ttl"><span>Relaxar</span></h2>
      <a class="btn" href="#diario" aria-label="Abrir Diário e Agenda">Abrir</a>
+   </section> -->
+   <section class="panel timer">
+     <h2 style="margin:0"><span class="ico">🍃</span> <span class="ttl"><span>Relaxar</span></span></h2>
+     <a class="btn" href="#relaxar" aria-label="Abrir Relaxar">Abrir</a>
+   </section>
    </section>
     <section class="panel timer">
      <h2 style="margin:0"><span class="ico">⌛</span> <span class="ttl"><span>Foco e</span> <span>Pausa</span></span></h2>
@@ -216,6 +208,7 @@
     <button class="pill snd" type="button" data-k="fire">🔥 Fogueira</button>
   </div>
   <input type="range" id="svol" min="0" max="100" aria-label="Volume dos sons">
+  <button class="pill" id="exit" type="button">↩️ Voltar</button>
 </section>
 
 <div id="am" hidden>
@@ -248,9 +241,10 @@
 
 <nav id="bnav" aria-label="Navegação">
   <button class="bn" id="b-theme" type="button"><i>🫧</i>Tema</button>
-  <button class="bn" id="b-relaxar" type="button" aria-selected="false"><i>🍃</i>Relaxar</button>
+  <!-- <button class="bn" id="b-relaxar" type="button" aria-selected="false"><i>🍃</i>Relaxar</button> -->
+  <button class="bn" id="b-diario" type="button"><i>📓</i>Diário</button>
   <button class="bn mid" id="b-painel" type="button" aria-selected="true"><i>💎</i>Painel</button>
-  <a class="bn" id="b-habitos" href="#habitos"><i>📅</i>Hábitos</a>
+  <button class="bn" id="b-habitos" type="button" aria-selected="false" href="#habitos"><i>📅</i>Hábitos</a>
   <button class="bn" id="b-ajustes" type="button" aria-selected="false"><i>⚙️</i>Ajustes</button>
   <button class="bn" id="b-exit" type="button"><i>↩️</i>Voltar</button>
   <button class="bn" id="b-back" type="button"><i>↩️</i>Voltar</button>

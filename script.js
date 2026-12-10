@@ -35,11 +35,12 @@ var VIEWS=["painel","ajustes","foco","relaxar","cartas","habitos","diario"];
 function view(){var h=location.hash.slice(1);if(VIEWS.indexOf(h)<0)h="painel";
   VIEWS.forEach(function(v){var s=$("v-"+v);if(s)s.hidden=v!==h;var t=$("t-"+v);if(t)t.setAttribute("aria-selected",String(v===h));var b=$("b-"+v);if(b)b.setAttribute("aria-selected",String(v===h))});
   VIEWS.forEach(function(v){document.body.classList.toggle("v-"+v,v===h||(v==="foco"&&h==="cartas"))});
-  $("exit").hidden=h!=="relaxar"}
+  on("exit",toPainel)}
   VIEWS.forEach(function(v){var t=$("t-"+v);if(t)t.onclick=function(){location.hash=v};var b=$("b-"+v);if(b)b.onclick=function(){location.hash=v}});
   ["t-painel","b-painel"].forEach(function(id){var e=$(id),f=e&&e.onclick;if(e)e.onclick=function(){f();scrollTo({top:0,behavior:"smooth"})}});
 function toPainel(){location.hash="painel"}
-$("exit").onclick=toPainel;$("fback").onclick=toPainel;
+// $("exit").onclick=toPainel;
+$("fback").onclick=toPainel;
 $("b-exit").onclick=toPainel;
 $("b-back").onclick=toPainel;
 addEventListener("keydown",function(e){if(e.key==="Escape"&&(location.hash==="#relaxar"||location.hash==="#foco"))toPainel()});
@@ -571,10 +572,10 @@ kRender();
 (function(){
   var tabs=document.querySelector(".tabs");if(!tabs||!window.IntersectionObserver)return;
   var f=document.createElement("div");f.id="fnav";f.setAttribute("aria-label","Navegação rápida");document.body.appendChild(f);
-  var items=["theme","t-relaxar","t-painel","graphbtn","t-ajustes"].map(function(id){var o=$(id),el;
+  var items=["theme","t-diario","t-painel","t-habitos","t-ajustes"].map(function(id){var o=$(id),el;if(!o)return null;
     if(o.tagName==="A"){el=document.createElement("a");el.href=o.getAttribute("href");if(o.getAttribute("href").charAt(0)!=="#"){el.target="_blank";el.rel="noopener"}}
     else{el=document.createElement("button");el.type="button";el.onclick=function(){o.click()}}
-    el.className="pill";f.appendChild(el);return{o:o,el:el}});
+    el.className="pill";f.appendChild(el);return{o:o,el:el}}).filter(Boolean);
   function sync(){items.forEach(function(it){var t=it.o.textContent.trim();it.el.textContent=t.split(" ")[0];it.el.title=t;it.el.setAttribute("aria-label",t);it.el.setAttribute("aria-selected",it.o.getAttribute("aria-selected")||"false")})}
   sync();
   new MutationObserver(sync).observe(tabs,{attributes:true,subtree:true,childList:true,characterData:true});
