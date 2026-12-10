@@ -729,16 +729,22 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   h2:has(#roll) { font-size: 18px !important; gap: 5px !important; }
   #roll, #edL { height: 34px !important; padding: 0 9px !important; font-size: 13px !important; }
 
-  /* 3 cards do Painel sem cortar texto */
-  .side .timer { padding: 8px 54px 8px 10px !important; }
-  .side .timer .btn { width: 48px !important; }
-  .side .timer h2 { font-size: 14px !important; }
-  .side .ico { font-size: 24px !important; }
+  /* 3 cards do Painel sem cortar texto (ATUALIZADO sem os botões de abrir) */
+  .side .timer {
+    padding: 12px !important;
+    justify-items: center !important;
+    text-align: center !important;
+    cursor: pointer !important;
+  }
+  .side .timer .btn { display: none !important; }
+  .side .timer h2 { font-size: 16px !important; justify-content: center !important; }
+  .side .ico { font-size: 26px !important; }
 
   /* 4. Aumenta um pouco o "concluído" e o número dentro do anel só no celular */
   .hero .big { font-size: 52px !important; }
   .hero .lbl { font-size: 17px !important; transform: translateY(-2px) !important; }
 
+  
   /* 1. Abas do Diário: só emojis em pílula compacta grudadinha acima da navbar */
   #v-diario .dtabs {
     position: sticky !important;
