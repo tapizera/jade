@@ -8,14 +8,15 @@ Painel pessoal de foco e organização, feito em **HTML, CSS e JavaScript puro**
 
 ## ✨ O que tem aqui
 
-- 🗓️ **Painel:** saudação, relógio e data, frase motivacional com efeito glitch e anel de progresso com os pendentes
-- ✅ **Minhas listas:** capture ideias e tarefas rápido, marque como feito e acompanhe o progresso
-- 🗄️ **Gavetas:** atalhos com nome, ícone e link para os seus lugares de sempre
-- 📱 **Qual app para quê:** tabela pessoal de qual app resolve cada necessidade
-- ⏱️ **Foco e pausa:** timer com 5, 15, 25 e 50 min (ou o tempo que você quiser), com aviso sonoro e vibração
-- 🍃 **Relaxar:** modo imersivo que esconde os painéis e deixa só o fundo e o relógio
-- 🕸️ **Grafo:** atalho para o meu grafo de notas
-- ⚙️ **Ajustes:** nome, fundo de cada tema, listas, apps e backup
+- 💎 **Painel:** saudação dinâmica, relógio e data, frase motivacional com efeito glitch, anel de progresso geral e atalhos rápidos para **Relaxar**, **Foco e Pausa** e **Cartas Se-Então**
+- ✅ **Minhas listas:** capture ideias e tarefas rápido, crie subitens, anexe links e imagens, acompanhe a porcentagem de cada lista e use a **🎡 Roleta** para decidir o que fazer agora
+- 📅 **Hábitos:** acompanhamento semanal com metas de marcação simples, quantidade ou horário limite, além de histórico e pausas
+- 📓 **Diário:** calendário com notas diárias, **🔔 Lembretes** com notificação e som, e **👀 Afirmações** com gráfico de evolução ao longo do tempo
+- ⏱️ **Foco e pausa:** cronômetro personalizável (5, 15, 25, 50 min ou tempo livre) com aviso sonoro e vibração
+- 🃏 **Cartas Se-Então:** planos de ação rápida (*SE acontecer X → ENTÃO faço Y*) com modos de visualização e sorteio
+- 🍃 **Relaxar:** modo imersivo com sons ambiente combináveis (**Chuva**, **Ondas**, **Vento** e **Fogueira**) e controle de volume
+- 🗄️ **Gavetas & Qual app para quê:** atalhos rápidos personalizáveis e tabela pessoal de organização
+- ⚙️ **Ajustes:** personalização de nome, fundo próprio por tema, barra de navegação mobile, **🎓 Modo tutorial**, backup em `.json` e importação/exportação em Markdown (`.md`) para o **Notion**
 
 ## 🎨 Temas
 
@@ -44,7 +45,7 @@ jade/
 ├── style.css             # temas, layout e efeitos
 ├── script.js             # lógica (listas, timer, temas, ajustes)
 ├── manifest.webmanifest  # configuração do app instalável
-└── icon-*.png            # ícones
+└── icons/                # ícones e favicons dos temas Jade e Safira
 ```
 
 ## 🛣️ Próximos passos
