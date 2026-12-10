@@ -734,6 +734,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 55%, transparent);
 }
 
+/* Cola o texto "Relaxar" no ícone 🍃 à esquerda no PC */
 @media (min-width: 700px) {
   .side .timer h2 {
     display: flex !important;
@@ -742,3 +743,20 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
     gap: 10px !important;
   }
 }
+
+/* Dá espaço entre os textos explicativos, botões e inputs em Lembretes e Afirmações */
+#v-diario #dbody {
+  display: grid;
+  gap: 14px;
+}
+#v-diario #dbody .note,
+#v-diario #dbody .rw {
+  margin: 0;
+}
+#v-diario #dbody > .pill {
+  justify-self: start;
+}
+
+/* Afasta textos, botões e inputs nas abas Lembretes e Afirmações */
+#dbody { display: grid; gap: 14px; }
+#dbody .note, #dbody .rw { margin: 0; }
