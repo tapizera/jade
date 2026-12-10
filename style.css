@@ -509,17 +509,12 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
   .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
   .hero .core{min-width:0;width:100%;padding:18px 8px}
   .hero .reactor{width:min(150px,38vw);margin-top:-4px}
-  .hero .big{font-size:46px}
-  .hero .lbl{transform:translateY(-5px)}
   .hero .status{font-size:14px;line-height:1.2;white-space:nowrap}
   .side{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:center;min-width:0}
-  .side .timer{min-height:64px;padding:8px 72px 8px 10px}
-  .side .timer h2{display:flex;align-items:center;gap:2px;font-size:16px;line-height:1.15;min-width:0}
-  .side .ico{font-size:30px;line-height:1;flex:none}
-  .side .ttl{min-width:0;margin-left:-4px}
+  .side .timer{min-height:64px}
+  .side .ico{line-height:1;flex:none}
+  .side .ttl{min-width:0}
   .side .ttl span{display:block;white-space:nowrap}
-  .side .timer .btn{width:64px;font-size:0}
-  .side .timer .btn::after{content:"➜";font-size:22px;line-height:1}
 
   h2:has(#roll){white-space:nowrap;gap:8px;font-size:22px}
   #roll,#edL{flex:none;width:auto;height:40px;padding:0 11px;margin:0!important;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:1px;font-size:15px!important;line-height:1;white-space:nowrap}
@@ -663,7 +658,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 8px !important;
+    gap: 7px !important;
     width: 100% !important;
     font-size: 16px !important;
   }
