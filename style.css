@@ -737,7 +737,14 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
     cursor: pointer !important;
   }
   .side .timer .btn { display: none !important; }
-  .side .timer h2 { font-size: 16px !important; justify-content: center !important; }
+  .side .timer h2 {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    font-size: 16px !important;
+  }
   .side .ico { font-size: 26px !important; }
 
   /* 4. Aumenta um pouco o "concluído" e o número dentro do anel só no celular */
@@ -796,6 +803,5 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 .dc.sel {
   background: var(--acc) !important;
   color: var(--bg) !important;
-  box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 55%, transpar
-                                 ent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 55%, transparent);
 }
