@@ -760,3 +760,12 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 /* Afasta textos, botões e inputs nas abas Lembretes e Afirmações */
 #dbody { display: grid; gap: 14px; }
 #dbody .note, #dbody .rw { margin: 0; }
+
+.side .timer,
+.side .timer h2,
+.side .timer .ttl,
+.side .timer .ttl span {
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  color: var(--acc) !important;
+}
