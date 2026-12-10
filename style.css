@@ -701,44 +701,54 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   #v-relaxar .snd { width: 100% !important; justify-content: center !important; }
 }
 
-/* Novo Layout do Painel (pq a rodela da % tá apertada com os 3 botao do lado (laele) */
+/* Novo Layout 2 do Painel (pq a rodela da % tá apertada com os 3 botao do lado (laele) */
 @media (max-width: 699px) {
+  /* Pílula do Diário numa linha só */
+  #v-diario .dtabs {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    width: max-content !important;
+    gap: 8px !important;
+    padding: 6px 12px !important;
+  }
+
+  /* Grade 2x2 simétrica no topo do Painel */
   .hero {
     display: grid !important;
-    grid-template-columns: 1fr !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
+    align-items: stretch !important;
   }
 
-  /* Card horizontal compacto da rodela */
+  /* Libera os 3 cards do .side para entrarem direto na grade 2x2 */
+  .side {
+    display: contents !important;
+  }
+
+  /* ↖️ Rodela de % (Linha 1, Coluna 1) */
   .hero .core {
-    display: grid !important;
-    grid-template-columns: auto 1fr !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
     align-items: center !important;
-    gap: 14px !important;
-    padding: 12px 16px !important;
-    text-align: left !important;
+    padding: 12px 8px !important;
+    gap: 6px !important;
+    text-align: center !important;
   }
   .hero .reactor {
-    width: 108px !important;
+    width: 96px !important;
     margin: 0 !important;
   }
-  .hero .big { font-size: 38px !important; }
-  .hero .lbl { font-size: 13px !important; }
-  .hero .status {
-    margin: 0 !important;
-    font-size: 16px !important;
-    white-space: normal !important;
-  }
+  .hero .big { font-size: 34px !important; }
+  .hero .lbl { font-size: 12px !important; transform: translateY(-2px) !important; }
+  .hero .status { font-size: 13px !important; margin: 0 !important; }
 
-  /* 3 botões lado a lado em 1 linha limpa */
-  .side {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
+  /* Estilo uniforme dos 3 cards na grade 2x2 */
   .side .timer {
-    min-height: 78px !important;
-    padding: 10px 6px !important;
+    min-height: 124px !important;
+    padding: 12px 8px !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
@@ -747,11 +757,29 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   .side .timer h2 {
     flex-direction: column !important;
     justify-content: center !important;
-    gap: 6px !important;
-    font-size: 13px !important;
-    line-height: 1.15 !important;
+    gap: 8px !important;
+    font-size: 15px !important;
+    line-height: 1.2 !important;
   }
-  .side .ico { font-size: 24px !important; }
+  .side .ico { font-size: 28px !important; }
   .side .ttl span { display: inline !important; }
   .side .timer .note { display: none !important; }
+
+  /* ↗️ Foco e Pausa (Linha 1, Coluna 2) */
+  .side .timer:nth-child(2) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+
+  /* ↙️ Relaxar (Linha 2, Coluna 1) */
+  .side .timer:nth-child(1) {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+
+  /* ↘️ Cartas Se-Então (Linha 2, Coluna 2) */
+  .side .timer:nth-child(3) {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
 }
