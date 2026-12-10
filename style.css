@@ -1,4 +1,3 @@
-:root{
   /*
   --bg:#0e1b15;--bg2:#16301f;--panel:#142a1f;--line:#2f503c;--ink:#e8f0da;--mute:#9db89f;--acc:#7fd6a0;--acc2:#d9b45a;--warm:#e8b04a;--ok:#9be3a6;--track:#21402f */
   --bg:#0a1f17;--bg2:#1e5740;--panel:#122f24;--line:#2f7050;--ink:#eaf5dc;--mute:#9fc4a6;--acc:#78d98a;--acc2:#e6d878;--warm:#f2c14e;--ok:#a6f08a;--track:#1e4a38;
@@ -558,21 +557,6 @@ input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:cent
 li.it .lk{flex:0 0 calc(100% - 28px);margin:0 0 4px 28px;color:var(--acc);font-size:.9em;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
 li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cursor:zoom-in}
 
-/* sons ambiente (Relaxar) */
-/* #v-relaxar{position:fixed;left:0;right:0;bottom:24px;z-index:5;padding:0 12px;gap:10px}
-#svol{width:min(260px,80%)}
-.snd.on,.dtabs .pill.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-@media (max-width:699px){#v-relaxar{bottom:calc(var(--nav-h,46px) + 34px + env(safe-area-inset-bottom,0px))}} */
-
-/* sons ambiente (Relaxar) 
-#v-relaxar{display:grid;justify-items:center;align-content:center;min-height:calc(100dvh - 120px);gap:14px;padding:0 12px}
-#svol{width:min(260px,80%)}
-.snd.on,.dtabs .pill.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-@media (max-width:699px){
-  #v-relaxar{min-height:calc(100dvh - var(--nav-h,46px) - 110px)}
-  .v-relaxar #exit{display:none}
-} */
-
 /* sons ambiente (Relaxar) — ancorado na base e discreto */
 #v-relaxar{position:fixed;left:0;right:0;bottom:-235px;top:auto;z-index:25;padding:0 12px;display:grid;justify-items:center;gap:12px;opacity:.78;transition:opacity .25s ease}
 #v-relaxar:hover,#v-relaxar:focus-within{opacity:1}
@@ -582,7 +566,6 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   #v-relaxar{bottom:calc(var(--nav-h,46px) + 28px + env(safe-area-inset-bottom,0px));opacity:1}
   #v-relaxar #exit{display:none}
 }
-
 
 /* diário */
 #v-diario{display:grid;gap:12px;width:min(740px,100%);justify-self:center}
@@ -788,6 +771,9 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
   /* 3. Relaxar no celular: mais pra baixo + grade 2x2 nos botões de som */
   #v-relaxar {
+    position: fixed !important; 
+    left: 0 !important; 
+    right: 0 !important;
     bottom: 24px !important;
     top: auto !important;
   }
