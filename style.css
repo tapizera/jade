@@ -661,6 +661,10 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
     width: 100% !important;
     font-size: 16px !important;
   }
+  .side .timer .ttl {
+    flex: none !important;
+    margin-left: 0 !important;
+  }
   .side .ico { font-size: 26px !important; }
 
   /* Aumenta um pouco o "concluído" e o número dentro do anel só no celular */
@@ -668,12 +672,19 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   .hero .lbl { font-size: 17px !important; transform: translateY(-2px) !important; }
 
   /* Abas do Diário: só emojis em pílula compacta grudadinha acima da navbar */
+    /* Libera o fixed do Diário e gruda a pílula de emojis acima da navbar na tela inteira */
+  #v-diario {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding-bottom: 64px !important;
+  }
   #v-diario .dtabs {
-    position: sticky !important;
-    bottom: calc(var(--nav-h, 46px) + 18px + env(safe-area-inset-bottom, 0px)) !important;
-    order: 2 !important;
+    position: fixed !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    bottom: calc(var(--nav-h, 46px) + 22px + env(safe-area-inset-bottom, 0px)) !important;
+    margin: 0 !important;
     width: fit-content !important;
-    margin: 12px auto 0 !important;
     z-index: 19 !important;
     display: flex !important;
     gap: 6px !important;
@@ -681,6 +692,8 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
     border-radius: 999px !important;
     background: color-mix(in srgb, var(--panel) 92%, transparent) !important;
     border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
     box-shadow: 0 6px 18px rgba(0,0,0,.4) !important;
   }
   #v-diario .dtabs .dt-t { display: none !important; }
