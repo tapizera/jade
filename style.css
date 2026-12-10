@@ -670,6 +670,8 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
   #v-diario { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding-bottom: 64px !important; }
   #v-diario .dtabs {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
     position: fixed !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
@@ -697,4 +699,59 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   #v-relaxar { position: fixed !important; left: 0 !important; right: 0 !important; bottom: 24px !important; top: auto !important; }
   #v-relaxar > div:first-child, #v-relaxar .rw { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; width: min(300px, 86vw) !important; }
   #v-relaxar .snd { width: 100% !important; justify-content: center !important; }
+}
+
+/* Novo Layout do Painel (pq a rodela da % tá apertada com os 3 botao do lado (laele) */
+@media (max-width: 699px) {
+  .hero {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* Card horizontal compacto da rodela */
+  .hero .core {
+    display: grid !important;
+    grid-template-columns: auto 1fr !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 12px 16px !important;
+    text-align: left !important;
+  }
+  .hero .reactor {
+    width: 108px !important;
+    margin: 0 !important;
+  }
+  .hero .big { font-size: 38px !important; }
+  .hero .lbl { font-size: 13px !important; }
+  .hero .status {
+    margin: 0 !important;
+    font-size: 16px !important;
+    white-space: normal !important;
+  }
+
+  /* 3 botões lado a lado em 1 linha limpa */
+  .side {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .side .timer {
+    min-height: 78px !important;
+    padding: 10px 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  .side .timer h2 {
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    font-size: 13px !important;
+    line-height: 1.15 !important;
+  }
+  .side .ico { font-size: 24px !important; }
+  .side .ttl span { display: inline !important; }
+  .side .timer .note { display: none !important; }
 }
