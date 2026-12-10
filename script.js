@@ -912,7 +912,10 @@ function dAff(b){
 function dRender(){
   var b=$("dbody");if(!b)return;b.textContent="";
   document.querySelectorAll("#v-diario .dtabs .pill").forEach(function(x){x.classList.toggle("on",x.dataset.d===dTab)});
-  (dTab==="rem"?dRem:dTab==="aff"?dAff:dCal)(b)}
+  (dTab==="rem"?dRem:dTab==="aff"?dAff:dCal)(b);
+  tutApply();
+}
+  
 function dFire(r){
   r.f=true;dSave();beep();
   if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
@@ -932,20 +935,28 @@ function dCheck(){
 /* modo tutorial */
 var TUT=load("jv.tut",false)===true;
 var TUTL=[
- [".quote","Frase do dia","Uma frase pra te puxar pra ação, com efeito glitch. Toque nela pra trocar. Ela muda sozinha a cada 18 segundos."],
- [".core","Anel de progresso","Mostra a porcentagem de itens concluídos somando todas as suas listas. Fica amarelo enquanto falta coisa e verde quando tudo está feito."],
- ["#v-painel .side .timer:nth-child(1)","Foco e Pausa","Cronômetro de foco com 5, 15, 25 e 50 min (ou o tempo que quiser). Avisa com som e vibração quando acaba."],
- ["#v-painel .side .timer:nth-child(2)","Cartas Se-Então","Cartas de plano: SE acontecer tal coisa, ENTÃO eu faço tal ação. Toque na carta pra virar, use 🎲 pra sortear uma."],
- ["#v-painel .side .timer:nth-child(3)","Diário e Agenda","Calendário com notas do dia, lembretes com aviso e afirmações pra comparar como sua percepção muda com o tempo."],
- ["#v-painel .cols .col:nth-child(2)>.panel","Minhas listas","Capture ideias e tarefas rápido. Toque no ⋯ do item pra renomear, descrever, mover, criar subitem ou anexar link e imagem. A 🎡 Roleta sorteia uma tarefa pendente."],
- ["#v-painel .cols .col:nth-child(3)>.panel:nth-child(1)","Gavetas","Atalhos com nome, ícone e link pros seus lugares de sempre. Use o ✏️ pra editar."],
- ["#v-painel .cols .col:nth-child(3)>.panel:nth-child(2)","Qual app para quê","Sua tabela pessoal de qual app resolve cada necessidade, pra não ficar em dúvida na hora de anotar ou agendar."],
- ["#v-habitos","Hábitos","Marque os quadradinhos de cada dia da semana. Hábitos podem ser só de marcar, de quantidade (ex.: copos d'água) ou de horário (ex.: acordar até as 7h)."],
- ["#v-diario","Diário e Agenda","Calendário: toque num dia pra escrever a nota e criar lembretes. Lembretes: lista de tudo que vai avisar. Afirmações: dê nota de 0 a 10 de vez em quando e veja o gráfico."],
- ["#v-ajustes","Ajustes","Nome, fundo de cada tema, barra de navegação do celular, backup em arquivo e troca de dados com o Notion."]
+ [".quote","Frase do dia","Uma frase pra te puxar pra ação, com efeito glitch. Toque nela pra trocar. Ela muda sozinha a cada 18 segundos.","⚡"],
+ [".core","Anel de progresso","Mostra a porcentagem de itens concluídos somando todas as suas listas. Fica amarelo enquanto falta coisa e verde quando tudo está feito.","💎"],
+ ["#v-painel .side .timer:nth-child(1)","Relaxar","Abre o modo imersivo com sons ambiente combináveis (Chuva, Ondas, Vento e Fogueira) e controle de volume.","🍃"],
+ ["#v-painel .side .timer:nth-child(2)","Foco e Pausa","Cronômetro de foco com 5, 15, 25 e 50 min (ou o tempo que quiser). Avisa com som e vibração quando acaba.","⌛"],
+ ["#v-painel .side .timer:nth-child(3)","Cartas Se-Então","Cartas de plano: SE acontecer tal coisa, ENTÃO eu faço tal ação. Toque na carta pra virar ou use 🎲 pra sortear uma.","🃏"],
+ ["#v-painel .cols .col:nth-child(2)>.panel","Minhas listas","Capture ideias e tarefas rápido. Toque no ⋯ do item pra renomear, descrever, mover, criar subitem ou anexar link e imagem. A 🎡 Roleta sorteia uma tarefa pendente.","✅"],
+ ["#v-painel .cols .col:nth-child(2) details.lst:has(#trl)","Lixeira","Tarefas apagadas ficam guardadas aqui até você esvaziar. Use ↩️ para restaurar pro lugar original ou 🔥 para apagar de vez.","🗑️"],
+ ["#v-painel .cols .col:nth-child(3)>.panel:nth-child(1)","Gavetas","Atalhos com nome, ícone e link pros seus lugares de sempre. Use o ✏️ pra editar.","🗄️"],
+ ["#v-painel .cols .col:nth-child(3)>.panel:nth-child(2)","Qual app para quê","Sua tabela pessoal de qual app resolve cada necessidade, pra não ficar em dúvida na hora de anotar ou agendar.","📱"],
+ ["#v-habitos","Hábitos","Marque os quadradinhos de cada dia da semana. Hábitos podem ser só de marcar, de quantidade (ex.: copos d'água) ou de horário (ex.: acordar até as 7h).","📅"],
+ ["#v-diario:has(.dgrid)","Diário · Calendário","Toque em qualquer dia do calendário para escrever sua nota diária e adicionar lembretes específicos daquela data.","📅"],
+ ["#v-diario:has(.drem):not(:has(.dgrid))","Diário · Lembretes","Crie avisos com data e hora. Eles tocam som e enviam notificação no navegador mesmo se você estiver em outra aba.","🔔"],
+ ["#v-diario:has(.daf), #v-diario:has(input[placeholder*='rotina'])","Diário · Afirmações","Escreva frases sobre você e dê notas de 0 a 10 de tempos em tempos para acompanhar sua evolução no gráfico.","👀"],
+ ["#v-foco","Cronômetro de Foco","Escolha um preset (5, 15, 25, 50 min) ou digite qualquer tempo. O timer continua contando mesmo se você trocar de aba.","⏱️"],
+ ["#v-cartas","Cartas Se-Então","Crie planos SE → ENTÃO, busque na barra, sorteie com 🎲 ou alterne o modo de exibição entre 📄 Padrão, ⚖️ Metade e 🔄 Virar ao tocar.","🃏"],
+ ["#v-relaxar","Sons ambiente","Misture chuva, ondas, vento e fogueira ao mesmo tempo e ajuste o volume geral no controle deslizante.","🎶"],
+ ["#v-ajustes","Ajustes","Nome, fundo próprio de cada tema, estilo e transparência da barra de navegação mobile, backup em .json e exportação/importação em Markdown (.md) para o Notion.","⚙️"]
 ];
+
 function tutShow(t){var o=ov(true),bx=mk("div","rbox hq-box"),xb=mk("button","hx","✕");o.appendChild(bx);xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
-  bx.appendChild(xb);bx.appendChild(mk("div","hbig","🎓"));bx.appendChild(mk("b","hnm",t[1]));bx.appendChild(mk("p","note",t[2]))}
+  bx.appendChild(xb);bx.appendChild(mk("div","hbig",t[3]||"🎓"));bx.appendChild(mk("b","hnm",t[1]));bx.appendChild(mk("p","note",t[2]))}
+
 function tutApply(){
   document.querySelectorAll(".tq").forEach(function(x){x.remove()});
   if(!TUT)return;
