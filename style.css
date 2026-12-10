@@ -656,3 +656,82 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 55%, transparent);
 
 }
+
+/* === AJUSTES FINAIS: MINHAS LISTAS + CALENDÁRIO PC + ABAS DIÁRIO EMBAIXO === */
+
+/* 1. Deixa o Calendário/Diário no PC compacto igual ao do celular */
+@media (min-width: 700px) {
+  #v-diario {
+    width: min(460px, 100%) !important;
+  }
+}
+
+/* 2. Ajustes no celular (dedão + texto sem cortar + Editar sem pular) */
+@media (max-width: 699px) {
+  /* Corrige "Minhas listas" + Roleta + Editar na mesma linha sem pular */
+  h2:has(#roll) {
+    font-size: 18px !important;
+    gap: 5px !important;
+  }
+  #roll, #edL {
+    height: 34px !important;
+    padding: 0 9px !important;
+    font-size: 13px !important;
+  }
+
+  /* Dá espaço pro texto caber inteiro nos 3 cards (Relaxar, Foco, Cartas) */
+  .side .timer {
+    padding: 8px 54px 8px 10px !important;
+  }
+  .side .timer .btn {
+    width: 48px !important;
+  }
+  .side .timer h2 {
+    font-size: 14px !important;
+  }
+  .side .ico {
+    font-size: 24px !important;
+  }
+
+  /* Joga as abas do Diário (Calendário, Lembretes, Afirmações) para baixo pro dedão alcançar */
+  #v-diario {
+    padding-bottom: 58px !important;
+  }
+  #v-diario .dtabs {
+    position: fixed !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    bottom: calc(var(--nav-h, 46px) + 20px + env(safe-area-inset-bottom, 0px)) !important;
+    width: min(92vw, 380px) !important;
+    z-index: 19 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    padding: 4px !important;
+    border-radius: 999px !important;
+    background: color-mix(in srgb, var(--panel) 88%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--acc) 25%, transparent) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,.35) !important;
+  }
+  #v-diario .dtabs .pill {
+    flex: 1 1 0 !important;
+    padding: 7px 6px !important;
+    font-size: 12.5px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  body[data-kb] #v-diario .dtabs {
+    display: none !important;
+  }
+}
+
+/* 3. Dia selecionado no Calendário limpo em qualquer tema */
+.dc.sel {
+  background: var(--acc) !important;
+  color: var(--bg) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 55%, transparent);
+}
