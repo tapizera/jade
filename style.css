@@ -735,3 +735,75 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   color: var(--bg) !important;
   box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 55%, transparent);
 }
+
+/* === CORREÇÕES FINAIS MOBILE + PC === */
+@media (min-width: 700px) {
+  #v-diario { width: min(460px, 100%) !important; }
+}
+
+@media (max-width: 699px) {
+  /* Minhas listas + Roleta + Editar sem pular */
+  h2:has(#roll) { font-size: 18px !important; gap: 5px !important; }
+  #roll, #edL { height: 34px !important; padding: 0 9px !important; font-size: 13px !important; }
+
+  /* 3 cards do Painel sem cortar texto */
+  .side .timer { padding: 8px 54px 8px 10px !important; }
+  .side .timer .btn { width: 48px !important; }
+  .side .timer h2 { font-size: 14px !important; }
+  .side .ico { font-size: 24px !important; }
+
+  /* 4. Aumenta um pouco o "concluído" e o número dentro do anel só no celular */
+  .hero .big { font-size: 52px !important; }
+  .hero .lbl { font-size: 17px !important; transform: translateY(-2px) !important; }
+
+  /* 1. Abas do Diário: só emojis em pílula compacta grudadinha acima da navbar */
+  #v-diario .dtabs {
+    position: sticky !important;
+    bottom: calc(var(--nav-h, 46px) + 18px + env(safe-area-inset-bottom, 0px)) !important;
+    order: 2 !important;
+    width: fit-content !important;
+    margin: 12px auto 0 !important;
+    z-index: 19 !important;
+    display: flex !important;
+    gap: 6px !important;
+    padding: 5px 8px !important;
+    border-radius: 999px !important;
+    background: color-mix(in srgb, var(--panel) 92%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent) !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,.4) !important;
+  }
+  #v-diario .dtabs .dt-t { display: none !important; }
+  #v-diario .dtabs .pill {
+    padding: 6px 14px !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  body[data-kb] #v-diario .dtabs { display: none !important; }
+
+  /* 2. Voltar em Foco, Cartas e Relaxar igual ao PC (embaixo dos botões, sem o #bnav flutuante) */
+  .v-foco #bnav, .v-relaxar #bnav { display: none !important; }
+  #fback, #cback, #v-relaxar #exit { display: inline-flex !important; }
+
+  /* 3. Relaxar no celular: mais pra baixo + grade 2x2 nos botões de som */
+  #v-relaxar {
+    bottom: 24px !important;
+    top: auto !important;
+  }
+  #v-relaxar > div:first-child,
+  #v-relaxar .rw {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: min(300px, 86vw) !important;
+  }
+  #v-relaxar .snd { width: 100% !important; justify-content: center !important; }
+}
+
+.dc.sel {
+  background: var(--acc) !important;
+  color: var(--bg) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 55%, transpar
+                                 ent);
+}
