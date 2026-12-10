@@ -826,3 +826,21 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   box-shadow: 0 0 8px color-mix(in srgb, var(--warm) 60%, transparent);
   transition: width 0.45s ease;
 }
+
+/* Ocultar concluídos sem tirar da posição e badge de data/hora */
+.hide-done li.it.done,
+.hide-done li.sb.done { display: none !important; }
+.done-at { color: var(--mute); font-size: 0.78em; margin-left: 6px; white-space: nowrap; }
+
+.ed-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ed-top .pill {
+  text-align: center;
+  line-height: 1.25;
+  padding: 8px 10px;
+  border-radius: 14px;
+}
