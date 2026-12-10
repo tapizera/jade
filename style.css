@@ -701,54 +701,82 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   #v-relaxar .snd { width: 100% !important; justify-content: center !important; }
 }
 
-/* Novo Layout 2 do Painel (pq a rodela da % tá apertada com os 3 botao do lado (laele) */
 @media (max-width: 699px) {
-  /* Pílula do Diário numa linha só */
-  #v-diario .dtabs {
-    flex-wrap: nowrap !important;
-    white-space: nowrap !important;
-    width: max-content !important;
-    gap: 8px !important;
-    padding: 6px 12px !important;
-  }
-
-  /* Grade 2x2 simétrica no topo do Painel */
   .hero {
     display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: 1fr !important;
     gap: 10px !important;
-    align-items: stretch !important;
   }
 
-  /* Libera os 3 cards do .side para entrarem direto na grade 2x2 */
-  .side {
-    display: contents !important;
-  }
-
-  /* ↖️ Rodela de % (Linha 1, Coluna 1) */
+  /* Transforma o card da rodela em Barra HUD moderna */
   .hero .core {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
     display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: center !important;
-    padding: 12px 8px !important;
-    gap: 6px !important;
-    text-align: center !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    padding: 14px 16px !important;
+    gap: 8px !important;
+    text-align: left !important;
   }
   .hero .reactor {
-    width: 96px !important;
+    width: auto !important;
+    height: auto !important;
     margin: 0 !important;
   }
-  .hero .big { font-size: 34px !important; }
-  .hero .lbl { font-size: 12px !important; transform: translateY(-2px) !important; }
-  .hero .status { font-size: 13px !important; margin: 0 !important; }
+  .hero .reactor svg {
+    display: none !important;
+  }
+  .hero .core .center,
+  .hero .reactor > div {
+    position: static !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 6px !important;
+  }
+  .hero .big { font-size: 26px !important; line-height: 1 !important; }
+  .hero .lbl { font-size: 13px !important; transform: none !important; }
+  .hero .status { margin: 0 !important; font-size: 13px !important; color: var(--mute) !important; }
 
-  /* Estilo uniforme dos 3 cards na grade 2x2 */
+  /* Mostra "40% concluído" na esquerda da Barra HUD */
+  .hero .core::before {
+    content: attr(data-pct) " concluído" !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: var(--acc) !important;
+    line-height: 1 !important;
+  }
+
+  /* Faixa dinâmica de progresso na base do card */
+  .hero .core::after {
+    content: "" !important;
+    width: 100% !important;
+    height: 8px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(
+      90deg,
+      var(--acc) 0%,
+      var(--acc) var(--pct, 0%),
+      var(--track) var(--pct, 0%),
+      var(--track) 100%
+    ) !important;
+    margin-top: 2px !important;
+    transition: background 0.35s ease !important;
+  }
+
+  .xphud {
+    order: 2 !important;
+  }
+
+  .side {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
   .side .timer {
-    min-height: 124px !important;
-    padding: 12px 8px !important;
+    min-height: 78px !important;
+    padding: 10px 6px !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
@@ -757,29 +785,44 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   .side .timer h2 {
     flex-direction: column !important;
     justify-content: center !important;
-    gap: 8px !important;
-    font-size: 15px !important;
-    line-height: 1.2 !important;
+    gap: 6px !important;
+    font-size: 13px !important;
+    line-height: 1.15 !important;
   }
-  .side .ico { font-size: 28px !important; }
+  .side .ico { font-size: 24px !important; }
   .side .ttl span { display: inline !important; }
   .side .timer .note { display: none !important; }
+}
 
-  /* ↗️ Foco e Pausa (Linha 1, Coluna 2) */
-  .side .timer:nth-child(2) {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-  }
-
-  /* ↙️ Relaxar (Linha 2, Coluna 1) */
-  .side .timer:nth-child(1) {
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-  }
-
-  /* ↘️ Cartas Se-Então (Linha 2, Coluna 2) */
-  .side .timer:nth-child(3) {
-    grid-column: 2 !important;
-    grid-row: 2 !important;
-  }
+/* === BARRA DOURADA DE XP (PC + MOBILE) === */
+.xphud {
+  width: 100%;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  display: grid;
+  gap: 5px;
+}
+.xptop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--warm);
+}
+.xptrack {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+.xpfill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--warm), #fde047);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--warm) 60%, transparent);
+  transition: width 0.45s ease;
 }
