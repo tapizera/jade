@@ -604,7 +604,36 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
 /* === CORREÇÕES FINAIS MOBILE + PC === */
 @media (min-width: 700px) {
-  #v-diario { width: min(460px, 100%) !important; }
+  #v-diario {
+    width: min(860px, 100%) !important;
+  }
+
+  /* Quando a aba Calendário estiver aberta (tem .dgrid), divide em 2 colunas */
+  #v-diario #dbody:has(.dgrid) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 20px;
+    row-gap: 10px;
+    align-items: start;
+  }
+
+  /* Navegação (Hoje / Mês) e grade do Calendário ficam na coluna 1 (esquerda) */
+  #v-diario #dbody:has(.dgrid) .hh-nav {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #v-diario #dbody:has(.dgrid) .dgrid {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  /* Nota do dia + Lembretes do dia ocupam a coluna 2 (direita) inteira */
+  #v-diario #dbody:has(.dgrid) .dday {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 699px) {
