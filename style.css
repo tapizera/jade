@@ -720,3 +720,12 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   color: var(--bg) !important;
   box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 55%, transparent);
 }
+
+@media (min-width: 700px) {
+  .side .timer h2 {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+  }
+}
