@@ -618,3 +618,41 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 @media (min-width:1000px){
   .clock{grid-column:3;justify-self:end}
 }
+
+/* === CORREÇÕES FINAIS (CARDS MOBILE + ABAS DIÁRIO + CALENDÁRIO) === */
+@media (max-width: 699px) {
+  /* 1. Dá espaço pro texto caber inteiro nos 3 cards sem cortar */
+  .side .timer {
+    padding: 8px 54px 8px 10px !important;
+  }
+  .side .timer .btn {
+    width: 48px !important;
+  }
+  .side .timer h2 {
+    font-size: 14px !important;
+  }
+  .side .ico {
+    font-size: 24px !important;
+  }
+
+  /* 2. Faz Calendário, Lembretes e Afirmações caberem na mesma linha */
+  .dtabs {
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+  }
+  .dtabs .pill {
+    flex: 1 1 0 !important;
+    padding: 7px 6px !important;
+    font-size: 12.5px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* 3. Garante que o dia selecionado no Calendário fique limpo em qualquer tema */
+.dc.sel {
+  background: var(--acc) !important;
+  color: var(--bg) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 55%, transparent);
+
+}
