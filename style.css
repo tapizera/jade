@@ -573,7 +573,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
 /* diário */
 #v-diario{display:grid;gap:12px;width:min(740px,100%);justify-self:center}
-.dtabs{display:flex;gap:8px;flex-wrap:wrap}
+.dtabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
 .dgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
 .dwd{text-align:center;color:var(--mute);font-weight:800;font-size:11px;padding:4px 0}
 .dc{position:relative;aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:12px;background:color-mix(in srgb,var(--bg) 45%,transparent);color:var(--ink);display:grid;place-items:center;font:700 16px "Rajdhani",var(--font)}
