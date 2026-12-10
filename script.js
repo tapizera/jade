@@ -916,7 +916,7 @@ function dRender(){
 function dFire(r){
   r.f=true;dSave();beep();
   if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
-    try{var o={body:r.t,icon:"icon-192.png",tag:r.id};
+    try{var o={body:r.t,icon:"icons/icon-192.png",tag:r.id};
       if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(function(g){if(g)g.showNotification("🔔 Jade",o);else new Notification("🔔 Jade",o)});
       else new Notification("🔔 Jade",o)}catch(e){}}
   var ov1=ov(false),bx=mk("div","rbox hq-box"),r1=mk("div","hbt");ov1.appendChild(bx);
@@ -1004,8 +1004,8 @@ render();
 
 /* mudar icone jade x safira ao trocar de tema */
 const ICONES = {
-  jade:   { fav: 'favicon-32.png',        apple: 'apple-touch-icon.png' },
-  safira: { fav: 'safira-favicon-32.png', apple: 'safira-apple-touch-icon.png' }
+  jade:   { fav: 'icons/favicon-32.png',        apple: 'icons/apple-touch-icon.png' },
+  safira: { fav: 'icons/safira-favicon-32.png', apple: 'icons/safira-apple-touch-icon.png' }
 };
 
 function trocarIcone(tema) {
