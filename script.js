@@ -593,6 +593,24 @@ function swapL(a,b){var tmp=lists[a];lists[a]=lists[b];lists[b]=tmp;openIdx=open
 function fillListsEd(c){
   c.textContent="";
   var top=mk("div","ed-top");
+  var b1=btn("",function(){
+    hideDone=!hideDone;
+    save("jv.hidedone",hideDone);
+    sfx(hideDone?"sfx_off":"sfx_on");
+    applyHideDone();
+    fillListsEd(c);
+  });
+  b1.innerHTML=hideDone?"✅ Mostrar<br>concluídos":"✔️ Ocultar<br>concluídos";
+  var b2=btn("",function(){
+    showDoneAt=!showDoneAt;
+    save("jv.doneat",showDoneAt);
+    sfx(showDoneAt?"sfx_on":"sfx_off");
+    render();
+    fillListsEd(c);
+  });
+  b2.innerHTML=showDoneAt?"⌚ Ocultar<br>data e hora":"🕒 Mostrar<br>data e hora";
+  top.appendChild(b1);top.appendChild(b2);c.appendChild(top);
+ed-top");
   var b1=btn("",function(){hideDone=!hideDone;save("jv.hidedone",hideDone);applyHideDone();fillListsEd(c)});
   b1.innerHTML=hideDone?"✔️ Ocultando<br>concluídos":"✅ Mostrando<br>concluídos";
   var b2=btn("",function(){showDoneAt=!showDoneAt;save("jv.doneat",showDoneAt);render();fillListsEd(c)});
