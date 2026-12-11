@@ -207,7 +207,7 @@ function render(){
   sel.value=cur<lists.length?cur:"0";
   var box=$("lists");box.textContent="";var total=0,done=0;
   lists.forEach(function(l,k){
-    var d=document.createElement("details");d.className="lst";d.open=openIdx.indexOf(k)>-1;
+    var d=document.createElement("details");d.className="lst";d.open=openIdx.indexOf(k)>-1;    s.onclick=function(){var abrindo=!d.open,p=openIdx.indexOf(k);if(abrindo&&p<0)openIdx.push(k);if(!abrindo&&p>-1)openIdx.splice(p,1);sfx(abrindo?"lista_abrir":"lista_fechar")};
     var u=units(l),dn=u[1],tl=u[0];total+=tl;done+=dn;
     var s=document.createElement("summary");
     var a=document.createElement("span");a.textContent=l.n;
