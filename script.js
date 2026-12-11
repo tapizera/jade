@@ -1,18 +1,3 @@
-  lists.forEach(function(l,k){
-    var d=document.createElement("details");d.className="lst";d.open=openIdx.indexOf(k)>-1;
-    var u=units(l),dn=u[1],tl=u[0];total+=tl;done+=dn;
-    var s=document.createElement("summary");
-    var a=document.createElement("span");a.textContent=l.n;
-    var c=document.createElement("span");c.className="cnt";
-
-    var pc=tl?Math.round(dn/tl*100):0;
-    var c1=document.createElement("span");c1.textContent=dn+"/"+tl;
-    var pb=document.createElement("span");pb.className="pb";var pf=document.createElement("i");pf.style.width=pc+"%";pb.appendChild(pf);
-    var c2=document.createElement("span");c2.textContent=tl?pc+"%":"";
-    c.appendChild(c1);c.appendChild(pb);c.appendChild(c2);
-
-    s.appendChild(a);s.appendChild(c);d.appendChild(s);
-    s.onclick=function(){var abrindo=!d.open,p=openIdx.indexOf(k);if(abrindo&&p<0)openIdx.push(k);if(!abrindo&&p>-1)openIdx.splice(p,1);sfx(abrindo?"lista_abrir":"lista_fechar")};
 var $=function(i){return document.getElementById(i)};
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
@@ -221,7 +206,7 @@ function render(){
   sel.value=cur<lists.length?cur:"0";
   var box=$("lists");box.textContent="";var total=0,done=0;
   lists.forEach(function(l,k){
-    var d=document.createElement("details");d.className="lst";d.open=openIdx.indexOf(k)>-1;    s.onclick=function(){var abrindo=!d.open,p=openIdx.indexOf(k);if(abrindo&&p<0)openIdx.push(k);if(!abrindo&&p>-1)openIdx.splice(p,1);sfx(abrindo?"lista_abrir":"lista_fechar")};
+    var d=document.createElement("details");d.className="lst";d.open=openIdx.indexOf(k)>-1;
     var u=units(l),dn=u[1],tl=u[0];total+=tl;done+=dn;
     var s=document.createElement("summary");
     var a=document.createElement("span");a.textContent=l.n;
@@ -234,6 +219,8 @@ function render(){
     c.appendChild(c1);c.appendChild(pb);c.appendChild(c2);
 
     s.appendChild(a);s.appendChild(c);d.appendChild(s);
+    s.onclick=function(){var abrindo=!d.open,p=openIdx.indexOf(k);if(abrindo&&p<0)openIdx.push(k);if(!abrindo&&p>-1)openIdx.splice(p,1);sfx(abrindo?"lista_abrir":"lista_fechar")};
+                                  
     var ul=document.createElement("ul");
     l.i.forEach(function(it,n){
       var li=document.createElement("li");li.className="it"+(it.d?" done":"");
