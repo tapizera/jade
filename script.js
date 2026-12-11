@@ -574,6 +574,7 @@ function fillDrawersEd(c){
     c.appendChild(cell)});
   if(CFG.drawers.length<12)c.appendChild(btn("+ Adicionar gaveta",function(){CFG.drawers.push({e:"📁",n:"Nova gaveta",d:"",u:""});saveCfg();renderPanel();fillDrawersEd(c)}));
   c.appendChild(mk("p","note","Link opcional, só https. Sem link, tocar na gaveta abre este editor."))}
+
 function fillAppsEd(c){
   c.textContent="";
   CFG.apps.forEach(function(p,k){
@@ -589,7 +590,9 @@ function fillAppsEd(c){
     c.appendChild(cell)});
   if(CFG.apps.length<20)c.appendChild(btn("+ Adicionar app",function(){CFG.apps.push({f:"",a:""});saveCfg();renderPanel();fillAppsEd(c)}));
   c.appendChild(rw([inp("Apps que ficaram de fora (texto livre)",CFG.out,"",function(v){CFG.out=v;saveCfg();renderPanel()})]))}
+
 function swapL(a,b){var tmp=lists[a];lists[a]=lists[b];lists[b]=tmp;openIdx=openIdx.map(function(x){return x===a?b:(x===b?a:x)});commit();fillListsEd($("listsEd"))}
+
 function fillListsEd(c){
   c.textContent="";
   var top=mk("div","ed-top");
@@ -610,12 +613,15 @@ function fillListsEd(c){
   });
   b2.innerHTML=showDoneAt?"⌚ Ocultar<br>data e hora":"🕒 Mostrar<br>data e hora";
   top.appendChild(b1);top.appendChild(b2);c.appendChild(top);
-ed-top");
-  var b1=btn("",function(){hideDone=!hideDone;save("jv.hidedone",hideDone);applyHideDone();fillListsEd(c)});
-  b1.innerHTML=hideDone?"✔️ Ocultando<br>concluídos":"✅ Mostrando<br>concluídos";
-  var b2=btn("",function(){showDoneAt=!showDoneAt;save("jv.doneat",showDoneAt);render();fillListsEd(c)});
-  b2.innerHTML=showDoneAt?"🕒 Mostrando<br>data e hora":"⌚ Ocultando<br>data e hora";
-  top.appendChild(b1);top.appendChild(b2);c.appendChild(top);
+
+  lists.forEach(function(l,k){
+    c.appendChild(rw([
+      inp("Nome da lista",l.n,"",function(v){l.n=v;save("jv.lists3",lists);render()}),
+      btn("▲",function(){if(k>0)swapL(k,k-1)}),
+      btn("▼",function(){if(k<lists.length-1)swapL(k,k+1)}),
+      btn("✕",function(){if(l.i.length&&!confirm("Apagar esta lista e os "+l.i.length+" itens dela?"))return;lists.splice(k,1);if(!lists.length)lists.push({n:"📥 Inbox",i:[]});commit();fillListsEd(c)})]))});
+  if(lists.length<12)c.appendChild(btn("+ Adicionar lista",function(){lists.push({n:"Nova lista",i:[]});commit();fillListsEd(c)}))
+}
 
   lists.forEach(function(l,k){
     c.appendChild(rw([
@@ -653,6 +659,7 @@ function kFill(e,i,o){
   if(km===2&&!ed){var fc=(o===0&&kr)?b:h;e.appendChild(fc);if(kfl&&o===0)fc.classList.add("fl")}
   else{e.appendChild(h);e.appendChild(b)}
   e.onclick=function(){if(o!==0)kGo(i);else if(km===2&&!ed){kr=!kr;kfl=true;kRender();kfl=false}}}
+
 function kRender(){
   var st=$("cst"),n=kc.length,seen={};
   $("cnum").textContent=n?(ki+1)+"/"+n:"0/0";
@@ -661,7 +668,9 @@ function kRender(){
     e.setAttribute("data-o",o);kFill(e,i,o)});
   Object.keys(kn).forEach(function(k){if(seen[k]===undefined){kn[k].remove();delete kn[k]}});
   $("cedit").hidden=$("cdel").hidden=!n;$("cedit").textContent=ke?"✔️":"✏️"}
+
 function kGo(n){var t=Math.max(1,kc.length);ki=((n%t)+t)%t;kr=false;ke=false;kRender()}
+
 function kFind(from){var q=$("csr").value.trim().toLowerCase();if(!q||!kc.length)return;
   for(var j=0;j<kc.length;j++){var i=(from+j)%kc.length,c=kc[i];
     if((c.se+" "+c.en+" "+c.w).toLowerCase().indexOf(q)>-1){kGo(i);return}}}
