@@ -30,21 +30,32 @@ var NAV=Object.assign({},NAV_DEF,load("jv.nav2",{}));
 var XP=load("jv.xp",{t:0});if(!XP||typeof XP.t!=="number")XP={t:0};
 
 /* === MOTOR CENTRAL DE EFEITOS SONOROS (SFX) === */
-var SFX_ON=load("jv.sfx",true)!==false,SFX_POOL={};
-function sfx(nome){
-  if(!SFX_ON)return;
+var SFX_ON=load("jv.sfx",true)!==false,SFX_POOL={},SFX_IDX={};
+var SFX_VAR={
+  tarefa: 3  // <- toca tarefa1 -> tarefa2 -> tarefa3 em loop!
+};
+
+function sfx(nome,force){
+  if(!SFX_ON&&!force)return;
+  var qtd=SFX_VAR[nome]||1,chave=nome;
+  if(qtd>1){
+    var n=(SFX_IDX[nome]||0)+1;
+    if(n>qtd)n=1;
+    SFX_IDX[nome]=n;
+    chave=nome+n;
+  }
   try{
-    var a=SFX_POOL[nome];
+    var a=SFX_POOL[chave];
     if(a){a.currentTime=0;a.volume=0.65;a.play().catch(function(){});return}
-    a=new Audio("sons/"+nome+".mp3");
+    a=new Audio("sons/"+chave+".mp3");
     a.volume=0.65;
     a.onerror=function(){
-      var w=new Audio("sons/"+nome+".wav");
+      var w=new Audio("sons/"+chave+".wav");
       w.volume=0.65;
-      SFX_POOL[nome]=w;
+      SFX_POOL[chave]=w;
       w.play().catch(function(){});
     };
-    SFX_POOL[nome]=a;
+    SFX_POOL[chave]=a;
     a.play().catch(function(){});
   }catch(e){}
 }
@@ -1107,8 +1118,19 @@ function extraAjustes(){
   var g=sec("Som e Ajuda"),n=sec("Notion"),fi=mk("input");
 
   g.appendChild(rw([
-    btn(SFX_ON?"🔊 Efeitos sonoros: ON":"🔇 Efeitos sonoros: OFF",function(){SFX_ON=!SFX_ON;save("jv.sfx",SFX_ON);if(SFX_ON)sfx("tarefa");buildSettings()}),
-    btn(TUT?"🎓 Modo tutorial: ON":"❔ Modo tutorial: OFF",function(){TUT=!TUT;save("jv.tut",TUT);tutApply();buildSettings()})
+    btn(SFX_ON?"🔊 Efeitos sonoros: ON":"🔇 Efeitos sonoros: OFF",function(){
+      SFX_ON=!SFX_ON;
+      save("jv.sfx",SFX_ON);
+      sfx(SFX_ON?"sfx_on":"sfx_off",true);
+      buildSettings();
+    }),
+    btn(TUT?"🎓 Modo tutorial: ligado":"🎓 Modo tutorial: desligado",function(){
+      TUT=!TUT;
+      save("jv.tut",TUT);
+      sfx(TUT?"sfx_on":"sfx_off");
+      tutApply();
+      buildSettings();
+    })
   ]));
 
   g.appendChild(mk("p","note","Com o tutorial ligado aparece um ❔ em cada área. Toque nele pra ver o que ela é e como usar."));
