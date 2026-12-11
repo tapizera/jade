@@ -623,22 +623,11 @@ function fillListsEd(c){
   if(lists.length<12)c.appendChild(btn("+ Adicionar lista",function(){lists.push({n:"Nova lista",i:[]});commit();fillListsEd(c)}))
 }
 
-  lists.forEach(function(l,k){
-    c.appendChild(rw([
-      inp("Nome da lista",l.n,"",function(v){l.n=v;save("jv.lists3",lists);render()}),
-      btn("▲",function(){if(k>0)swapL(k,k-1)}),
-      btn("▼",function(){if(k<lists.length-1)swapL(k,k+1)}),
-      btn("✕",function(){if(l.i.length&&!confirm("Apagar esta lista e os "+l.i.length+" itens dela?"))return;lists.splice(k,1);if(!lists.length)lists.push({n:"📥 Inbox",i:[]});commit();fillListsEd(c)})]))});
-  if(lists.length<12)c.appendChild(btn("+ Adicionar lista",function(){lists.push({n:"Nova lista",i:[]});commit();fillListsEd(c)}))
-}
-
 function togG(){sfx("editar");edG=!edG;$("drawers").hidden=edG;$("drawersEd").hidden=!edG;$("edG").textContent=edG?"✅":"✏️";if(edG)fillDrawersEd($("drawersEd"))}
 function togA(){sfx("editar");edA=!edA;$("apps").hidden=edA;$("appsEd").hidden=!edA;$("edA").textContent=edA?"✅":"✏️";if(edA)fillAppsEd($("appsEd"))}
 function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;$("edL").textContent=edL?"✅ Pronto":"✏️ Editar";if(edL)fillListsEd($("listsEd"))}
 on("edG",togG);on("edA",togA);on("edL",togL);
 
-
-/* cartas SE→ENTÃO */
 var kc=load("jv.cards",[]);if(!Array.isArray(kc))kc=[];
 kc=kc.filter(function(c){return c&&typeof c.se==="string"&&typeof c.en==="string"}).slice(0,200).map(function(c){return{se:sx(c.se,120),en:sx(c.en,400),w:sx(c.w,80),e:sx(c.e,8)}});
 var ki=0,kr=false,ke=false,kn={},km=load("jv.view",0),kfl=false;if([0,1,2].indexOf(km)<0)km=0;
@@ -697,6 +686,7 @@ addEventListener("keydown",function(e){if(location.hash!=="#cartas")return;var t
   if(t==="TEXTAREA"||t==="INPUT"){if(e.key==="Escape")e.target.blur();return}
   if(e.key==="ArrowLeft")kGo(ki-1);else if(e.key==="ArrowRight")kGo(ki+1);else if(e.key==="Escape")toPainel()});
 kRender();
+
 /* barra flutuante só com ícones (PC) */
 (function(){
   var tabs=document.querySelector(".tabs");if(!tabs||!window.IntersectionObserver)return;
