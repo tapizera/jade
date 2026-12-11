@@ -70,12 +70,23 @@ function xpRender(){
   $("xpnum").textContent=i.cur+"/"+i.need+" XP";
   $("xpbar").style.width=i.pct+"%";
 }
+
+function xpToast(txt){
+  var el=mk("div","",txt);
+  el.style.cssText="position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--card,#10261b);color:var(--ink,#fff);border:1px solid var(--acc,#4cc07a);padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;z-index:9999;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:opacity .25s,transform .25s";
+  document.body.appendChild(el);
+  setTimeout(function(){el.style.opacity="0";el.style.transform="translate(-50%,-10px)"},1100);
+  setTimeout(function(){el.remove()},1400);
+}
+
 function addXP(pts,som){
   if(!pts)return;
   var prevLv=xpInfo().lv;
   XP.t=Math.max(0,XP.t+pts);save("jv.xp",XP);xpRender();
   if(pts>0){
-    if(xpInfo().lv>prevLv)sfx("levelup");
+    var up=xpInfo().lv>prevLv;
+    xpToast("+"+pts+" XP"+(up?" · 🔮 Nível "+xpInfo().lv+"!":""));
+    if(up)sfx("levelup");
     else if(som)sfx(som);
   }
 }
