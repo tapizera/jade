@@ -1166,7 +1166,7 @@ function extraAjustes(){
   n.appendChild(mk("p","note","O Notion não deixa sites soltos conversarem direto com ele (bloqueio de segurança), então a ponte é por arquivo: exporte aqui e arraste o .md pra dentro de uma página do Notion. Pra trazer de lá, exporte a página como Markdown e importe aqui."));
   return[g,n]}
 
-document.querySelectorAll("#v-diario .dtabs .pill").forEach(function(x){x.onclick=function(){if(dTab!==x.dataset.d){dTab=x.dataset.d;sfx("aba");dRender()}}});
+document.querySelectorAll("#v-diario .dtabs .pill").forEach(function(x){x.onclick=function(){if(dTab!==x.dataset.d){dTab=x.dataset.d;sfx(dTab);dRender()}}});
 
 addEventListener("hashchange",function(){if(location.hash==="#diario"){scrollTo(0,0);dRender()}});
 dRender();tutApply();dCheck();setInterval(dCheck,15000);
