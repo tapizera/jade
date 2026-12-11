@@ -73,9 +73,9 @@ function xpRender(){
 
 function xpToast(txt){
   var el=mk("div","",txt);
-  el.style.cssText="position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--card,#10261b);color:var(--ink,#fff);border:1px solid var(--acc,#4cc07a);padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;z-index:9999;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:opacity .25s,transform .25s";
+  el.style.cssText="position:fixed;top:24px;left:50%;transform:translateX(-50%);background:var(--card,#10261b);color:var(--ink,#fff);border:2px solid var(--acc,#4cc07a);padding:12px 24px;border-radius:999px;font-weight:800;font-size:20px;letter-spacing:.3px;white-space:nowrap;z-index:9999;pointer-events:none;box-shadow:0 10px 28px rgba(0,0,0,.55);transition:opacity .25s,transform .25s";
   document.body.appendChild(el);
-  setTimeout(function(){el.style.opacity="0";el.style.transform="translate(-50%,-10px)"},1100);
+  setTimeout(function(){el.style.opacity="0";el.style.transform="translate(-50%,-12px)"},1100);
   setTimeout(function(){el.remove()},1400);
 }
 
