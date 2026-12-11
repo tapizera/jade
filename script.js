@@ -279,6 +279,7 @@ $("form").onsubmit=function(e){
 
 var trash=load("jv.trash",[]);if(!Array.isArray(trash))trash=[];
 function tsave(){save("jv.trash",trash)}
+
 function trender(){
   $("trn").textContent=trash.length;
   var ul=$("trl");ul.textContent="";
@@ -291,12 +292,12 @@ function trender(){
       var k=lists.map(function(l){return l.n}).indexOf(e.from);if(k<0)k=0;
       var it={t:e.t,d:!!e.d};if(e.s)it.s=e.s;if(e.desc)it.desc=e.desc;if(e.link)it.link=e.link;if(e.img)it.img=e.img;
       lists[k].i.splice(Math.min(e.p||0,lists[k].i.length),0,it);trash.splice(n,1);tsave();trender();commit()}));
-    li.appendChild(ib("🔥",function(){if(confirm("Apagar de vez?")){trash.splice(n,1);tsave();trender()}}));
+    li.appendChild(ib("🔥",function(){if(confirm("Apagar de vez?")){sfx("esvaziar");trash.splice(n,1);tsave();trender()}}));
     ul.appendChild(li)})
     applyHideDone()
 }
-$("tre").onclick=function(){if(trash.length&&confirm("Esvaziar a lixeira?")){trash=[];tsave();trender()}};
-trender();
+$("tre").onclick=function(){if(trash.length&&confirm("Esvaziar a lixeira?")){sfx("esvaziar");trash=[];tsave();trender()}};
+
 
 var MVB=true; /* true = botões (B) · false = select (A) */
 var mvL=null,mvN=0;
