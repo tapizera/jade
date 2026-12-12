@@ -108,8 +108,8 @@ VIEWS.forEach(function(v){
   var t=$("t-"+v);if(t)t.onclick=fn;
   var b=$("b-"+v);if(b)b.onclick=fn;
 });
-document.querySelectorAll('#v-painel .side .timer,a[href="#foco"],a[href="#relaxar"],a[href="#cartas"]').forEach(function(el){
-  el.onclick=function(){sfx("entrar")};
+document.querySelectorAll('#v-painel .side .timer').forEach(function(el){
+  el.addEventListener("click",function(){sfx("entrar")});
 });
   
 ["t-painel","b-painel"].forEach(function(id){var e=$(id),f=e&&e.onclick;if(e)e.onclick=function(){f();scrollTo({top:0,behavior:"smooth"})}});
