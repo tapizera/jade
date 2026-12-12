@@ -350,7 +350,7 @@ li.it{row-gap:0}
 /* ===== NAV ÚNICA (celular) ===== */
 :root{--nav-icon:24px;--nav-h:46px;--nav-op:45%;--nav-blur:14px}
 @media (max-width:699px){
-  body[data-kb] #bnav{display:none!important}
+  body[data-kb]:has(input:not([type="checkbox"]):not([type="radio"]):focus,textarea:focus) #bnav{display:none!important}
   main{padding-bottom:calc(var(--nav-h) + 24px)}
   #bnav{display:flex!important;align-items:center;justify-content:center;gap:4px;position:fixed;left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92vw,380px);z-index:20;padding:4px 6px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 25%,transparent);background:color-mix(in srgb,var(--panel) var(--nav-op),transparent);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(var(--nav-blur)) saturate(160%);-webkit-backdrop-filter:blur(var(--nav-blur)) saturate(160%)}
   #bnav .bn{flex:1 1 0;min-width:0;min-height:0;height:calc(var(--nav-h) - 8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px;border:0;border-radius:999px;background:none;color:var(--mute);text-decoration:none;font-size:calc(var(--nav-icon) * .5);font-weight:700;line-height:1}
