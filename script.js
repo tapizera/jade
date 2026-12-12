@@ -102,6 +102,9 @@ function view(){var h=location.hash.slice(1);if(VIEWS.indexOf(h)<0)h="painel";
   VIEWS.forEach(function(v){document.body.classList.toggle("v-"+v,v===h||(v==="foco"&&h==="cartas"))});
   on("exit",toPainel)}
 VIEWS.forEach(function(v){
+  document.querySelectorAll('a[href="#foco"],a[href="#relaxar"],a[href="#cartas"]').forEach(function(el){
+  el.addEventListener("click",function(){sfx("entrar")});
+});
   var fn=function(){
     location.hash=v;
     if(v==="foco"||v==="relaxar"||v==="cartas")sfx("entrar");
