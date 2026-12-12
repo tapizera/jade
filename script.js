@@ -35,6 +35,8 @@ var SFX_VAR={
   tarefa: 3  // <- toca tarefa1 -> tarefa2 -> tarefa3 em loop!
 };
 
+var SFX_WAV={ajustes:1,editar:1,entrar:1,levelup:1,roleta_win:1,safira:1,sair:1,sfx_off:1,sfx_on:1};
+
 function sfx(nome,force){
   if(!SFX_ON&&!force)return;
   var qtd=SFX_VAR[nome]||1,chave=nome;
@@ -47,14 +49,9 @@ function sfx(nome,force){
   try{
     var a=SFX_POOL[chave];
     if(a){a.currentTime=0;a.volume=0.65;a.play().catch(function(){});return}
-    a=new Audio("sons/"+chave+".mp3");
+    var ext=SFX_WAV[chave]?".wav":".mp3";
+    a=new Audio("sons/"+chave+ext);
     a.volume=0.65;
-    a.onerror=function(){
-      var w=new Audio("sons/"+chave+".wav");
-      w.volume=0.65;
-      SFX_POOL[chave]=w;
-      w.play().catch(function(){});
-    };
     SFX_POOL[chave]=a;
     a.play().catch(function(){});
   }catch(e){}
@@ -101,10 +98,8 @@ function view(){var h=location.hash.slice(1);if(VIEWS.indexOf(h)<0)h="painel";
   VIEWS.forEach(function(v){var s=$("v-"+v);if(s)s.hidden=v!==h;var t=$("t-"+v);if(t)t.setAttribute("aria-selected",String(v===h));var b=$("b-"+v);if(b)b.setAttribute("aria-selected",String(v===h))});
   VIEWS.forEach(function(v){document.body.classList.toggle("v-"+v,v===h||(v==="foco"&&h==="cartas"))});
   on("exit",toPainel)}
+
 VIEWS.forEach(function(v){
-  document.querySelectorAll('a[href="#foco"],a[href="#relaxar"],a[href="#cartas"]').forEach(function(el){
-  el.addEventListener("click",function(){sfx("entrar")});
-});
   var fn=function(){
     location.hash=v;
     if(v==="foco"||v==="relaxar"||v==="cartas")sfx("entrar");
@@ -113,6 +108,10 @@ VIEWS.forEach(function(v){
   var t=$("t-"+v);if(t)t.onclick=fn;
   var b=$("b-"+v);if(b)b.onclick=fn;
 });
+document.querySelectorAll('a[href="#foco"],a[href="#relaxar"],a[href="#cartas"]').forEach(function(el){
+  el.onclick=function(){sfx("entrar")};
+});
+  
 ["t-painel","b-painel"].forEach(function(id){var e=$(id),f=e&&e.onclick;if(e)e.onclick=function(){f();scrollTo({top:0,behavior:"smooth"})}});
 function toPainel(){
   var h=location.hash.slice(1);
