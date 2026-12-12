@@ -128,6 +128,7 @@ input[type=number]{font:inherit;background:var(--panel);color:var(--ink);border:
 @media (max-width:699px){
   main{padding-bottom:104px}
   h1{font-size:28px}
+  .quote p{font-size:22px}
   .tabs,#graphbtn,#theme{display:none}
   .clock{font-size:26px}
   .clock small{font-size:13px;white-space:nowrap}
