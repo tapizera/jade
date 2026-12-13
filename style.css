@@ -884,6 +884,13 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #am #amb .pill:nth-child(5),#am #amb .pill:nth-child(6){grid-column:span 2}
 #am .rw{margin-top:2px}
 
-.n64-mods{display:flex;justify-content:center;gap:12px;margin-top:4px}
-.n64-mod{padding:8px 18px;border-radius:999px;font-weight:800;font-size:14px;background:var(--track);color:var(--ink);border:2px solid var(--line);user-select:none;-webkit-user-select:none}
+.n64-pad{margin-top:34px}
+.n64-mod{position:absolute;padding:7px 15px;border-radius:999px;font-weight:800;font-size:13px;background:var(--track);color:var(--ink);border:2px solid var(--line);user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
 .n64-mod.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.n64-mod.z{left:12px;top:-26px}
+.n64-mod.r{right:12px;top:-26px}
+.n64-mod.oct{left:12px;top:32px}
+
+.oca-item{flex-direction:column;align-items:flex-start;gap:6px}
+.oca-notes{flex-wrap:wrap;gap:4px}
+.oca-n{width:auto;min-width:22px;padding:0 5px;border-radius:999px}
