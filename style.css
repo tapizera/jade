@@ -845,3 +845,27 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   padding: 8px 10px;
   border-radius: 14px;
 }
+
+/* ===== OCARINA OF TIME ===== */
+.oca-open{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;font-weight:800}
+.oca-open img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+
+.oca-insts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:440px}
+.oca-insts .pill.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.oca-song{min-height:28px;font-weight:800;font-size:16px;color:var(--acc);text-align:center;letter-spacing:.3px}
+
+.n64-pad{position:relative;width:270px;height:210px;margin:8px auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.n64-btn{position:absolute;width:62px;height:62px;border-radius:50%;border:none;font-family:inherit;font-weight:900;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .06s,box-shadow .06s;-webkit-tap-highlight-color:transparent}
+.n64-btn:active,.n64-btn.hit{transform:translateY(4px) scale(.95)}
+
+.n64-a{left:14px;bottom:14px;width:72px;height:72px;font-size:28px;color:#fff;background:radial-gradient(circle at 35% 30%,#55a8ff,#1764d1 70%,#0d3f8c);box-shadow:0 6px 0 #092b63,0 10px 18px rgba(0,0,0,.45)}
+.n64-a:active,.n64-a.hit{box-shadow:0 2px 0 #092b63,0 4px 10px rgba(0,0,0,.45)}
+
+.n64-cu,.n64-cd,.n64-cl,.n64-cr{color:#5e4200;background:radial-gradient(circle at 35% 30%,#ffe45e,#f2b705 70%,#c99000);box-shadow:0 6px 0 #8c6200,0 10px 18px rgba(0,0,0,.45)}
+.n64-cu:active,.n64-cu.hit,.n64-cd:active,.n64-cd.hit,.n64-cl:active,.n64-cl.hit,.n64-cr:active,.n64-cr.hit{box-shadow:0 2px 0 #8c6200,0 4px 10px rgba(0,0,0,.45)}
+
+.n64-cu{right:68px;top:6px}
+.n64-cl{right:130px;top:66px}
+.n64-cr{right:6px;top:66px}
+.n64-cd{right:68px;top:1
+  26px}
