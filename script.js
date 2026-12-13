@@ -1008,45 +1008,51 @@ var OCA_INSTS=[
   {id:"Flute",lb:"🪈 Flauta"}
 ];
 var OCA_CUR="Ocarina",OCA_POOL={},OCA_ACT={},OCA_HIST=[],OCA_TM=null;
+
 var OCA_SONGS=[
-  {seq:"B,D2,A,B,D2,A",nm:"💤 Zelda's Lullaby"},
+  {seq:"B,D2,A,B,D2,A",nm:"✨ Zelda's Lullaby"},
   {seq:"D2,B,A,D2,B,A",nm:"🐎 Epona's Song"},
   {seq:"F,A,B,F,A,B",nm:"🌲 Saria's Song"},
   {seq:"A,F,D2,A,F,D2",nm:"☀️ Sun's Song"},
   {seq:"A,D,F,A,D,F",nm:"⏳ Song of Time"},
-  {seq:"D,F,D2,D,F,D2",nm:"⛈️ Song of Storms"}
+  {seq:"D,F,D2,D,F,D2",nm:"⛈️ Song of Storms"},
+  {seq:"D,D2,B,A,B,A",nm:"🌿 Minuet of Forest"},
+  {seq:"F,D,F,D,A,F,A,F",nm:"🔥 Bolero of Fire"},
+  {seq:"D,F,A,A,B",nm:"💧 Serenade of Water"},
+  {seq:"B,A,A,D,B,A,F",nm:"👻 Nocturne of Shadow"},
+  {seq:"D,F,D,A,F,D",nm:"🏜️ Requiem of Spirit"},
+  {seq:"D2,A,D2,A,B,D2",nm:"☀️ Prelude of Light"}
 ];
+var OCA_NMAP={D:["A","a"],F:["▼","c"],A:["►","c"],B:["◄","c"],D2:["▲","c"]};
 
-function ocaFile(inst,n){
-  var suf=inst==="Frog"?"":(inst==="Harp"?"_long":"_med");
-  return "ocarina/OOT_Notes_"+inst+"_"+n+suf+".wav";
-}
-function ocaPlay(n){
-  var k=OCA_CUR+"_"+n,src=ocaFile(OCA_CUR,n);
-  if(!OCA_POOL[k])OCA_POOL[k]=new Audio(src);
-  var a=OCA_POOL[k].cloneNode();
-  a.volume=0.85;
-  a.play().catch(function(){});
-  OCA_HIST.push(n);if(OCA_HIST.length>8)OCA_HIST.shift();
-  var h=OCA_HIST.join(",");
-  OCA_SONGS.some(function(s){
-    if(h.slice(-s.seq.length)===s.seq){
-      $("oca-song").textContent=s.nm+"!";
-      clearTimeout(OCA_TM);OCA_TM=setTimeout(function(){$("oca-song").textContent="🎶 Toque livre"},3500);
-      OCA_HIST=[];return true;
-    }
-    return false;
+function ocaGuide(){
+  var o=ov(true),bx=mk("div","rbox"),xb=mk("button","hx","✕");
+  xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
+  bx.appendChild(xb);bx.appendChild(mk("h2","","📜 Músicas da Ocarina"));
+  var ls=mk("div","oca-list");
+  OCA_SONGS.forEach(function(sg){
+    var row=mk("div","oca-item"),ns=mk("div","oca-notes");
+    row.appendChild(mk("b","",sg.nm));
+    sg.seq.split(",").forEach(function(k){
+      var m=OCA_NMAP[k];
+      ns.appendChild(mk("span","oca-n "+m[1],m[0]));
+    });
+    row.appendChild(ns);ls.appendChild(row);
   });
+  bx.appendChild(ls);o.appendChild(bx);
 }
+
 function ocaBuild(){
   var box=$("oca-insts");if(!box)return;
   box.textContent="";
   OCA_INSTS.forEach(function(it){
-    var b=btn(it.lb,function(){OCA_CUR=it.id;ocaBuild()});
+    var b=btn(it.lb,function(){OCA_CUR=it.id;ocaPreload(OCA_CUR);ocaBuild()});
     if(OCA_CUR===it.id)b.classList.add("on");
     box.appendChild(b);
   });
+  box.appendChild(btn("📜 Músicas",ocaGuide));
 }
+
 if($("oca-go")){
   ocaBuild();
   $("oca-go").onclick=function(){sfx("entrar");location.hash="ocarina"};
