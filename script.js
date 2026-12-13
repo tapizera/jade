@@ -1020,21 +1020,11 @@ var OCA_SONGS=[
 function ocaFile(inst,n){
   return "ocarina/OOT_Notes_"+inst+"_"+n+(inst==="Frog"?"":"_long")+".wav";
 }
-function ocaStop(n){
-  var a=OCA_ACT[n];if(!a)return;
-  delete OCA_ACT[n];
-  var iv=setInterval(function(){
-    if(a.volume>0.12)a.volume=Math.max(0,a.volume-0.14);
-    else{clearInterval(iv);a.pause();a.currentTime=0;a.volume=0.85}
-  },18);
-}
 function ocaPlay(n){
-  ocaStop(n);
   var k=OCA_CUR+"_"+n,src=ocaFile(OCA_CUR,n);
-  var a=OCA_POOL[k]?OCA_POOL[k].cloneNode():new Audio(src);
   if(!OCA_POOL[k])OCA_POOL[k]=new Audio(src);
+  var a=OCA_POOL[k].cloneNode();
   a.volume=0.85;
-  OCA_ACT[n]=a;
   a.play().catch(function(){});
   OCA_HIST.push(n);if(OCA_HIST.length>8)OCA_HIST.shift();
   var h=OCA_HIST.join(",");
@@ -1062,9 +1052,11 @@ if($("oca-go")){
   $("oca-back").onclick=function(){sfx("sair");location.hash="relaxar"};
   document.querySelectorAll("#n64-pad .n64-btn").forEach(function(b){
     var n=b.dataset.n;
-    b.addEventListener("pointerdown",function(e){e.preventDefault();b.classList.add("hit");ocaPlay(n)});
-    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-      b.addEventListener(ev,function(){b.classList.remove("hit");ocaStop(n)});
+    b.addEventListener("pointerdown",function(e){
+      e.preventDefault();
+      b.classList.add("hit");
+      setTimeout(function(){b.classList.remove("hit")},140);
+      ocaPlay(n);
     });
   });
   var KMAP={a:"D",A:"D",ArrowDown:"F",ArrowRight:"A",ArrowLeft:"B",ArrowUp:"D2"};
@@ -1073,13 +1065,9 @@ if($("oca-go")){
     if(e.key==="Escape"){sfx("sair");location.hash="relaxar";return}
     var n=KMAP[e.key];if(!n)return;
     e.preventDefault();
-    var b=document.querySelector('#n64-pad [data-n="'+n+'"]');if(b)b.classList.add("hit");
+    var b=document.querySelector('#n64-pad [data-n="'+n+'"]');
+    if(b){b.classList.add("hit");setTimeout(function(){b.classList.remove("hit")},140)}
     ocaPlay(n);
-  });
-  addEventListener("keyup",function(e){
-    var n=KMAP[e.key];if(!n)return;
-    var b=document.querySelector('#n64-pad [data-n="'+n+'"]');if(b)b.classList.remove("hit");
-    ocaStop(n);
   });
 }
 
