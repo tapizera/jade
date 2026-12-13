@@ -1087,7 +1087,9 @@ function ocaGuide(){
   OCA_SONGS.forEach(function(sg){
     var row=mk("div","oca-item"),ns=mk("div","oca-notes"),open=false;
     var base=sg.seq.split(","),full=sg.full||base,hasMore=full.length>base.length;
-    row.appendChild(mk("b","",sg.nm+(hasMore?" ▾":"")));
+    row.appendChild(mk("b","",sg.nm));
+    var tag=hasMore?mk("span","oca-tag","Base"):null;
+    if(tag)row.appendChild(tag);
     function draw(arr){
       ns.textContent="";
       arr.forEach(function(raw){
@@ -1099,7 +1101,8 @@ function ocaGuide(){
     draw(base);
     if(hasMore)row.onclick=function(){
       open=!open;
-      row.querySelector("b").textContent=sg.nm+(open?" ▴":" ▾");
+      tag.textContent=open?"Completa":"Base";
+      tag.classList.toggle("full",open);
       draw(open?full:base);
     };
     row.appendChild(ns);ls.appendChild(row);
