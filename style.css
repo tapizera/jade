@@ -884,12 +884,19 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #am #amb .pill:nth-child(5),#am #amb .pill:nth-child(6){grid-column:span 2}
 #am .rw{margin-top:2px}
 
-.n64-pad{margin-top:34px}
-.n64-mod{position:absolute;padding:7px 15px;border-radius:999px;font-weight:800;font-size:13px;background:var(--track);color:var(--ink);border:2px solid var(--line);user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
-.n64-mod.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.n64-mod.z{left:12px;top:-26px}
-.n64-mod.r{right:12px;top:-26px}
-.n64-mod.oct{left:12px;top:32px}
+.n64-pad{position:relative;width:290px;height:225px;margin:28px auto 8px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+
+/* Gatilhos Z e R (cinza estilo ombro do N64) */
+.n64-mod{position:absolute;cursor:pointer;font-family:inherit;font-weight:900;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .06s,box-shadow .06s;-webkit-tap-highlight-color:transparent}
+.n64-mod.z,.n64-mod.r{top:-28px;width:64px;height:30px;font-size:13px;color:#e5eaf0;background:linear-gradient(180deg,#6c7380,#4a505c);border:none;border-radius:14px 14px 6px 6px;box-shadow:0 4px 0 #2b2f36,0 6px 12px rgba(0,0,0,.45)}
+.n64-mod.z{left:12px;transform:rotate(-8deg)}
+.n64-mod.r{right:12px;transform:rotate(8deg)}
+.n64-mod.z:active,.n64-mod.z.on{transform:rotate(-8deg) translateY(3px);background:linear-gradient(180deg,#55a8ff,#1764d1);color:#fff;box-shadow:0 1px 0 #092b63}
+.n64-mod.r:active,.n64-mod.r.on{transform:rotate(8deg) translateY(3px);background:linear-gradient(180deg,#ffe45e,#f2b705);color:#5e4200;box-shadow:0 1px 0 #8c6200}
+
+/* Stick Analógico (+8ª) */
+.n64-mod.oct{left:22px;top:34px;width:54px;height:54px;border-radius:50%;font-size:12px;color:#2b2f36;background:radial-gradient(circle at 35% 30%,#f2f4f8,#b8bec9 70%,#8d94a1);border:4px solid #595f6b;box-shadow:0 5px 0 #383c45,0 8px 14px rgba(0,0,0,.45)}
+.n64-mod.oct:active,.n64-mod.oct.on{transform:translateY(3px);background:radial-gradient(circle at 35% 30%,#7ef29d,#34b864 70%,#1f8243);color:#fff;border-color:#15592d;box-shadow:0 2px 0 #15592d}
 
 .oca-item{flex-direction:column;align-items:flex-start;gap:6px}
 .oca-notes{flex-wrap:wrap;gap:4px}
