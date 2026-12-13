@@ -655,7 +655,7 @@ function fillListsEd(c){
       inp("Nome da lista",l.n,"",function(v){l.n=v;save("jv.lists3",lists);render()}),
       btn("▲",function(){if(k>0)swapL(k,k-1)}),
       btn("▼",function(){if(k<lists.length-1)swapL(k,k+1)}),
-      btn("✕",function(){if(l.i.length&&!confirm("Apagar esta lista e os "+l.i.length+" itens dela?"))return;lists.splice(k,1);if(!lists.length)lists.push({n:"📥 Inbox",i:[]});commit();fillListsEd(c)})]))});
+      btn("✕",function(){if(!confirm("Apagar a lista “"+l.n+"”"+(l.i.length?" e os "+l.i.length+" itens dela":"")+"?"))return;lists.splice(k,1);if(!lists.length)lists.push({n:"📥 Inbox",i:[]});commit();fillListsEd(c)})]))});
   if(lists.length<12)c.appendChild(btn("+ Adicionar lista",function(){lists.push({n:"Nova lista",i:[]});commit();fillListsEd(c)}))
 }
 
