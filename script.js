@@ -93,7 +93,7 @@ applyNav();
 
 
 /* abas */ 
-var VIEWS=["painel","ajustes","foco","relaxar","cartas","habitos","diario"];
+var VIEWS=["painel","ajustes","foco","relaxar","cartas","habitos","diario","ocarina"];
 function view(){var h=location.hash.slice(1);if(VIEWS.indexOf(h)<0)h="painel";
   VIEWS.forEach(function(v){var s=$("v-"+v);if(s)s.hidden=v!==h;var t=$("t-"+v);if(t)t.setAttribute("aria-selected",String(v===h));var b=$("b-"+v);if(b)b.setAttribute("aria-selected",String(v===h))});
   VIEWS.forEach(function(v){document.body.classList.toggle("v-"+v,v===h||(v==="foco"&&h==="cartas"))});
@@ -996,6 +996,92 @@ function snd(k,on){
   SND[k]=function(){parts.forEach(function(x){try{x.stop()}catch(e){}});clearInterval(tm);g.disconnect()}}
 document.querySelectorAll(".snd").forEach(function(b){b.onclick=function(){var k=b.dataset.k,on=!SND[k];snd(k,on);b.classList.toggle("on",on)}});
 if($("svol")){$("svol").value=Math.round(SV*100);$("svol").oninput=function(){SV=this.value/100;if(AM)AM.gain.value=SV;save("jv.svol",SV)}}
+
+/* === SIMULADOR OCARINA OF TIME === */
+var OCA_INSTS=[
+  {id:"Ocarina",lb:"⌛ Ocarina"},
+  {id:"Harp",lb:"🪉 Harpa"},
+  {id:"Whistle",lb:"🌬️ Assobio"},
+  {id:"Voice",lb:"🐎 Epona"},
+  {id:"MusicBox",lb:"🎶 Music Box"},
+  {id:"Frog",lb:"🐸 Sapo"},
+  {id:"Flute",lb:"🪈 Flauta"}
+];
+var OCA_CUR="Ocarina",OCA_POOL={},OCA_ACT={},OCA_HIST=[],OCA_TM=null;
+var OCA_SONGS=[
+  {seq:"B,D2,A,B,D2,A",nm:"💤 Zelda's Lullaby"},
+  {seq:"D2,B,A,D2,B,A",nm:"🐎 Epona's Song"},
+  {seq:"F,A,B,F,A,B",nm:"🌲 Saria's Song"},
+  {seq:"A,F,D2,A,F,D2",nm:"☀️ Sun's Song"},
+  {seq:"A,D,F,A,D,F",nm:"⏳ Song of Time"},
+  {seq:"D,F,D2,D,F,D2",nm:"⛈️ Song of Storms"}
+];
+
+function ocaFile(inst,n){
+  return "ocarina/OOT_Notes_"+inst+"_"+n+(inst==="Frog"?"":"_long")+".wav";
+}
+function ocaStop(n){
+  var a=OCA_ACT[n];if(!a)return;
+  delete OCA_ACT[n];
+  var iv=setInterval(function(){
+    if(a.volume>0.12)a.volume=Math.max(0,a.volume-0.14);
+    else{clearInterval(iv);a.pause();a.currentTime=0;a.volume=0.85}
+  },18);
+}
+function ocaPlay(n){
+  ocaStop(n);
+  var k=OCA_CUR+"_"+n,src=ocaFile(OCA_CUR,n);
+  var a=OCA_POOL[k]?OCA_POOL[k].cloneNode():new Audio(src);
+  if(!OCA_POOL[k])OCA_POOL[k]=new Audio(src);
+  a.volume=0.85;
+  OCA_ACT[n]=a;
+  a.play().catch(function(){});
+  OCA_HIST.push(n);if(OCA_HIST.length>8)OCA_HIST.shift();
+  var h=OCA_HIST.join(",");
+  OCA_SONGS.some(function(s){
+    if(h.slice(-s.seq.length)===s.seq){
+      $("oca-song").textContent=s.nm+"!";
+      clearTimeout(OCA_TM);OCA_TM=setTimeout(function(){$("oca-song").textContent="🎶 Toque livre"},3500);
+      OCA_HIST=[];return true;
+    }
+    return false;
+  });
+}
+function ocaBuild(){
+  var box=$("oca-insts");if(!box)return;
+  box.textContent="";
+  OCA_INSTS.forEach(function(it){
+    var b=btn(it.lb,function(){OCA_CUR=it.id;ocaBuild()});
+    if(OCA_CUR===it.id)b.classList.add("on");
+    box.appendChild(b);
+  });
+}
+if($("oca-go")){
+  ocaBuild();
+  $("oca-go").onclick=function(){sfx("entrar");location.hash="ocarina"};
+  $("oca-back").onclick=function(){sfx("sair");location.hash="relaxar"};
+  document.querySelectorAll("#n64-pad .n64-btn").forEach(function(b){
+    var n=b.dataset.n;
+    b.addEventListener("pointerdown",function(e){e.preventDefault();b.classList.add("hit");ocaPlay(n)});
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+      b.addEventListener(ev,function(){b.classList.remove("hit");ocaStop(n)});
+    });
+  });
+  var KMAP={a:"D",A:"D",ArrowDown:"F",ArrowRight:"A",ArrowLeft:"B",ArrowUp:"D2"};
+  addEventListener("keydown",function(e){
+    if(location.hash!=="#ocarina"||e.repeat)return;
+    if(e.key==="Escape"){sfx("sair");location.hash="relaxar";return}
+    var n=KMAP[e.key];if(!n)return;
+    e.preventDefault();
+    var b=document.querySelector('#n64-pad [data-n="'+n+'"]');if(b)b.classList.add("hit");
+    ocaPlay(n);
+  });
+  addEventListener("keyup",function(e){
+    var n=KMAP[e.key];if(!n)return;
+    var b=document.querySelector('#n64-pad [data-n="'+n+'"]');if(b)b.classList.remove("hit");
+    ocaStop(n);
+  });
+}
 
 /* diário: calendário, notas, lembretes, afirmações */
 var DMES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
