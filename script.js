@@ -1002,13 +1002,13 @@ if($("svol")){$("svol").value=Math.round(SV*100);$("svol").oninput=function(){SV
 var OCA_INSTS=[
   {id:"Ocarina",lb:"⌛ Ocarina",hold:true},
   {id:"Harp",lb:"🪉 Harpa",hold:false},
-  {id:"Whistle",lb:"🌬️ Assobio",hold:true},
+  {id:"Whistle",lb:"🌬️ Assobio",hold:false},
   {id:"Voice",lb:"🐎 Epona",hold:true},
   {id:"MusicBox",lb:"🎶 Music Box",hold:true},
   {id:"Frog",lb:"🐸 Sapo",hold:false},
   {id:"Flute",lb:"🪈 Flauta",hold:true}
 ];
-var OCA_CUR="Ocarina",OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null;
+var OCA_CUR="Ocarina",OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null,OCA_SEMI=0;
 var OCA_SONGS=[
   {seq:"B,D2,A,B,D2,A",nm:"✨ Zelda's Lullaby"},
   {seq:"D2,B,A,D2,B,A",nm:"🐎 Epona's Song"},
@@ -1039,27 +1039,34 @@ function ocaPreload(inst){
     }).then(function(buf){OCA_BUF[k]=buf}).catch(function(){delete OCA_BUF[k]});
   });
 }
-function ocaStop(n){
-  var cur=OCA_ACT[n];if(!cur)return;
-  delete OCA_ACT[n];
+function ocaKill(cur){
   var t=OCA_CTX.currentTime;
   cur.g.gain.cancelScheduledValues(t);
   cur.g.gain.setValueAtTime(cur.g.gain.value,t);
-  cur.g.gain.exponentialRampToValueAtTime(0.001,t+0.07);
-  setTimeout(function(){try{cur.s.stop()}catch(e){}},80);
+  cur.g.gain.exponentialRampToValueAtTime(0.001,t+0.08);
+  setTimeout(function(){try{cur.s.stop()}catch(e){}},90);
+}
+function ocaStop(n){
+  var cur=OCA_ACT[n];if(!cur)return;
+  delete OCA_ACT[n];
+  var el=performance.now()-cur.t0;
+  if(el<340)setTimeout(function(){ocaKill(cur)},340-el);
+  else ocaKill(cur);
 }
 function ocaPlay(n){
   if(!OCA_CTX)OCA_CTX=new(window.AudioContext||window.webkitAudioContext)();
   if(OCA_CTX.state==="suspended")OCA_CTX.resume();
-  ocaStop(n);
+  if(OCA_ACT[n]){ocaKill(OCA_ACT[n]);delete OCA_ACT[n]}
   var k=OCA_CUR+"_"+n,buf=OCA_BUF[k];
   if(!buf||buf==="loading"){ocaPreload(OCA_CUR);return}
   var s=OCA_CTX.createBufferSource(),g=OCA_CTX.createGain();
-  s.buffer=buf;g.gain.value=0.85;
+  s.buffer=buf;
+  if(OCA_SEMI)s.playbackRate.value=Math.pow(2,OCA_SEMI/12);
+  g.gain.value=0.85;
   s.connect(g);g.connect(OCA_CTX.destination);
   s.start(0);
   var obj=OCA_INSTS.filter(function(x){return x.id===OCA_CUR})[0];
-  if(obj&&obj.hold)OCA_ACT[n]={s:s,g:g};
+  if(obj&&obj.hold)OCA_ACT[n]={s:s,g:g,t0:performance.now()};
   OCA_HIST.push(n);if(OCA_HIST.length>8)OCA_HIST.shift();
   var h=OCA_HIST.join(",");
   OCA_SONGS.some(function(sg){
@@ -1099,6 +1106,21 @@ function ocaBuild(){
 }
 if($("oca-go")){
   ocaBuild();
+  var pad=$("n64-pad");
+  if(pad&&!$("n64-mods")){
+    var md=mk("div","n64-mods");md.id="n64-mods";
+    [["♭ Z",-1],["♯ R",1],["+8ª ▲",12]].forEach(function(x){
+      var b=mk("button","n64-mod",x[0]);b.type="button";
+      b.addEventListener("pointerdown",function(e){
+        e.preventDefault();
+        OCA_SEMI=(OCA_SEMI===x[1])?0:x[1];
+        md.querySelectorAll(".n64-mod").forEach(function(q){q.classList.remove("on")});
+        if(OCA_SEMI)b.classList.add("on");
+      });
+      md.appendChild(b);
+    });
+    pad.parentNode.insertBefore(md,pad.nextSibling);
+  }
   $("oca-go").onclick=function(){sfx("entrar");ocaPreload(OCA_CUR);location.hash="ocarina"};
   $("oca-back").onclick=function(){sfx("sair");Object.keys(OCA_ACT).forEach(ocaStop);location.hash="relaxar"};
   document.querySelectorAll("#n64-pad .n64-btn").forEach(function(b){
@@ -1123,7 +1145,6 @@ if($("oca-go")){
     ocaStop(n);
   });
 }
-
 
 /* diário: calendário, notas, lembretes, afirmações */
 var DMES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
