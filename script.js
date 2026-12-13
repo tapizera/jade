@@ -1018,7 +1018,8 @@ var OCA_SONGS=[
 ];
 
 function ocaFile(inst,n){
-  return "ocarina/OOT_Notes_"+inst+"_"+n+(inst==="Frog"?"":"_long")+".wav";
+  var suf=inst==="Frog"?"":(inst==="Harp"?"_long":"_med");
+  return "ocarina/OOT_Notes_"+inst+"_"+n+suf+".wav";
 }
 function ocaPlay(n){
   var k=OCA_CUR+"_"+n,src=ocaFile(OCA_CUR,n);
