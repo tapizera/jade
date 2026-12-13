@@ -884,13 +884,13 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #am #amb .pill:nth-child(5),#am #amb .pill:nth-child(6){grid-column:span 2}
 #am .rw{margin-top:2px}
 
-#v-ocarina{justify-content:flex-start !important;align-content:start !important;gap:8px !important;padding-top:2px !important}
-.oca-song{min-height:20px;margin:0 0 10px !important}
-.n64-pad{position:relative;width:290px;height:220px;margin:28px auto 4px !important;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#v-ocarina{justify-content:flex-start !important;align-content:start !important;gap:14px !important;padding-top:2px !important}
+.oca-song{min-height:20px;margin:2px 0 18px !important}
+.n64-pad{position:relative;width:290px;height:220px;margin:40px auto 6px !important;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 
 /* Gatilhos Z e R (cinza estilo ombro do N64) */
 .n64-mod{position:absolute;cursor:pointer;font-family:inherit;font-weight:900;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .06s,box-shadow .06s;-webkit-tap-highlight-color:transparent}
-.n64-mod.z,.n64-mod.r{top:-36px;width:64px;height:30px;font-size:13px;color:#e5eaf0;background:linear-gradient(180deg,#6c7380,#4a505c);border:none;border-radius:14px 14px 6px 6px;box-shadow:0 4px 0 #2b2f36,0 6px 12px rgba(0,0,0,.45)}
+.n64-mod.z,.n64-mod.r{top:-48px;width:64px;height:30px;font-size:13px;color:#e5eaf0;background:linear-gradient(180deg,#6c7380,#4a505c);border:none;border-radius:14px 14px 6px 6px;box-shadow:0 4px 0 #2b2f36,0 6px 12px rgba(0,0,0,.45)}
 .n64-mod.z{left:12px;transform:rotate(-8deg)}
 .n64-mod.r{right:12px;transform:rotate(8deg)}
 .n64-mod.z:active,.n64-mod.z.on{transform:rotate(-8deg) translateY(3px);background:linear-gradient(180deg,#55a8ff,#1764d1);color:#fff;box-shadow:0 1px 0 #092b63}
