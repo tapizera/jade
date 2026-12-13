@@ -997,7 +997,6 @@ function snd(k,on){
 document.querySelectorAll(".snd").forEach(function(b){b.onclick=function(){var k=b.dataset.k,on=!SND[k];snd(k,on);b.classList.toggle("on",on)}});
 if($("svol")){$("svol").value=Math.round(SV*100);$("svol").oninput=function(){SV=this.value/100;if(AM)AM.gain.value=SV;save("jv.svol",SV)}}
 
-  
 /* === SIMULADOR OCARINA OF TIME === */
 var OCA_INSTS=[
   {id:"Ocarina",lb:"⌛ Ocarina",hold:true},
@@ -1026,6 +1025,59 @@ var OCA_SONGS=[
 ];
 var OCA_NMAP={D:["A","a"],F:["▼","c"],A:["►","c"],B:["◄","c"],D2:["▲","c"]};
 
+function ocaFile(inst,n){
+  var suf=inst==="Frog"?"":(inst==="Harp"?"_long":"_med");
+  return "ocarina/OOT_Notes_"+inst+"_"+n+suf+".wav";
+}
+function ocaPreload(inst){
+  if(!OCA_CTX)OCA_CTX=new(window.AudioContext||window.webkitAudioContext)();
+  ["D","F","A","B","D2"].forEach(function(n){
+    var k=inst+"_"+n;if(OCA_BUF[k])return;
+    OCA_BUF[k]="loading";
+    fetch(ocaFile(inst,n)).then(function(r){return r.arrayBuffer()}).then(function(ab){
+      return OCA_CTX.decodeAudioData(ab);
+    }).then(function(buf){OCA_BUF[k]=buf}).catch(function(){delete OCA_BUF[k]});
+  });
+}
+function ocaKill(cur){
+  var t=OCA_CTX.currentTime;
+  cur.g.gain.cancelScheduledValues(t);
+  cur.g.gain.setValueAtTime(cur.g.gain.value,t);
+  cur.g.gain.exponentialRampToValueAtTime(0.001,t+0.08);
+  setTimeout(function(){try{cur.s.stop()}catch(e){}},90);
+}
+function ocaStop(n){
+  var cur=OCA_ACT[n];if(!cur)return;
+  delete OCA_ACT[n];
+  var el=performance.now()-cur.t0;
+  if(el<340)setTimeout(function(){ocaKill(cur)},340-el);
+  else ocaKill(cur);
+}
+function ocaPlay(n){
+  if(!OCA_CTX)OCA_CTX=new(window.AudioContext||window.webkitAudioContext)();
+  if(OCA_CTX.state==="suspended")OCA_CTX.resume();
+  if(OCA_ACT[n]){ocaKill(OCA_ACT[n]);delete OCA_ACT[n]}
+  var k=OCA_CUR+"_"+n,buf=OCA_BUF[k];
+  if(!buf||buf==="loading"){ocaPreload(OCA_CUR);return}
+  var s=OCA_CTX.createBufferSource(),g=OCA_CTX.createGain();
+  s.buffer=buf;
+  if(OCA_SEMI)s.playbackRate.value=Math.pow(2,OCA_SEMI/12);
+  g.gain.value=0.85;
+  s.connect(g);g.connect(OCA_CTX.destination);
+  s.start(0);
+  var obj=OCA_INSTS.filter(function(x){return x.id===OCA_CUR})[0];
+  if(obj&&obj.hold)OCA_ACT[n]={s:s,g:g,t0:performance.now()};
+  OCA_HIST.push(n);if(OCA_HIST.length>8)OCA_HIST.shift();
+  var h=OCA_HIST.join(",");
+  OCA_SONGS.some(function(sg){
+    if(h.slice(-sg.seq.length)===sg.seq){
+      $("oca-song").textContent=sg.nm+"!";
+      clearTimeout(OCA_TM);OCA_TM=setTimeout(function(){$("oca-song").textContent="🎶 Toque livre"},3500);
+      OCA_HIST=[];return true;
+    }
+    return false;
+  });
+}
 function ocaGuide(){
   var o=ov(true),bx=mk("div","rbox"),xb=mk("button","hx","✕");
   xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
@@ -1101,7 +1153,6 @@ if($("oca-go")){
     ocaStop(n);
   });
 }
-
 
 /* diário: calendário, notas, lembretes, afirmações */
 var DMES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
