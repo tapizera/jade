@@ -1078,23 +1078,35 @@ function ocaPlay(n){
     return false;
   });
 }
+
 function ocaGuide(){
   var o=ov(true),bx=mk("div","rbox"),xb=mk("button","hx","✕");
   xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
   bx.appendChild(xb);bx.appendChild(mk("h2","","📜 Músicas da Ocarina"));
   var ls=mk("div","oca-list");
   OCA_SONGS.forEach(function(sg){
-    var row=mk("div","oca-item"),ns=mk("div","oca-notes");
-    row.appendChild(mk("b","",sg.nm));
-    (sg.full||sg.seq.split(",")).forEach(function(raw){
-      var p=raw.split(":"),mod=p.length>1?p[0]:"",k=p[p.length-1],m=OCA_NMAP[k];
-      var pre=mod==="R"?"♯":(mod==="Z"?"♭":(mod==="O"?"8ª":""));
-      ns.appendChild(mk("span","oca-n "+m[1],pre+m[0]));
-    });
+    var row=mk("div","oca-item"),ns=mk("div","oca-notes"),open=false;
+    var base=sg.seq.split(","),full=sg.full||base,hasMore=full.length>base.length;
+    row.appendChild(mk("b","",sg.nm+(hasMore?" ▾":"")));
+    function draw(arr){
+      ns.textContent="";
+      arr.forEach(function(raw){
+        var p=raw.split(":"),mod=p.length>1?p[0]:"",k=p[p.length-1],m=OCA_NMAP[k];
+        var pre=mod==="R"?"♯":(mod==="Z"?"♭":(mod==="O"?"8ª":""));
+        ns.appendChild(mk("span","oca-n "+m[1],pre+m[0]));
+      });
+    }
+    draw(base);
+    if(hasMore)row.onclick=function(){
+      open=!open;
+      row.querySelector("b").textContent=sg.nm+(open?" ▴":" ▾");
+      draw(open?full:base);
+    };
     row.appendChild(ns);ls.appendChild(row);
   });
   bx.appendChild(ls);o.appendChild(bx);
 }
+
 function ocaBuild(){
   var box=$("oca-insts");if(!box)return;
   box.textContent="";
