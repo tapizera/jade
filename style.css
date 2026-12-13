@@ -883,3 +883,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #am #amb .pill{padding:9px 10px;font-size:14px;min-height:40px}
 #am #amb .pill:nth-child(5),#am #amb .pill:nth-child(6){grid-column:span 2}
 #am .rw{margin-top:2px}
+
+.n64-mods{display:flex;justify-content:center;gap:12px;margin-top:4px}
+.n64-mod{padding:8px 18px;border-radius:999px;font-weight:800;font-size:14px;background:var(--track);color:var(--ink);border:2px solid var(--line);user-select:none;-webkit-user-select:none}
+.n64-mod.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
