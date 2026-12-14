@@ -1196,18 +1196,19 @@ if($("oca-go")){
         var st=pr(9);
         if(st&&!GP_PREV.st){var ovM=document.querySelector(".ov");if(ovM)ovM.remove();else ocaGuide()}
         GP_PREV.st=st;
-        var mod=(pr(4)||pr(6))?-1:((pr(5)||pr(7))?1:((A[1]||0)<-0.55||pr(10)||pr(11)?12:0));
+        var mod=pr(6)?-1:((pr(5)||pr(7))?1:((A[1]||0)<-0.55||pr(10)||pr(11)?12:0));
         if(mod!==GP_MOD){
           GP_MOD=mod;OCA_SEMI=mod;
           if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){
             q.classList.toggle("on",(mod===-1&&q.classList.contains("z"))||(mod===1&&q.classList.contains("r"))||(mod===12&&q.classList.contains("oct")));
           });
         }
-        gpBtn("D",pr(0));
+        gpBtn("D",pr(4));
         gpBtn("D2",pr(3)||(A[3]||0)<-0.55);
-        gpBtn("F",(A[3]||0)>0.55);
+        gpBtn("F",pr(0)||(A[3]||0)>0.55);
         gpBtn("B",pr(2)||(A[2]||0)<-0.55);
         gpBtn("A",pr(1)||(A[2]||0)>0.55);
+        
         var dp=pr(14)?-1:(pr(15)?1:0);
         if(dp&&dp!==GP_DP){
           var idx=OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR);
