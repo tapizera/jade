@@ -1118,7 +1118,7 @@ function ocaGuide(){
   var o=ov(true),bx=mk("div","rbox"),xb=mk("button","hx","✕");
   xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
   bx.appendChild(xb);bx.appendChild(mk("h2","","📜 Músicas da Ocarina"));
-  var ls=mk("div","oca-list");
+  var ls=mk("div","oca-list"),rows=[];
   OCA_SONGS.forEach(function(sg){
     var row=mk("div","oca-item"),ns=mk("div","oca-notes"),open=false;
     var base=sg.seq.split(","),full=sg.full||base,hasMore=full.length>base.length;
@@ -1161,7 +1161,20 @@ function ocaGuide(){
       draw(open);
     };
     row.appendChild(ns);ls.appendChild(row);
+    rows.push({el:row,toggle:function(){if(hasMore)row.click()},play:function(){o.remove();ocaDemo(open?full:base)}});
   });
+  function paintSel(){
+    rows.forEach(function(r,i){
+      r.el.style.outline=i===OCA_SEL?"2px solid var(--acc)":"none";
+      if(i===OCA_SEL)r.el.scrollIntoView({block:"nearest"});
+    });
+  }
+  paintSel();
+  o._ocaNav={
+    move:function(d){OCA_SEL=(OCA_SEL+d+rows.length)%rows.length;paintSel()},
+    toggle:function(){rows[OCA_SEL].toggle()},
+    play:function(){rows[OCA_SEL].play()}
+  };
   bx.appendChild(ls);o.appendChild(bx);
 }
 
@@ -1241,16 +1254,39 @@ if($("oca-go")){
       var gps=navigator.getGamepads(),gp=null;
       for(var i=0;i<gps.length;i++)if(gps[i]){gp=gps[i];break}
         if(gp){
-        var B=gp.buttons,A=gp.axes||[],pr=function(k){return !!(B[k]&&B[k].pressed)};
-        var st=pr(9);
-        if(st&&!GP_PREV.st){var ovM=document.querySelector(".ov");if(ovM)ovM.remove();else ocaGuide()}
+        var ovM=document.querySelector(".ov");
+        var st=pr(9),slc=pr(8),du=pr(12),dd=pr(13),dl=pr(14),dr=pr(15),bA=pr(1),bB=pr(0);
+        if(st&&!GP_PREV.st){if(ovM)ovM.remove();else ocaGuide()}
         GP_PREV.st=st;
-        var mod=pr(6)?-1:((pr(5)||pr(7))?1:((A[1]||0)<-0.55||pr(10)||pr(11)?12:0));
-        if(mod!==GP_MOD){
-          GP_MOD=mod;OCA_SEMI=mod;
-          if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){
-            q.classList.toggle("on",(mod===-1&&q.classList.contains("z"))||(mod===1&&q.classList.contains("r"))||(mod===12&&q.classList.contains("oct")));
-          });
+        if(ovM&&ovM._ocaNav){
+          if(du&&!GP_PREV.du)ovM._ocaNav.move(-1);
+          if(dd&&!GP_PREV.dd)ovM._ocaNav.move(1);
+          if((dl&&!GP_PREV.dl)||(dr&&!GP_PREV.dr)||(bA&&!GP_PREV.bA))ovM._ocaNav.toggle();
+          if(slc&&!GP_PREV.slc)ovM._ocaNav.play();
+          if(bB&&!GP_PREV.bB)ovM.remove();
+          GP_PREV.du=du;GP_PREV.dd=dd;GP_PREV.dl=dl;GP_PREV.dr=dr;GP_PREV.bA=bA;GP_PREV.bB=bB;GP_PREV.slc=slc;
+        }else{
+          if(slc&&!GP_PREV.slc)ocaDemo(OCA_SONGS[OCA_SEL].full||OCA_SONGS[OCA_SEL].seq.split(","));
+          GP_PREV.slc=slc;
+          var mod=pr(6)?-1:((pr(5)||pr(7))?1:((A[1]||0)<-0.55||pr(10)||pr(11)?12:0));
+          if(mod!==GP_MOD){
+            GP_MOD=mod;OCA_SEMI=mod;
+            if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){
+              q.classList.toggle("on",(mod===-1&&q.classList.contains("z"))||(mod===1&&q.classList.contains("r"))||(mod===12&&q.classList.contains("oct")));
+            });
+          }
+          gpBtn("D",pr(4));
+          gpBtn("D2",pr(3)||(A[3]||0)<-0.55);
+          gpBtn("F",pr(0)||(A[3]||0)>0.55);
+          gpBtn("B",pr(2)||(A[2]||0)<-0.55);
+          gpBtn("A",pr(1)||(A[2]||0)>0.55);
+          var dp=dl?-1:(dr?1:0);
+          if(dp&&dp!==GP_DP){
+            var idx=OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR);
+            OCA_CUR=OCA_INSTS[(idx+dp+OCA_INSTS.length)%OCA_INSTS.length].id;
+            ocaPreload(OCA_CUR);ocaBuild();
+          }
+          GP_DP=dp;
         }
         gpBtn("D",pr(4));
         gpBtn("D2",pr(3)||(A[3]||0)<-0.55);
