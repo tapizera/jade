@@ -1090,20 +1090,31 @@ function ocaGuide(){
     row.appendChild(mk("b","",sg.nm));
     var tag=hasMore?mk("span","oca-tag","Base"):null;
     if(tag)row.appendChild(tag);
-    function draw(arr){
-      ns.textContent="";
+        function addNotes(box,arr){
       arr.forEach(function(raw){
         var p=raw.split(":"),mod=p.length>1?p[0]:"",k=p[p.length-1],m=OCA_NMAP[k];
         var pre=mod==="R"?"♯":(mod==="Z"?"♭":(mod==="O"?"8ª":""));
-        ns.appendChild(mk("span","oca-n "+m[1],pre+m[0]));
+        box.appendChild(mk("span","oca-n "+m[1],pre+m[0]));
       });
     }
-    draw(base);
+    function draw(isFull){
+      ns.textContent="";
+      var r1=mk("div","oca-notes");
+      addNotes(r1,base);
+      ns.appendChild(r1);
+      if(isFull){
+        var r2=mk("div","oca-notes");
+        r2.style.marginTop="6px";
+        addNotes(r2,full.slice(base.length));
+        ns.appendChild(r2);
+      }
+    }
+    draw(false);
     if(hasMore)row.onclick=function(){
       open=!open;
       tag.textContent=open?"Completa":"Base";
       tag.classList.toggle("full",open);
-      draw(open?full:base);
+      draw(open);
     };
     row.appendChild(ns);ls.appendChild(row);
   });
