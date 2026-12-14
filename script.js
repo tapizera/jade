@@ -1010,11 +1010,11 @@ var OCA_INSTS=[
 var OCA_CUR="Ocarina",OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null,OCA_SEMI=0;
 
 var OCA_SONGS=[
-  {seq:"B,D2,A,B,D2,A",full:["B","D2","A","B","D2","A","B","D2","R:D2","D2","A","B","A","B","F"],nm:"✨ Zelda's Lullaby"},
+  {seq:"B,D2,A,B,D2,A",full:["B","D2","A","B","D2","A","B","D2","O:Z:F","D2","A","B","A","B","F"],nm:"✨ Zelda's Lullaby"},
   {seq:"D2,B,A,D2,B,A",full:["D2","B","A","D2","B","A","D2","B","A","B","D2"],nm:"🐎 Epona's Song"},
-  {seq:"F,A,B,F,A,B",full:["F","A","B","F","A","B","F","A","B","O:A","B","D2","B","A","D"],nm:"🌲 Saria's Song"},
-  {seq:"A,F,D2,A,F,D2",full:["A","F","D2","A","F","D2","A","D2","O:F","O:A","O:B"],nm:"☀️ Sun's Song"},
-  {seq:"A,D,F,A,D,F",full:["A","D","F","A","D","F","A","B","D2","B","A","F","D","B","F","D"],nm:"⏳ Song of Time"},
+  {seq:"F,A,B,F,A,B",full:["F","A","B","F","A","B","F","A","B","O:A","B","D2","B","A","R:F","Z:F"],nm:"🌲 Saria's Song"},
+  {seq:"A,F,D2,A,F,D2",full:["A","F","D2","A","F","D2","A","D2","O:F","O:R:F","O:A"],nm:"☀️ Sun's Song"},
+  {seq:"A,D,F,A,D,F",full:["A","D","F","A","D","F","A","B","D2","B","A","F","D","Z:D2","Z:F","D"],nm:"⏳ Song of Time"},
   {seq:"D,F,D2,D,F,D2",full:["D","F","D2","D","F","D2","Z:F","F","Z:F","F","Z:F","Z:D2","A","A","D","F","D2","A","A","D","F","D2","F"],nm:"⛈️ Song of Storms"},
   {seq:"D,D2,B,A,B,A",full:["D","D2","B","A","B","A"],nm:"🌿 Minuet of Forest"},
   {seq:"F,D,F,D,A,F,A,F",full:["F","D","F","D","A","F","A","F"],nm:"🔥 Bolero of Fire"},
@@ -1023,6 +1023,7 @@ var OCA_SONGS=[
   {seq:"D,F,D,A,F,D",full:["D","F","D","A","F","D"],nm:"🏜️ Requiem of Spirit"},
   {seq:"D2,A,D2,A,B,D2",full:["D2","A","D2","A","B","D2"],nm:"☀️ Prelude of Light"}
 ];
+
 var OCA_NMAP={D:["A","a"],F:["▼","c"],A:["►","c"],B:["◄","c"],D2:["▲","c"]};
 
 function ocaFile(inst,n){
