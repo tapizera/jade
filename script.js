@@ -1007,7 +1007,7 @@ var OCA_INSTS=[
   {id:"Frog",lb:"🐸 Sapo",hold:false},
   {id:"Flute",lb:"🪈 Flauta",hold:true}
 ];
-var OCA_CUR="Ocarina",OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null,OCA_SEMI=0;
+var OCA_CUR="Ocarina",OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null,OCA_SEMI=0,OCA_SEL=0;
 
 var OCA_SONGS=[
   {seq:"B,D2,A,B,D2,A",full:["B","D2","A","B","D2","A","B","D2","O:Z:F","D2","A","B","A","B","F"],nm:"✨ Zelda's Lullaby"},
@@ -1253,7 +1253,8 @@ if($("oca-go")){
     if(location.hash==="#ocarina"&&navigator.getGamepads){
       var gps=navigator.getGamepads(),gp=null;
       for(var i=0;i<gps.length;i++)if(gps[i]){gp=gps[i];break}
-        if(gp){
+      if(gp){
+        var B=gp.buttons,A=gp.axes||[],pr=function(k){return !!(B[k]&&B[k].pressed)};
         var ovM=document.querySelector(".ov");
         var st=pr(9),slc=pr(8),du=pr(12),dd=pr(13),dl=pr(14),dr=pr(15),bA=pr(1),bB=pr(0);
         if(st&&!GP_PREV.st){if(ovM)ovM.remove();else ocaGuide()}
@@ -1288,19 +1289,6 @@ if($("oca-go")){
           }
           GP_DP=dp;
         }
-        gpBtn("D",pr(4));
-        gpBtn("D2",pr(3)||(A[3]||0)<-0.55);
-        gpBtn("F",pr(0)||(A[3]||0)>0.55);
-        gpBtn("B",pr(2)||(A[2]||0)<-0.55);
-        gpBtn("A",pr(1)||(A[2]||0)>0.55);
-        
-        var dp=pr(14)?-1:(pr(15)?1:0);
-        if(dp&&dp!==GP_DP){
-          var idx=OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR);
-          OCA_CUR=OCA_INSTS[(idx+dp+OCA_INSTS.length)%OCA_INSTS.length].id;
-          ocaPreload(OCA_CUR);ocaBuild();
-        }
-        GP_DP=dp;
       }
     }
     requestAnimationFrame(gpLoop);
