@@ -1080,6 +1080,38 @@ function ocaPlay(n){
   });
 }
 
+var OCA_DEMO_TM=[];
+function ocaDemoStop(){
+  OCA_DEMO_TM.forEach(clearTimeout);OCA_DEMO_TM=[];
+  document.querySelectorAll("#n64-pad .hit").forEach(function(b){b.classList.remove("hit")});
+  OCA_SEMI=0;
+  var pad=$("n64-pad");if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){q.classList.remove("on")});
+}
+function ocaDemo(arr){
+  ocaDemoStop();ocaPreload(OCA_CUR);
+  var t=0,pad=$("n64-pad");
+  arr.forEach(function(raw){
+    var p=raw.split(":"),mod=p.slice(0,-1).join(""),k=p[p.length-1];
+    var semi=mod.indexOf("O")>-1?12:(mod.indexOf("R")>-1?1:(mod.indexOf("Z")>-1?-1:0));
+    OCA_DEMO_TM.push(setTimeout(function(){
+      OCA_SEMI=semi;
+      if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){
+        q.classList.toggle("on",(semi===-1&&q.classList.contains("z"))||(semi===1&&q.classList.contains("r"))||(semi===12&&q.classList.contains("oct")));
+      });
+      var b=document.querySelector('#n64-pad [data-n="'+k+'"]');
+      if(b)b.classList.add("hit");
+      ocaPlay(k);
+    },t));
+    OCA_DEMO_TM.push(setTimeout(function(){
+      var b=document.querySelector('#n64-pad [data-n="'+k+'"]');
+      if(b)b.classList.remove("hit");
+      ocaStop(k);
+    },t+260));
+    t+=340;
+  });
+  OCA_DEMO_TM.push(setTimeout(ocaDemoStop,t+100));
+}
+
 function ocaGuide(){
   var o=ov(true),bx=mk("div","rbox"),xb=mk("button","hx","✕");
   xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
@@ -1089,6 +1121,12 @@ function ocaGuide(){
     var row=mk("div","oca-item"),ns=mk("div","oca-notes"),open=false;
     var base=sg.seq.split(","),full=sg.full||base,hasMore=full.length>base.length;
     row.appendChild(mk("b","",sg.nm));
+    
+    var playB=mk("button","pill","▶️");playB.type="button";
+    playB.style.cssText="position:absolute;top:6px;left:8px;padding:2px 10px;font-size:12px";
+    playB.onclick=function(e){e.stopPropagation();o.remove();ocaDemo(open?full:base)};
+    row.appendChild(playB);
+
     var tag=hasMore?mk("span","oca-tag","Base"):null;
     if(tag)row.appendChild(tag);
         function addNotes(box,arr){
