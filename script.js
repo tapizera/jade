@@ -1011,7 +1011,7 @@ var OCA_CUR="Ocarina",OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null
 
 var OCA_SONGS=[
   {seq:"B,D2,A,B,D2,A",full:["B","D2","A","B","D2","A","B","D2","O:Z:F","D2","A","B","A","B","F"],nm:"✨ Zelda's Lullaby"},
-  {seq:"D2,B,A,D2,B,A",full:["D2","B","A","D2","B","A","D2","B","A","B","A"],nm:"🐎 Epona's Song"},
+  {seq:"D2,B,A,D2,B,A",full:["D2","B","A","D2","B","A","D2","B","A","B","D2"],nm:"🐎 Epona's Song"},
   {seq:"F,A,B,F,A,B",full:["F","A","B","F","A","B","F","A","B","O:A","B","D2","B","A","R:F","Z:F"],nm:"🌲 Saria's Song"},
   {seq:"A,F,D2,A,F,D2",full:["A","F","D2","A","F","D2","A","D2","O:F","O:R:F","O:A"],nm:"☀️ Sun's Song"},
   {seq:"A,D,F,A,D,F",full:["A","D","F","A","D","F","A","Z:D2","B","R:F","F","R:F","A","D","Z:D2","Z:F","D"],nm:"⏳ Song of Time"},
@@ -1023,7 +1023,6 @@ var OCA_SONGS=[
   {seq:"D,F,D,A,F,D",full:["D","F","D","A","F","D"],nm:"🏜️ Requiem of Spirit"},
   {seq:"D2,A,D2,A,B,D2",full:["D2","A","D2","A","B","D2"],nm:"☀️ Prelude of Light"}
 ];
-
 
 var OCA_NMAP={D:["A","a"],F:["▼","c"],A:["►","c"],B:["◄","c"],D2:["▲","c"]};
 
@@ -1092,10 +1091,10 @@ function ocaGuide(){
     row.appendChild(mk("b","",sg.nm));
     var tag=hasMore?mk("span","oca-tag","Base"):null;
     if(tag)row.appendChild(tag);
-    function addNotes(box,arr){
+        function addNotes(box,arr){
       arr.forEach(function(raw){
-        var p=raw.split(":"),mod=p.slice(0,-1).join(""),k=p[p.length-1],m=OCA_NMAP[k];
-        var pre=mod.replace("O","8ª").replace("R","♯").replace("Z","♭");
+        var p=raw.split(":"),mod=p.length>1?p[0]:"",k=p[p.length-1],m=OCA_NMAP[k];
+        var pre=mod==="R"?"♯":(mod==="Z"?"♭":(mod==="O"?"8ª":""));
         box.appendChild(mk("span","oca-n "+m[1],pre+m[0]));
       });
     }
@@ -1137,7 +1136,7 @@ if($("oca-go")){
   ocaBuild();
   var pad=$("n64-pad");
   if(pad&&!pad.querySelector(".n64-mod")){
-    [["♭ ↓",-1,"z"],["♯ ↑",1,"r"],["+8ª →",12,"oct"]].forEach(function(x){
+    [["♭ Z",-1,"z"],["♯ R",1,"r"],["+8ª ▲",12,"oct"]].forEach(function(x){
       var b=mk("button","n64-mod "+x[2],x[0]),tDown=0,wasOn=false;b.type="button";
       function syncMods(){
         pad.querySelectorAll(".n64-mod").forEach(function(q){q.classList.remove("on")});
@@ -1192,13 +1191,12 @@ if($("oca-go")){
     if(location.hash==="#ocarina"&&navigator.getGamepads){
       var gps=navigator.getGamepads(),gp=null;
       for(var i=0;i<gps.length;i++)if(gps[i]){gp=gps[i];break}
-      if(gp){
+        if(gp){
         var B=gp.buttons,A=gp.axes||[],pr=function(k){return !!(B[k]&&B[k].pressed)};
         var st=pr(9);
         if(st&&!GP_PREV.st){var ovM=document.querySelector(".ov");if(ovM)ovM.remove();else ocaGuide()}
         GP_PREV.st=st;
-        var ax=A[0]||0,ay=A[1]||0;
-        var mod=(pr(6)||ay>0.55)?-1:((pr(5)||pr(7)||ay<-0.55)?1:(ax>0.55?12:0));
+        var mod=pr(6)?-1:((pr(5)||pr(7))?1:((A[1]||0)<-0.55||pr(10)||pr(11)?12:0));
         if(mod!==GP_MOD){
           GP_MOD=mod;OCA_SEMI=mod;
           if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){
@@ -1210,6 +1208,7 @@ if($("oca-go")){
         gpBtn("F",pr(0)||(A[3]||0)>0.55);
         gpBtn("B",pr(2)||(A[2]||0)<-0.55);
         gpBtn("A",pr(1)||(A[2]||0)>0.55);
+        
         var dp=pr(14)?-1:(pr(15)?1:0);
         if(dp&&dp!==GP_DP){
           var idx=OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR);
@@ -1226,7 +1225,6 @@ if($("oca-go")){
   });
   gpLoop();
 }
-
 
 /* diário: calendário, notas, lembretes, afirmações */
 var DMES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
