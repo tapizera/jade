@@ -1178,6 +1178,47 @@ if($("oca-go")){
     var b=document.querySelector('#n64-pad [data-n="'+n+'"]');if(b)b.classList.remove("hit");
     ocaStop(n);
   });
+  var GP_PREV={},GP_MOD=0,GP_DP=0;
+  function gpBtn(n,on){
+    if(!!GP_PREV[n]===on)return;
+    GP_PREV[n]=on;
+    var b=document.querySelector('#n64-pad [data-n="'+n+'"]');
+    if(b)b.classList.toggle("hit",on);
+    if(on)ocaPlay(n);else ocaStop(n);
+  }
+  function gpLoop(){
+    if(location.hash==="#ocarina"&&navigator.getGamepads){
+      var gps=navigator.getGamepads(),gp=null;
+      for(var i=0;i<gps.length;i++)if(gps[i]){gp=gps[i];break}
+      if(gp){
+        var B=gp.buttons,A=gp.axes||[],pr=function(k){return !!(B[k]&&B[k].pressed)};
+        var mod=(pr(4)||pr(6))?-1:((pr(5)||pr(7))?1:(Math.hypot(A[0]||0,A[1]||0)>0.5?12:0));
+        if(mod!==GP_MOD){
+          GP_MOD=mod;OCA_SEMI=mod;
+          if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){
+            q.classList.toggle("on",(mod===-1&&q.classList.contains("z"))||(mod===1&&q.classList.contains("r"))||(mod===12&&q.classList.contains("oct")));
+          });
+        }
+        gpBtn("D",pr(0));
+        gpBtn("D2",pr(3)||(A[3]||0)<-0.55);
+        gpBtn("F",(A[3]||0)>0.55);
+        gpBtn("B",pr(2)||(A[2]||0)<-0.55);
+        gpBtn("A",pr(1)||(A[2]||0)>0.55);
+        var dp=pr(14)?-1:(pr(15)?1:0);
+        if(dp&&dp!==GP_DP){
+          var idx=OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR);
+          OCA_CUR=OCA_INSTS[(idx+dp+OCA_INSTS.length)%OCA_INSTS.length].id;
+          ocaPreload(OCA_CUR);ocaBuild();
+        }
+        GP_DP=dp;
+      }
+    }
+    requestAnimationFrame(gpLoop);
+  }
+  addEventListener("gamepadconnected",function(){
+    if(location.hash==="#ocarina")$("oca-song").textContent="🎮 Controle conectado!";
+  });
+  gpLoop();
 }
 
 /* diário: calendário, notas, lembretes, afirmações */
