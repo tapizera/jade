@@ -894,7 +894,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 .oca-insts{margin-bottom:14px}
 .oca-song{min-height:20px;margin:0 0 68px !important}
 
-.n64-pad{position:relative;width:290px;height:215px;margin:0 auto 14px !important;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.n64-pad{position:relative;width:290px;height:195px;margin:0 auto 14px !important;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 
 /* Gatilhos Z e R (andar 2 — bem separados dos timbres acima e dos botões abaixo) */
 .n64-mod{position:absolute;cursor:pointer;font-family:inherit;font-weight:900;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .06s,box-shadow .06s;-webkit-tap-highlight-color:transparent}
@@ -922,4 +922,65 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 @media (min-width:700px){
   #v-relaxar{bottom:-200px!important}
   #v-relaxar .oca-open{order:-1}
+}
+
+/* Espaço acima do pad (aumente 74px se quiser descer os 4 ombros juntos) */
+#v-ocarina .oca-song{margin:0 0 74px !important}
+
+/* Andar 1 (mais alto): ♭ Z e # R */
+#v-ocarina:not(.n64) .n64-mod.z,#v-ocarina:not(.n64) .n64-mod.r{top:-50px}
+
+/* Andar 2 (abaixo deles, com mais espaço): L e R */
+#v-ocarina .n64-a,#v-ocarina .n64-cd{top:-0px;bottom:auto;width:86px;height:34px;font-size:15px;border-radius:18px 18px 6px 6px}
+#v-ocarina .n64-a{left:4px;right:auto;transform:rotate(-8deg);color:#fff;background:linear-gradient(180deg,#55a8ff,#1764d1);box-shadow:0 4px 0 #092b63,0 6px 12px rgba(0,0,0,.45)}
+#v-ocarina .n64-a:active,#v-ocarina .n64-a.hit{transform:rotate(-8deg) translateY(3px);box-shadow:0 1px 0 #092b63}
+#v-ocarina .n64-cd{right:4px;left:auto;transform:rotate(8deg);color:#5e4200;background:linear-gradient(180deg,#ffe45e,#f2b705);box-shadow:0 4px 0 #8c6200,0 6px 12px rgba(0,0,0,.45)}
+#v-ocarina .n64-cd:active,#v-ocarina .n64-cd.hit{transform:rotate(8deg) translateY(3px);box-shadow:0 1px 0 #8c6200}
+
+/* X, A, Y mais baixos + stick +8ª abaixo deles (mude só o 'top' pra subir/descer) */
+#v-ocarina .n64-cu{left:114px;right:auto;top:30px}
+#v-ocarina .n64-cl{left:52px;right:auto;top:90px}
+#v-ocarina .n64-cr{left:176px;right:auto;top:90px}
+#v-ocarina .n64-cb{display:none !important}
+#v-ocarina .n64-mod.oct{left:118px;top:150px}
+
+/* Layout Modo N64 */
+#v-ocarina.n64 .oca-song{margin:0 0 92px !important}
+
+/* Gatilhos ♭ Z e # R mais baixos */
+#v-ocarina.n64 .n64-mod.z,#v-ocarina.n64 .n64-mod.r{top:-66px}
+
+/* Stick Analógico (+8ª) e Botão A azul à esquerda */
+#v-ocarina.n64 .n64-mod.oct{left:22px;top:16px}
+#v-ocarina.n64 .n64-a{left:14px;right:auto;top:112px;bottom:auto !important;width:72px;height:72px;border-radius:50%;font-size:28px;transform:none;background:radial-gradient(circle at 35% 30%,#55a8ff,#1764d1 70%,#0d3f8c);box-shadow:0 6px 0 #092b63,0 10px 18px rgba(0,0,0,.45)}
+#v-ocarina.n64 .n64-a:active,#v-ocarina.n64 .n64-a.hit{transform:translateY(4px) scale(.95);box-shadow:0 2px 0 #092b63,0 4px 10px rgba(0,0,0,.45)}
+
+/* Cruz amarela (C-Buttons) à direita */
+#v-ocarina.n64 .n64-cu{left:auto;right:68px;top:0px}
+#v-ocarina.n64 .n64-cl{left:auto;right:130px;top:60px}
+#v-ocarina.n64 .n64-cr{left:auto;right:6px;top:60px}
+#v-ocarina.n64 .n64-cd{left:auto;right:68px;top:120px;bottom:auto;width:62px;height:62px;border-radius:50%;font-size:22px;transform:none;background:radial-gradient(circle at 35% 30%,#ffe45e,#f2b705 70%,#c99000);box-shadow:0 6px 0 #8c6200,0 10px 18px rgba(0,0,0,.45)}
+#v-ocarina.n64 .n64-cd:active,#v-ocarina.n64 .n64-cd.hit{transform:translateY(4px) scale(.95);box-shadow:0 2px 0 #8c6200,0 4px 10px rgba(0,0,0,.45)}
+#v-ocarina.n64 .n64-cb{display:none !important}
+
+
+@media (min-width:700px) and (max-width:999px){
+  header .right{display:contents}
+  header .clock{order:2;margin-left:auto}
+  header .tabs{order:3;width:100%;justify-content:center}
+}
+
+#v-ocarina:not(.n64) .n64-pad {
+  height: 220px !important;
+  margin-bottom: 4px !important;
+}
+
+#v-ocarina.n64 .n64-pad {
+  height: 200px !important;
+  margin-bottom: 4px !important;
+}
+
+#oca-help {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
 }
