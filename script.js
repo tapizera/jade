@@ -1169,6 +1169,12 @@ function ocaBuild(){
     box.appendChild(b);
   });
   box.appendChild(btn("📜 Músicas",ocaGuide));
+  var secO=$("v-ocarina");
+  if(secO&&!$("oca-help")){
+    var hp=mk("p","note","🎮 L: A azul · X/Y/B/A: ▲◄▼► · ZL/ZR: ♭/♯ · +: Músicas · -: Ouvir · ◄►: Timbre");
+    hp.id="oca-help";hp.style.cssText="text-align:center;max-width:340px;margin:4px auto 10px;font-size:12px";
+    secO.insertBefore(hp,$("oca-back"));
+  }
 }
 if($("oca-go")){
   ocaBuild();
