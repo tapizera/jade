@@ -1132,8 +1132,11 @@ function ocaGuide(){
     var tag=hasMore?mk("span","oca-tag","Base"):null;
     if(tag)row.appendChild(tag);
         function addNotes(box,arr){
-      arr.forEach(function(raw){
-        var p=raw.split(":"),mod=p.length>1?p[0]:"",k=p[p.length-1],m=OCA_NMAP[k];
+        arr.forEach(function(raw){
+        var p=raw.split(":");
+        if(/^\d+(\.\d+)?$/.test(p[p.length-1]))p.pop();
+        if(p[p.length-1]==="_")return;
+        var mod=p.slice(0,-1).join(""),k=p[p.length-1],m=OCA_NMAP[k];
         var pre=mod==="R"?"♯":(mod==="Z"?"♭":(mod==="O"?"8ª":""));
         box.appendChild(mk("span","oca-n "+m[1],pre+m[0]));
       });
