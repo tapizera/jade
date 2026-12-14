@@ -559,6 +559,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
 /* sons ambiente (Relaxar) — ancorado na base e discreto */
 #v-relaxar{position:fixed!important;left:0!important;right:0!important;bottom:24px!important;top:auto!important;z-index:25;padding:0 12px;display:grid!important;justify-items:center;gap:12px;opacity:.78;transition:opacity .25s ease}
+
 #v-relaxar:hover,#v-relaxar:focus-within{opacity:1}
 @media (min-width:700px){#v-relaxar .oca-open{order:-1}}
 #svol{width:min(260px,80%)}
@@ -917,3 +918,5 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
 
 #v-relaxar[hidden],#v-ocarina[hidden]{display:none !important}
+
+@media (min-width:700px){#v-relaxar{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:24px!important;height:auto!important;min-height:0!important;align-content:end!important}}
