@@ -1217,7 +1217,7 @@ if($("oca-go")){
         }
         GP_DP=dp;
       }
-    
+    }
     requestAnimationFrame(gpLoop);
   }
   addEventListener("gamepadconnected",function(){
