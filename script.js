@@ -1015,7 +1015,7 @@ var OCA_SONGS=[
   {seq:"F,A,B,F,A,B",full:["F","A","B:1.8","F","A","B:1.8","F","A","B","O:A","B:2","D2","B","A","R:F","Z:F:2"],nm:"🌲 Saria's Song"},
   {seq:"A,F,D2,A,F,D2",full:["A","F","D2:2","_","A","F","D2:2","_","A","D2","O:F","O:R:F","O:A:2"],nm:"☀️ Sun's Song"},
   {seq:"A,D,F,A,D,F",full:["A:1.8","D:2","F:1.8","A:1.8","D:2","F:1.8","A","Z:D2","B:1.8","R:F","F:1.8","R:F","A","D","Z:D2","Z:F","D:2.5"],nm:"⏳ Song of Time"},
-  {seq:"D,F,D2,D,F,D2",full:["D","F","D2:2.2","D","F","D2:2.2","Z:F1.5","F","Z:F","F","Z:F","Z:D2","A:2.2","_","A","D","F","R:F","A:2.2","_","A","D","F","R:F","Z:F:2.5"],nm:"⛈️ Song of Storms"},
+  {seq:"D,F,D2,D,F,D2",full:["D","F","D2:2.2","D","F","D2:2.2","Z:F:1.5","F","Z:F","F","Z:F","Z:D2","A:2.2","_","A","D","F","R:F","A:2.2","_","A","D","F","R:F","Z:F:2.5"],nm:"⛈️ Song of Storms"},
   {seq:"D,D2,B,A,B,A",full:["D:1.5","D2:1.5","B:2","A:1.5","B:1.5","A:2.5"],nm:"🌿 Minuet of Forest"},
   {seq:"F,D,F,D,A,F,A,F",full:["F","D","F","D","A","F","A","F:2.5"],nm:"🔥 Bolero of Fire"},
   {seq:"D,F,A,A,B",full:["D:1.5","F:1.5","A:1.5","A:1.5","B:2.5"],nm:"💧 Serenade of Water"},
