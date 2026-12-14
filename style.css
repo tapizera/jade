@@ -919,4 +919,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
 #v-relaxar[hidden],#v-ocarina[hidden]{display:none !important}
 
-#v-relaxar{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:12px!important;padding:0 12px!important;margin:0!important;height:auto!important;min-height:0!important;gap:8px!important}
+@media (min-width:700px){
+  #v-relaxar{bottom:-200px!important}
+  #v-relaxar .oca-open{order:-1}
+}
