@@ -914,4 +914,4 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 .oca-notes{display:flex;justify-content:center;flex-wrap:wrap;width:100%;gap:5px}
 .oca-n{width:auto;min-width:24px;height:24px;padding:0 6px;border-radius:999px;font-size:11px}
 
-[hidden]{display:none !important}
+body:not(.v-relaxar) #v-relaxar{display:none !important}
