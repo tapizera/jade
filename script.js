@@ -1095,7 +1095,7 @@ function ocaDemo(arr){
     if(/^\d+(\.\d+)?$/.test(last)){mul=parseFloat(last);p.pop()}
     var dur=Math.round(320*mul),hold=Math.max(120,dur-80);
     var mod=p.slice(0,-1).join(""),k=p[p.length-1];
-    if(k==="_"){t+=dur;return}
+    if(k==="_"){t+=700;return}
     var semi=mod.indexOf("O")>-1?12:(mod.indexOf("R")>-1?1:(mod.indexOf("Z")>-1?-1:0));
     OCA_DEMO_TM.push(setTimeout(function(){
       OCA_SEMI=semi;
@@ -1121,7 +1121,7 @@ function ocaGuide(){
   var ls=mk("div","oca-list"),rows=[];
   OCA_SONGS.forEach(function(sg){
     var row=mk("div","oca-item"),ns=mk("div","oca-notes"),open=false;
-    var base=sg.seq.split(","),full=sg.full||base,hasMore=full.length>base.length;
+    var nBase=sg.seq.split(",").length,full=sg.full||sg.seq.split(","),base=full.slice(0,nBase),hasMore=full.length>nBase;
     row.appendChild(mk("b","",sg.nm));
     
     var playB=mk("button","pill","▶️");playB.type="button";
