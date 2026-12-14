@@ -1191,9 +1191,12 @@ if($("oca-go")){
     if(location.hash==="#ocarina"&&navigator.getGamepads){
       var gps=navigator.getGamepads(),gp=null;
       for(var i=0;i<gps.length;i++)if(gps[i]){gp=gps[i];break}
-      if(gp){
+        if(gp){
         var B=gp.buttons,A=gp.axes||[],pr=function(k){return !!(B[k]&&B[k].pressed)};
-        var mod=(pr(4)||pr(6))?-1:((pr(5)||pr(7))?1:(Math.hypot(A[0]||0,A[1]||0)>0.5?12:0));
+        var st=pr(9);
+        if(st&&!GP_PREV.st){var ovM=document.querySelector(".ov");if(ovM)ovM.remove();else ocaGuide()}
+        GP_PREV.st=st;
+        var mod=(pr(4)||pr(6))?-1:((pr(5)||pr(7))?1:((A[1]||0)<-0.55||pr(10)||pr(11)?12:0));
         if(mod!==GP_MOD){
           GP_MOD=mod;OCA_SEMI=mod;
           if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){
@@ -1213,7 +1216,7 @@ if($("oca-go")){
         }
         GP_DP=dp;
       }
-    }
+    
     requestAnimationFrame(gpLoop);
   }
   addEventListener("gamepadconnected",function(){
