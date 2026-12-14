@@ -650,18 +650,20 @@ function fillListsEd(c){
   b2.innerHTML=showDoneAt?"⌚ Ocultar<br>data e hora":"🕒 Mostrar<br>data e hora";
   top.appendChild(b1);top.appendChild(b2);c.appendChild(top);
 
+  var al=$("addL");if(al)al.hidden=!edL||lists.length>=12;
   lists.forEach(function(l,k){
     c.appendChild(rw([
       inp("Nome da lista",l.n,"",function(v){l.n=v;save("jv.lists3",lists);render()}),
       btn("▲",function(){if(k>0)swapL(k,k-1)}),
       btn("▼",function(){if(k<lists.length-1)swapL(k,k+1)}),
       btn("✕",function(){if(!confirm("Apagar a lista “"+l.n+"”"+(l.i.length?" e os "+l.i.length+" itens dela":"")+"?"))return;lists.splice(k,1);if(!lists.length)lists.push({n:"📥 Inbox",i:[]});commit();fillListsEd(c)})]))});
-  if(lists.length<12)c.appendChild(btn("+ Adicionar lista",function(){lists.push({n:"Nova lista",i:[]});commit();fillListsEd(c)}))
 }
 
 function togG(){sfx("editar");edG=!edG;$("drawers").hidden=edG;$("drawersEd").hidden=!edG;$("edG").textContent=edG?"✅":"✏️";if(edG)fillDrawersEd($("drawersEd"))}
 function togA(){sfx("editar");edA=!edA;$("apps").hidden=edA;$("appsEd").hidden=!edA;$("edA").textContent=edA?"✅":"✏️";if(edA)fillAppsEd($("appsEd"))}
-function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;$("edL").textContent=edL?"✅ Pronto":"✏️ Editar";if(edL)fillListsEd($("listsEd"))}
+function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;if($("addL"))$("addL").hidden=!edL||lists.length>=12;$("edL").textContent=edL?"✅ Pronto":"✏️ Editar";if(edL)fillListsEd($("listsEd"))}
+on("addL",function(){if(lists.length>=12)return;lists.unshift({n:"Nova lista",i:[]});openIdx=openIdx.map(function(x){return x+1});openIdx.unshift(0);commit();fillListsEd($("listsEd"))});
+
 on("edG",togG);on("edA",togA);on("edL",togL);
 
 var kc=load("jv.cards",[]);if(!Array.isArray(kc))kc=[];
@@ -999,7 +1001,7 @@ if($("svol")){$("svol").value=Math.round(SV*100);$("svol").oninput=function(){SV
 
 /* === SIMULADOR OCARINA OF TIME === */
 var OCA_INSTS=[
-  {id:"Ocarina",lb:"⌛ Ocarina",hold:false},
+  {id:"Ocarina",lb:"⌛ Ocarina",hold:true},
   {id:"Harp",lb:"🪉 Harpa",hold:false},
   {id:"Whistle",lb:"🌬️ Assobio",hold:false},
   {id:"Voice",lb:"🐎 Epona",hold:true},
@@ -1010,34 +1012,48 @@ var OCA_INSTS=[
 var OCA_CUR="Ocarina",OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null,OCA_SEMI=0,OCA_SEL=0;
 
 var OCA_SONGS=[
-  {seq:"B,D2,A,B,D2,A",full:["B:2","D2","A:2","_","B:2","D2","A:2","_","B:2","D2","O:Z:D2","D2","A:2","_","B","A","R:F","Z:F","D:2.5"],nm:"✨ Zelda's Lullaby"},
+  {seq:"B,D2,A,B,D2,A",full:["B:2","D2","A:3","F","A","_","B:2","D2","A:4","_","B:2","D2","O:A:2","D2","R:B:2","B","A:3","_","B:2","D2","A:3","F","A","_","B:2","D2","A:4","_","B:2","D2","O:A:2","D2","O:D2:4","_","R:B:2","B","A","B","A","R:F:3","_","R:B:2","A","R:F","A","R:F","D:3","_","A:2","R:F","D","R:F","D","A:3","_","R:B","A","R:B","D2","R:B","A:4"],nm:"✨ Zelda's Lullaby"},
+
   {seq:"D2,B,A,D2,B,A",full:["D2","B","A:2","_","D2","B","A:2","_","D2","B","A","B","D2:2","B","A:2.5"],nm:"🐎 Epona's Song"},
+
   {seq:"F,A,B,F,A,B",full:["F","A","B:1.8","_","F","A","B:1.8","_","F","A","B","O:B","B:1.8","D2","B","A","R:F","Z:F:2"],nm:"🌲 Saria's Song"},
+
   {seq:"A,F,D2,A,F,D2",full:["A","F","D2:2","_","A","F","D2:2","_","A","D2","O:F","O:R:F","O:A:2"],nm:"☀️ Sun's Song"},
-  {seq:"A,D,F,A,D,F",full:["A:1.8","D:2","F:1.8","_","A:1.8","D:2","F:1.8","_","A","O:B","B:1.8","R:F","F:1.8","R:F","A","D","Z:F","R:F","D:2.5"],nm:"⏳ Song of Time"},
+
+  {seq:"A,D,F,A,D,F",full:["A:2","D:4","F:2","A:2","D:4","F:2","A","D2","Z:D2:2","A:2","F","R:F","A:2","D:2","Z:D","Z:F","D:4"],nm:"⏳ Song of Time"},
+
   {seq:"D,F,D2,D,F,D2",full:["D","F","D2:2.2","_","D","F","D2:2.2","_","O:D2","D2","O:D2","D2","O:D2","B","A:2.2","_","A","D","F","R:F","A:2.2","_","A","D","F","R:F","D:2.5"],nm:"⛈️ Song of Storms"},
+
   {seq:"D,D2,B,A,B,A",full:["D:1.5","D2:1.5","B:2","_","A:1.5","B:1.5","A:2.5"],nm:"🌿 Minuet of Forest"},
+
   {seq:"F,D,F,D,A,F,A,F",full:["F","D","F","D","A","F","A","F:2.5"],nm:"🔥 Bolero of Fire"},
+
   {seq:"D,F,A,A,B",full:["D:1.5","F:1.5","A:1.5","A:1.5","B:2.5"],nm:"💧 Serenade of Water"},
+
   {seq:"B,A,A,D,B,A,F",full:["B:1.8","A:1.8","A","D","B","A","F:2.5"],nm:"👻 Nocturne of Shadow"},
+
   {seq:"D,F,D,A,F,D",full:["D:2","F:1.5","D:2","_","A:2","F:1.5","D:2.5"],nm:"🏜️ Requiem of Spirit"},
+  
   {seq:"D2,A,D2,A,B,D2",full:["D2:2","A","D2:2","_","A","B","D2:2.5"],nm:"☀️ Prelude of Light"}
 ];
 
 var OCA_NMAP={D:["A","a"],F:["▼","c"],A:["►","c"],B:["◄","c"],D2:["▲","c"]};
 
 function ocaFile(inst,n){
-  var suf=inst==="Frog"?"":(inst==="Harp"?"_long":(inst==="Ocarina"?"_short":"_med"));
+  var suf=inst==="Frog"?"":(inst==="Harp"||inst==="Ocarina"?"_long":"_med");
   return "ocarina/OOT_Notes_"+inst+"_"+n+suf+".wav";
 }
+
 function ocaPreload(inst){
   if(!OCA_CTX)OCA_CTX=new(window.AudioContext||window.webkitAudioContext)();
-  ["D","F","A","B","D2"].forEach(function(n){
-    var k=inst+"_"+n;if(OCA_BUF[k])return;
-    OCA_BUF[k]="loading";
-    fetch(ocaFile(inst,n)).then(function(r){return r.arrayBuffer()}).then(function(ab){
-      return OCA_CTX.decodeAudioData(ab);
-    }).then(function(buf){OCA_BUF[k]=buf}).catch(function(){delete OCA_BUF[k]});
+  OCA_INSTS.forEach(function(it){
+    ["D","F","A","B","D2"].forEach(function(n){
+      var k=it.id+"_"+n;if(OCA_BUF[k])return;
+      OCA_BUF[k]="loading";
+      fetch(ocaFile(it.id,n)).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(ab){
+        return OCA_CTX.decodeAudioData(ab);
+      }).then(function(buf){OCA_BUF[k]=buf}).catch(function(){delete OCA_BUF[k]});
+    });
   });
 }
 function ocaKill(cur){
@@ -1051,17 +1067,19 @@ function ocaStop(n){
   var cur=OCA_ACT[n];if(!cur)return;
   delete OCA_ACT[n];
   var el=performance.now()-cur.t0;
-  if(el<340)setTimeout(function(){ocaKill(cur)},340-el);
+  if(el<340)cur.kt=setTimeout(function(){ocaKill(cur)},340-el);
   else ocaKill(cur);
 }
 function ocaPlay(n){
-  if(!OCA_CTX)OCA_CTX=new(window.AudioContext||window.webkitAudioContext)();
-  if(OCA_CTX.state==="suspended")OCA_CTX.resume();
-  if(OCA_ACT[n]){ocaKill(OCA_ACT[n]);delete OCA_ACT[n]}
+  if(!OCA_CTX||OCA_CTX.state==="closed"){OCA_CTX=new(window.AudioContext||window.webkitAudioContext)();OCA_BUF={}}
+  if(OCA_CTX.state==="suspended"){OCA_CTX.resume().then(function(){ocaPlay(n)});return}
+  if(OCA_ACT[n]){clearTimeout(OCA_ACT[n].kt);ocaKill(OCA_ACT[n]);delete OCA_ACT[n]}
   var k=OCA_CUR+"_"+n,buf=OCA_BUF[k];
-  if(!buf||buf==="loading"){ocaPreload(OCA_CUR);return}
+  if(!buf||buf==="loading"||!(buf instanceof AudioBuffer)){ocaPreload(OCA_CUR);return}
+
   var s=OCA_CTX.createBufferSource(),g=OCA_CTX.createGain();
   s.buffer=buf;
+
 
   var obj=OCA_INSTS.filter(function(x){return x.id===OCA_CUR})[0];
   if(obj&&obj.hold){s.loop=true;s.loopStart=buf.duration*0.25;s.loopEnd=buf.duration*0.75}
@@ -1087,14 +1105,22 @@ function ocaPlay(n){
 var OCA_DEMO_TM=[];
 function ocaDemoStop(){
   OCA_DEMO_TM.forEach(clearTimeout);OCA_DEMO_TM=[];
+  Object.keys(OCA_ACT).forEach(function(k){clearTimeout(OCA_ACT[k].kt);ocaKill(OCA_ACT[k]);delete OCA_ACT[k]});
   document.querySelectorAll("#n64-pad .hit").forEach(function(b){b.classList.remove("hit")});
+
   OCA_SEMI=0;
   var pad=$("n64-pad");if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){q.classList.remove("on")});
 }
 function ocaDemo(arr){
-  ocaDemoStop();ocaPreload(OCA_CUR);
+  ocaDemoStop();
+  if(!OCA_CTX)OCA_CTX=new(window.AudioContext||window.webkitAudioContext)();
+  if(OCA_CTX.state==="suspended")OCA_CTX.resume();
+  ocaPreload(OCA_CUR);
+  var ready=["D","F","A","B","D2"].every(function(n){var b=OCA_BUF[OCA_CUR+"_"+n];return b&&b!=="loading"});
+  if(!ready){setTimeout(function(){ocaDemo(arr)},120);return}
   var t=0,pad=$("n64-pad");
   arr.forEach(function(raw){
+
     var p=raw.split(":"),last=p[p.length-1],mul=1;
     if(/^\d+(\.\d+)?$/.test(last)){mul=parseFloat(last);p.pop()}
     var dur=Math.round(250*mul),hold=Math.max(130,dur-70);
@@ -1118,7 +1144,7 @@ function ocaDemo(arr){
   OCA_DEMO_TM.push(setTimeout(ocaDemoStop,t+100));
 }
 
-var OCA_3DS=true;
+var OCA_3DS=false;
 function setOcaMode(is3ds){
   OCA_3DS=is3ds;
   $("v-ocarina").classList.toggle("n64",!is3ds);
@@ -1126,22 +1152,33 @@ function setOcaMode(is3ds){
   OCA_NMAP=is3ds?{D:["L","a"],F:["R","c"],A:["Y","c"],B:["X","c"],D2:["A","c"]}:{D:["A","a"],F:["▼","c"],A:["►","c"],B:["◄","c"],D2:["▲","c"]};
   var lb=is3ds?{".n64-a":"L",".n64-cu":"A",".n64-cl":"X",".n64-cr":"Y",".n64-cd":"R"}:{".n64-a":"A",".n64-cu":"▲",".n64-cl":"◄",".n64-cr":"►",".n64-cd":"▼"};
   Object.keys(lb).forEach(function(s){var el=$("n64-pad").querySelector(s);if(el)el.textContent=lb[s]});
+  var hp=$("oca-help");
+  if(hp)hp.innerHTML=is3ds
+    ?"🎮 LB: L · Y/X/RB/A: A◄►R · LT/RT: ♭/♯ · Analógico ⬆⬇: ♯/♭<br>+: Músicas · -: Modo · ◄►: Timbre"
+    :"🕹️ LB: A azul · Y/X/A/B: ▲◄▼► · LT/RT: ♭/♯ · Analógico ⬆: +8ª<br>+: Músicas · -: Modo · ◄►: Timbre";
 }
 
-setOcaMode(true);
+
+setOcaMode(false);
 
 
 function ocaGuide(){
   var o=ov(true),bx=mk("div","rbox"),xb=mk("button","hx","✕");
+  o.style.pointerEvents="none";o.style.background="transparent";
+  bx.style.pointerEvents="auto";
   xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
   bx.appendChild(xb);bx.appendChild(mk("h2","","📜 Músicas da Ocarina"));
+
   var ls=mk("div","oca-list"),rows=[];
+
   OCA_SONGS.forEach(function(sg){
     var row=mk("div","oca-item"),ns=mk("div","oca-notes"),open=false;
-    var nBase=sg.seq.split(",").length,full=sg.full||sg.seq.split(","),base=full.slice(0,nBase),hasMore=full.length>nBase;
+    var nBase=sg.seq.split(",").length,full=sg.full||sg.seq.split(","),cnt=0,cut=0;
+    while(cut<full.length&&cnt<nBase){if(full[cut]!=="_")cnt++;cut++}
+    var base=full.slice(0,cut),hasMore=full.slice(cut).some(function(x){return x!=="_"});
     row.appendChild(mk("b","",sg.nm));
     
-    var playB=mk("button","pill","▶️");playB.type="button";
+    var playB=mk("button","pill","▶");playB.type="button";
     playB.style.cssText="position:absolute;top:6px;left:8px;padding:2px 10px;font-size:12px";
     playB.onclick=function(e){e.stopPropagation();o.remove();ocaDemo(open?full:base)};
     row.appendChild(playB);
@@ -1207,11 +1244,22 @@ function ocaBuild(){
   var mb=btn(OCA_3DS?"🎮 Modo 3DS":"🕹️ Modo N64",function(){setOcaMode(!OCA_3DS)});mb.id="oca-mode";box.appendChild(mb);
   var secO=$("v-ocarina");
   if(secO&&!$("oca-help")){
-    var hp=mk("p","note","🎮 L: A azul · X/Y/B/A: ▲◄▼► · ZL/ZR: ♭/♯ · +: Músicas · -: Ouvir · ◄►: Timbre");
-    hp.id="oca-help";hp.style.cssText="text-align:center;max-width:340px;margin:4px auto 10px;font-size:12px";
+    var hp=mk("button","pill","❔");
+    hp.type="button";hp.id="oca-help";hp.setAttribute("aria-label","Ajuda dos controles");
+    hp.style.cssText="margin:4px auto 10px;padding:4px 12px;font-size:15px";
+    hp.onclick=function(){
+      var o=ov(true),bx=mk("div","rbox hq-box"),xb=mk("button","hx","✕");
+      bx.style.width="min(300px,92vw)";
+      xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
+      bx.appendChild(xb);bx.appendChild(mk("h2","","🎮 Controles"));
+      var tx=mk("div","");tx.style.cssText="text-align:left;line-height:1.65;font-size:15px";
+      tx.innerHTML="🔵 L: A azul<br>🟡 X/Y/B/A: ▲◄▼►<br>⬛ ZL/ZR: ♭/♯<br>➕ + (start): Guia das Músicas<br>➖ - (select): Modo N64/3DS<br>◄►: Instrumento";
+      bx.appendChild(tx);o.appendChild(bx);
+    };
     secO.insertBefore(hp,$("oca-back"));
   }
 }
+
 if($("oca-go")){
   ocaBuild();
   var pad=$("n64-pad");
@@ -1280,14 +1328,24 @@ if($("oca-go")){
         if(ovM&&ovM._ocaNav){
           if(du&&!GP_PREV.du)ovM._ocaNav.move(-1);
           if(dd&&!GP_PREV.dd)ovM._ocaNav.move(1);
-          if((dl&&!GP_PREV.dl)||(dr&&!GP_PREV.dr)||(bA&&!GP_PREV.bA))ovM._ocaNav.toggle();
+          if((dl&&!GP_PREV.dl)||(dr&&!GP_PREV.dr))ovM._ocaNav.toggle();
           if(slc&&!GP_PREV.slc)ovM._ocaNav.play();
-          if(bB&&!GP_PREV.bB)ovM.remove();
-          GP_PREV.du=du;GP_PREV.dd=dd;GP_PREV.dl=dl;GP_PREV.dr=dr;GP_PREV.bA=bA;GP_PREV.bB=bB;GP_PREV.slc=slc;
+          GP_PREV.du=du;GP_PREV.dd=dd;GP_PREV.dl=dl;GP_PREV.dr=dr;GP_PREV.slc=slc;
         }else{
           if(slc&&!GP_PREV.slc)setOcaMode(!OCA_3DS);
           GP_PREV.slc=slc;
-          var mod=pr(6)?-1:((pr(7)||(!OCA_3DS&&pr(5)))?1:((A[1]||0)<-0.55||pr(10)||pr(11)?12:0));
+          var dp=dl?-1:(dr?1:0);
+          if(dp&&dp!==GP_DP){
+            var idx=OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR);
+            OCA_CUR=OCA_INSTS[(idx+dp+OCA_INSTS.length)%OCA_INSTS.length].id;
+            ocaPreload(OCA_CUR);ocaBuild();
+          }
+          GP_DP=dp;
+        }
+        if((!ovM||ovM._ocaNav)&&!OCA_DEMO_TM.length){
+          var mod=(pr(6)||(OCA_3DS&&(A[1]||0)>0.55))?-1:((pr(7)||(!OCA_3DS&&pr(5))||(OCA_3DS&&(A[1]||0)<-0.55))?1:(((!OCA_3DS&&(A[1]||0)<-0.55)||pr(10)||pr(11))?12:0));
+
+
           if(mod!==GP_MOD){
             GP_MOD=mod;OCA_SEMI=mod;
             if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){
@@ -1299,13 +1357,6 @@ if($("oca-go")){
           gpBtn("F",pr(0)||(OCA_3DS&&pr(5))||(A[3]||0)>0.55);
           gpBtn("B",pr(2)||(A[2]||0)<-0.55);
           gpBtn("A",pr(1)||(A[2]||0)>0.55);
-          var dp=dl?-1:(dr?1:0);
-          if(dp&&dp!==GP_DP){
-            var idx=OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR);
-            OCA_CUR=OCA_INSTS[(idx+dp+OCA_INSTS.length)%OCA_INSTS.length].id;
-            ocaPreload(OCA_CUR);ocaBuild();
-          }
-          GP_DP=dp;
         }
       }
     }
