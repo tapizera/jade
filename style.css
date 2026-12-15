@@ -1008,11 +1008,11 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #v-ocarina.n64 .n64-pad       { width: 300px !important; height: 185px !important; }
 
 /* bolinha +2 ⬆ */
-#v-ocarina:not(.n64) .n64-mod.st-up { left: 26px; top: 54px; }  
+#v-ocarina:not(.n64) .n64-mod.st-up { left: 16px; top: 64px; }  
 /* bolinha 8ª */
-#v-ocarina:not(.n64) .n64-mod.oct   { left: 24px; top: 102px; width: 48px; height: 48px; border-radius: 50%; font-size: 11px; }
+#v-ocarina:not(.n64) .n64-mod.oct   { left: 58px; top: 96px; width: 48px; height: 48px; border-radius: 50%; font-size: 11px; }
 /* bolinha -2 ⬇ */
-#v-ocarina:not(.n64) .n64-mod.st-dn { left: 26px; top: 154px; }
+#v-ocarina:not(.n64) .n64-mod.st-dn { left: 16px; top: 134px; }
 
 /* botão A (cima) */
 #v-ocarina:not(.n64) .n64-cu { left: auto; right: 64px; top: 58px; }
@@ -1022,7 +1022,8 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #v-ocarina:not(.n64) .n64-cr { left: auto; right: 4px; top: 120px; }
 
 /* === MODO N64 (sobe o analógico pra dar folga pro botão A azul) === */
-#v-ocarina.n64 .n64-mod.oct   { display: none !important; }
-#v-ocarina.n64 .n64-mod.st-up { left: 28px; top: -5px; } /* +2 ⬆ */
-#v-ocarina.n64 .n64-mod.st-dn { left: 28px; top: 46px; }  /* -2 ⬇ */
+#v-ocarina.n64 .n64-mod.st-up { left: 28px; top: -18px; } /* +2 ⬆ */
+#v-ocarina.n64 .n64-mod.oct   { left: 55px; top: 18px; width: 48px; height: 48px; border-radius: 50%; font-size: 10px; } /* ◄+8ª► */
+#v-ocarina.n64 .n64-mod.st-up { left: 12px; top: -10px; } /* +2 ⬆ */
+#v-ocarina.n64 .n64-mod.st-dn { left: 12px; top: 50px; }  /* -2 ⬇ */
 #v-ocarina.n64 .n64-a         { left: 14px; top: 112px; } /* A azul */
