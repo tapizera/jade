@@ -948,7 +948,9 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #v-ocarina.n64 .oca-song{margin:0 0 92px !important}
 
 /* Gatilhos ♭ Z e # R mais baixos */
-#v-ocarina.n64 .n64-mod.z,#v-ocarina.n64 .n64-mod.r{top:-66px}
+#v-ocarina.n64 .n64-mod.z { left: 4px; top: -66px; }   /* ♭ Z */
+#v-ocarina.n64 .n64-mod.r { right: 4px; top: -66px; }  /* ♯ R */
+
 
 /* Stick Analógico (+8ª) e Botão A azul à esquerda */
 #v-ocarina.n64 .n64-mod.oct{left:22px;top:16px}
@@ -956,10 +958,10 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #v-ocarina.n64 .n64-a:active,#v-ocarina.n64 .n64-a.hit{transform:translateY(4px) scale(.95);box-shadow:0 2px 0 #092b63,0 4px 10px rgba(0,0,0,.45)}
 
 /* Cruz amarela (C-Buttons) à direita */
-#v-ocarina.n64 .n64-cu{left:auto;right:68px;top:0px}
-#v-ocarina.n64 .n64-cl{left:auto;right:130px;top:60px}
-#v-ocarina.n64 .n64-cr{left:auto;right:6px;top:60px}
-#v-ocarina.n64 .n64-cd{left:auto;right:68px;top:120px;bottom:auto;width:62px;height:62px;border-radius:50%;font-size:22px;transform:none;background:radial-gradient(circle at 35% 30%,#ffe45e,#f2b705 70%,#c99000);box-shadow:0 6px 0 #8c6200,0 10px 18px rgba(0,0,0,.45)}
+#v-ocarina.n64 .n64-cu{left:auto;right:68px;top:0px}  /* ▲ Cima */
+#v-ocarina.n64 .n64-cl{left:auto;right:130px;top:60px} /* ◄ Esquerda */
+#v-ocarina.n64 .n64-cr{left:auto;right:6px;top:60px} /* ► Direita */
+#v-ocarina.n64 .n64-cd{left:auto;right:68px;top:120px;bottom:auto;width:62px;height:62px;border-radius:50%;font-size:22px;transform:none;background:radial-gradient(circle at 35% 30%,#ffe45e,#f2b705 70%,#c99000);box-shadow:0 6px 0 #8c6200,0 10px 18px rgba(0,0,0,.45)}  /* ▼ Baixo */
 #v-ocarina.n64 .n64-cd:active,#v-ocarina.n64 .n64-cd.hit{transform:translateY(4px) scale(.95);box-shadow:0 2px 0 #8c6200,0 4px 10px rgba(0,0,0,.45)}
 #v-ocarina.n64 .n64-cb{display:none !important}
 
@@ -984,3 +986,42 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   margin-top: 0 !important;
   margin-bottom: 8px !important;
 }
+
+
+/* Stick Analógico redondo (+2 / -2 / +8ª) */
+.n64-mod.st-up, .n64-mod.st-dn {
+  width: 44px; height: 44px; border-radius: 50%; font-size: 11px;
+  color: #2b2f36; background: radial-gradient(circle at 35% 30%,#f2f4f8,#b8bec9 70%,#8d94a1);
+  border: 3px solid #595f6b; box-shadow: 0 4px 0 #383c45,0 6px 10px rgba(0,0,0,.45);
+}
+.n64-mod.st-up:active, .n64-mod.st-up.on,
+.n64-mod.st-dn:active, .n64-mod.st-dn.on {
+  transform: translateY(3px); background: radial-gradient(circle at 35% 30%,#7ef29d,#34b864 70%,#1f8243);
+  color: #fff; border-color: #15592d; box-shadow: 0 1px 0 #15592d;
+}
+
+/* === MODO 3DS (desce analógico e amarelos pra dar respiro pro L e R) === */
+
+/* Diminua o 245px (3DS) e o 205px (N64) pra subir o ? e o Voltar */
+#v-ocarina:not(.n64) .n64-pad { width: 310px !important; height: 205px !important; }
+#v-ocarina.n64 .n64-pad       { width: 300px !important; height: 185px !important; }
+
+/* bolinha +2 ⬆ */
+#v-ocarina:not(.n64) .n64-mod.st-up { left: 26px; top: 54px; }  
+/* bolinha 8ª */
+#v-ocarina:not(.n64) .n64-mod.oct   { left: 24px; top: 102px; width: 48px; height: 48px; border-radius: 50%; font-size: 11px; }
+/* bolinha -2 ⬇ */
+#v-ocarina:not(.n64) .n64-mod.st-dn { left: 26px; top: 154px; }
+
+/* botão A (cima) */
+#v-ocarina:not(.n64) .n64-cu { left: auto; right: 64px; top: 58px; }
+/* botão X (esquerda) */
+#v-ocarina:not(.n64) .n64-cl { left: auto; right: 124px; top: 120px; }
+/* botão Y (direita) */
+#v-ocarina:not(.n64) .n64-cr { left: auto; right: 4px; top: 120px; }
+
+/* === MODO N64 (sobe o analógico pra dar folga pro botão A azul) === */
+#v-ocarina.n64 .n64-mod.oct   { display: none !important; }
+#v-ocarina.n64 .n64-mod.st-up { left: 28px; top: -5px; } /* +2 ⬆ */
+#v-ocarina.n64 .n64-mod.st-dn { left: 28px; top: 46px; }  /* -2 ⬇ */
+#v-ocarina.n64 .n64-a         { left: 14px; top: 112px; } /* A azul */
