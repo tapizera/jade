@@ -1014,20 +1014,23 @@ var OCA_CUR="Ocarina",OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null
 /* CONTROLES:
 Z: = ♭ Bemol (-1 bemol)          D = A / L (RéG)
 R: = # Sustenido (+1 semiton)    F = ▼ / R (Fá)
-O: = 8ª Oitava (+12 semitons)    A = ► / Y (Lá)
-G: = -2 semitons (Stick ⬇)       B = ◄ / X (Si)
-U: = +2 semitons (Stick ⬆)      D2 = ▲ / A (RéA)
+O: = 8ª Oitava (+12 semitons)    A = ► / A (Lá)
+G: = -2 semitons (Stick ⬇)       B = ◄ / Y (Si)
+U: = +2 semitons (Stick ⬆)      D2 = ▲ / X (RéA)
 _ = 0.7s pausa */
 
 var OCA_SONGS=[
   {seq:"B,D2,A,B,D2,A",full:[
-    "B:4","D2:2","A:4",
-    "D","A","B:4","D2:2","A:4"],nm:"✨ Zelda's Lullaby (Base)"},
+    "B:4","D2:2","A:6",
+    "B:4","D2:2","A:6",
+    "B:4","D2:2","O:A:3.4"],nm:"✨ Zelda's Lullaby (Base)"},
 
   {seq:"U:D,U:F,D,G:D,D,U:D",full:[
     "U:D:4","U:F:2","D:4",
-    "G:D","D","U:D:4","U:F:2","D:4","_",
-    "U:D:4","U:F:2","B:4","R:A:2","U:F:2","F:2","Z:F:2","D:6"],nm:"🎶 Zelda's Lullaby (Grave)"},
+    "G:D","D","U:D:4","U:F:2","D:5.4","_",
+    "U:D:4","U:F:2","D2:4",
+    "R:B:2","U:F:4","F","Z:F","D:5.4"
+    ],nm:"🎶 Zelda's Lullaby (Grave)"},
 
   {seq:"D2,B,A,D2,B,A",full:["D2","B","A:2","_","D2","B","A:2","_","D2","B","A","B","D2:2","B","A:2.5"],nm:"🐎 Epona's Song"},
 
@@ -1164,8 +1167,8 @@ function setOcaMode(is3ds){
   OCA_3DS=is3ds;
   $("v-ocarina").classList.toggle("n64",!is3ds);
   var om=$("oca-mode");if(om)om.textContent=is3ds?"🎮 Modo 3DS ➖":"🕹️ Modo N64 ➖";
-  OCA_NMAP=is3ds?{D:["L","a"],F:["R","c"],A:["Y","c"],B:["X","c"],D2:["A","c"]}:{D:["A","a"],F:["▼","c"],A:["►","c"],B:["◄","c"],D2:["▲","c"]};
-  var lb=is3ds?{".n64-a":"L",".n64-cu":"A",".n64-cl":"X",".n64-cr":"Y",".n64-cd":"R"}:{".n64-a":"A",".n64-cu":"▲",".n64-cl":"◄",".n64-cr":"►",".n64-cd":"▼"};
+  OCA_NMAP=is3ds?{D:["L","a"],F:["R","c"],A:["A","c"],B:["Y","c"],D2:["X","c"]}:{D:["A","a"],F:["▼","c"],A:["►","c"],B:["◄","c"],D2:["▲","c"]};
+  var lb=is3ds?{".n64-a":"L",".n64-cu":"X",".n64-cl":"Y",".n64-cr":"A",".n64-cd":"R"}:{".n64-a":"A",".n64-cu":"▲",".n64-cl":"◄",".n64-cr":"►",".n64-cd":"▼"};
   Object.keys(lb).forEach(function(s){var el=$("n64-pad").querySelector(s);if(el)el.textContent=lb[s]});
   var pad=$("n64-pad");
   if(pad){
@@ -1207,7 +1210,7 @@ function ocaGuide(){
         if(/^\d+(\.\d+)?$/.test(p[p.length-1]))p.pop();
         if(p[p.length-1]==="_")return;
         var mod=p.slice(0,-1).join(""),k=p[p.length-1],m=OCA_NMAP[k];
-        var pre=mod==="R"?"♯":(mod==="U"?"♯♯":(mod==="Z"?"♭":(mod==="G"?"♭♭":(mod==="O"?"8ª":""))));
+        var pre=mod==="R"?"♯":(mod==="U"?"+2":(mod==="Z"?"♭":(mod==="G"?"-2":(mod==="O"?"8ª":""))));
         box.appendChild(mk("span","oca-n "+m[1],pre+m[0]));
       });
     }
@@ -1276,7 +1279,7 @@ function ocaBuild(){
       bx.appendChild(xb);bx.appendChild(mk("h2","","🎮 Controles"));
       var tx=mk("div","");tx.style.cssText="text-align:left;line-height:1.65;font-size:15px";
       tx.innerHTML=OCA_3DS
-        ?"🔵 LB: L · 🟡 Y/X/RB/A: A◄►R<br>⬛ ZL/ZR ou D-Pad ⬇⬆: ♭/♯<br>🕹️ Analógico ⬆⬇: +2/-2 · ◄►: +8ª<br>➕ + (start): Guia das Músicas<br>➖ - (select): Modo N64/3DS<br>⬅️➡️ D-Pad ◄►: Instrumento"
+        ?"🔵 LB: L · 🟡 Y/X/RB/A: X◄►R<br>⬛ ZL/ZR ou D-Pad ⬇⬆: ♭/♯<br>🕹️ Analógico ⬆⬇: +2/-2 · ◄►: +8ª<br>➕ + (start): Guia das Músicas<br>➖ - (select): Modo N64/3DS<br>⬅️➡️ D-Pad ◄►: Instrumento"
         :"🔵 LB: A azul · 🟡 Y/X/A/B: ▲◄▼►<br>⬛ Z/R ou D-Pad ⬇⬆: ♭/♯<br>🕹️ Analógico ⬆⬇: +2/-2 · ◄►: +8ª<br>➕ + (start): Guia das Músicas<br>➖ - (select): Modo N64/3DS<br>⬅️➡️ D-Pad ◄►: Instrumento";
       bx.appendChild(tx);o.appendChild(bx);
     };
