@@ -852,7 +852,8 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 .oca-open{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;font-weight:800}
 .oca-open img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
 
-.oca-insts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:440px}
+.oca-insts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(440px,96vw)}
+.oca-insts .pill{padding:7px 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oca-insts .pill.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .oca-song{min-height:28px;font-weight:800;font-size:16px;color:var(--acc);text-align:center;letter-spacing:.3px}
 
