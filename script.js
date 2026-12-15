@@ -1012,7 +1012,7 @@ var OCA_INSTS=[
 var OCA_CUR="Ocarina",OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null,OCA_SEMI=0,OCA_SEL=0;
 
 /* CONTROLES:
-Z: = ♭ Bemol (-1 bemol)          D = A / L (RéG)
+Z: = ♭ Bemol (-1 bemol)           D = A / L (RéG)
 R: = # Sustenido (+1 semiton)    F = ▼ / R (Fá)
 O: = 8ª Oitava (+12 semitons)    A = ► / A (Lá)
 G: = -2 semitons (Stick ⬇)       B = ◄ / Y (Si)
@@ -1032,13 +1032,19 @@ var OCA_SONGS=[
     "R:B:2","U:F:4","F","Z:F","D:5.4"
     ],nm:"🎶 Zelda's Lullaby (Grave)"},
 
-  {seq:"D2,B,A,D2,B,A",full:["D2","B","A:2","_","D2","B","A:2","_","D2","B","A","B","D2:2","B","A:2.5"],nm:"🐎 Epona's Song"},
+  {seq:"D2,B,A,D2,B,A",full:["D2","B","A:3","_","D2","B","A:3","_","D2","B","A","B","D2:2","B","A:2.5"],nm:"🐎 Epona's Song"},
 
-  {seq:"F,A,B,F,A,B",full:["F","A","B:1.8","_","F","A","B:1.8","_","F","A","B","O:B","B:1.8","D2","B","A","R:F","Z:F:2"],nm:"🌲 Saria's Song"},
+  {seq:"F,A,B,F,A,B",full:["F","A","B:1.8", 
+"F","A","B:1.8",
+"F","A","B","O:D","A:1.8",
+"D2","B","A","R:F","Z:F:2"],nm:"🌲 Saria's Song"},
 
   {seq:"A,F,D2,A,F,D2",full:["A","F","D2:2","_","A","F","D2:2","_","A","D2","O:F","O:R:F","O:A:2"],nm:"☀️ Sun's Song"},
 
-  {seq:"A,D,F,A,D,F",full:["A:2","D:4","F:2","A:2","D:4","F:2","A","D2","Z:D2:2","A:2","F","R:F","A:2","D:2","Z:D","Z:F","D:4"],nm:"⏳ Song of Time"},
+  {seq:"A,D,F,A,D,F",full:["A:2","D:4","F:2","A:2","D:4","F:2",
+"A","G:D2","U:A:2","U:F:2",         
+"F","U:F","A:2",
+"D:2","G:D","U:D","D:4"],nm:"⏳ Song of Time"},
 
   {seq:"D,F,D2,D,F,D2",full:["D","F","D2:2.2","_","D","F","D2:2.2","_","O:D2","D2","O:D2","D2","O:D2","B","A:2.2","_","A","D","F","R:F","A:2.2","_","A","D","F","R:F","D:2.5"],nm:"⛈️ Song of Storms"},
 
