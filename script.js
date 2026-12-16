@@ -21,7 +21,7 @@ var root=document.documentElement;
 function setTheme(t){root.setAttribute("data-theme",t);$("theme").innerHTML=t==="jade"?'🫧 <span class="lt">Safira</span>':'🌲 <span class="lt">Jade</span>';var bi=$("b-theme");if(bi&&bi.querySelector("i"))bi.querySelector("i").textContent=t==="jade"?"🫧":"🌲";save("jv.theme2",t);applyBg()}
 setTheme(load("jv.theme2","jade")==="safira"?"safira":"jade");
 $("theme").onclick=function(){var nx=root.getAttribute("data-theme")==="jade"?"safira":"jade";setTheme(nx);sfx(nx);buildSettings()};
-$("b-theme").onclick=$("theme").onclick;
+$("theme").onclick=function(){var nx=root.getAttribute("data-theme")==="jade"?"safira":"jade";setTheme(nx);sfx("safira");buildSettings()};
 
 /* barra de navegação (celular): uma config só */
 var NAV_DEF={m:"pill",txt:false,op:45,blur:14,s:24,h:46};
