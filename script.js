@@ -35,7 +35,7 @@ var SFX_VAR={
   tarefa: 3  // <- toca tarefa1 -> tarefa2 -> tarefa3 em loop!
 };
 
-var SFX_WAV={ajustes:1,editar:1,entrar:1,levelup:1,roleta_win:1,safira:1,sair:1,sfx_off:1,sfx_on:1};
+var SFX_WAV={ajustes:1,editar:1,entrar:1,jade:1,levelup:1,roleta_win:1,safira:1,sair:1,sfx_off:1,sfx_on:1};
 
 function sfx(nome,force){
   if(!SFX_ON&&!force)return;
