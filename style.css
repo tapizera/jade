@@ -1027,3 +1027,14 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #v-ocarina.n64 .n64-mod.st-up { left: 12px; top: -10px; } /* +2 ⬆ */
 #v-ocarina.n64 .n64-mod.st-dn { left: 12px; top: 50px; }  /* -2 ⬇ */
 #v-ocarina.n64 .n64-a         { left: 14px; top: 112px; } /* A azul */
+
+@media (min-width: 700px) {
+  .ov:has(.oca-list) .rbox {
+    width: min(740px, 92vw);
+  }
+  .oca-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
