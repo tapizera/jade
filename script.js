@@ -1689,7 +1689,7 @@ addEventListener("hashchange",function(){if(location.hash==="#diario"){scrollTo(
 dRender();tutApply();dCheck();setInterval(dCheck,15000);
 if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});
 applyBg();renderPanel();buildSettings();tick();tdraw();
-render();xpRender();
+render();applyHideDone();xpRender();
 })();
 
 /* mudar icone jade x safira ao trocar de tema */
