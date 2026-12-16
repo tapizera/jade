@@ -20,7 +20,7 @@ var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var root=document.documentElement;
 function setTheme(t){root.setAttribute("data-theme",t);$("theme").innerHTML=t==="jade"?'🫧 <span class="lt">Safira</span>':'🌲 <span class="lt">Jade</span>';var bi=$("b-theme");if(bi&&bi.querySelector("i"))bi.querySelector("i").textContent=t==="jade"?"🫧":"🌲";save("jv.theme2",t);applyBg()}
 setTheme(load("jv.theme2","jade")==="safira"?"safira":"jade");
-$("theme").onclick=function(){var nx=root.getAttribute("data-theme")==="jade"?"safira":"jade";setTheme(nx);sfx("safira");buildSettings()};
+$("theme").onclick=function(){var nx=root.getAttribute("data-theme")==="jade"?"safira":"jade";setTheme(nx);sfx(nx);buildSettings()};
 $("b-theme").onclick=$("theme").onclick;
 
 /* barra de navegação (celular): uma config só */
