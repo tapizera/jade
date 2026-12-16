@@ -662,6 +662,7 @@ function fillListsEd(c){
 function togG(){sfx("editar");edG=!edG;$("drawers").hidden=edG;$("drawersEd").hidden=!edG;$("edG").textContent=edG?"✅":"✏️";if(edG)fillDrawersEd($("drawersEd"))}
 function togA(){sfx("editar");edA=!edA;$("apps").hidden=edA;$("appsEd").hidden=!edA;$("edA").textContent=edA?"✅":"✏️";if(edA)fillAppsEd($("appsEd"))}
 function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;if($("addL"))$("addL").hidden=!edL||lists.length>=12;$("edL").textContent=edL?"✅ Pronto":"✏️ Editar";if(edL)fillListsEd($("listsEd"))}
+
 on("addL",function(){if(lists.length>=12)return;lists.unshift({n:"Nova lista",i:[]});openIdx=openIdx.map(function(x){return x+1});openIdx.unshift(0);commit();fillListsEd($("listsEd"))});
 
 on("edG",togG);on("edA",togA);on("edL",togL);
