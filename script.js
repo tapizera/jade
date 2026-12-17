@@ -1011,7 +1011,7 @@ var OCA_INSTS=[
   {id:"Frog",lb:"🐸 Sapo",hold:false},
   {id:"Flute",lb:"🪈 Flauta",hold:true}
 ];
-var OCA_CUR="Ocarina",OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null,OCA_SEMI=0,OCA_SEL=0,OCA_REC=[],OCA_LAST=0;
+var OCA_CUR=load("jv.ocainst","Ocarina"),OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null,OCA_SEMI=0,OCA_SEL=0,OCA_REC=[],OCA_LAST=0;
 
 /* CONTROLES:
 Z: = ♭ Bemol (-1 bemol)           D = A / L (RéG)
@@ -1024,46 +1024,45 @@ _ = 0.7s pausa */
 var OCA_SONGS=[
   {seq:"B,D2,A,B,D2,A",full:[
     "B:4","D2:2","A:6",
-    "B:4","D2:2","A:6",
-    "B:4","D2:2","O:A:4",
-    "O:U:F:2","D2:4","R:B","B","A:6",
-  ],nm:"✨ Zelda's Lullaby"},
-
-  {seq:"U:D,U:F,D,G:D,D,U:D",full:[
-    "U:D:4","U:F:2","D:4",
-    "G:D","D","U:D:4","U:F:2","D:5.4","_",
-    "U:D:4","U:F:2","D2:4",
+    "B:4","D2:2","A:6","|",
+    "B:4","D2:2","O:A:4","|",
+    "O:U:F:2","D2:4","R:B","B","A:6"
+  ],
+  extra:{lb:"Grave",arr:[
+    "U:D:4","U:F:2","D:4","|",
+    "G:D","D","U:D:4","U:F:2","D:5.4","|",
+    "U:D:4","U:F:2","D2:4","|",
     "R:B:2","U:F:4","F","Z:F","D:5.4"
-  ],nm:"🎶 Zelda's Lullaby (Grave)"},
+  ]
+  },nm:"✨ Zelda's Lullaby"},
 
-  {seq:"D2,B,A,D2,B,A",full:[
-    "D2","B","A:3.7",
-    "D2","B","A:3.7",
-    "D2","B","A","B","D2:2","B","A:2.5",
 
-    "D2:1.5","B:1.5","A:2","B:2","D2:3","B:2","A:4",
-    "B:2","A:2","R:F:2","A:2","D:4"
+  {seq:"D2,B,A,D2,B,A",full:[ /*
+    "#PARTE 1",
+    "D2:1.3","B:1.3","A:5.2","D2:1.3","B:1.3","A:5.2","|",
+    "D2:1.3","B:1.3","A:2.8","B:2.3","A:5","_","|",
+    "R:F:3","F:3","R:F:2.5","U:B:1.6","D2:1.6","B:5","|",
+    "D2:4.7","D2:4","U:B:1.6","B:1.6","A:5","_","|",
+
+    "#PARTE 2",
+    "D2:1.3","B:1.3","A:5.2","D2:1.3","B:1.3","A:5.2","|",
+    "D2:1.3","B:1.3","A:2.8","B:2.3","A:5","_","|",
+    "R:F:2.6","F:2.6","R:F:2.8",
+    "B:1.3","U:B:1.3","D2:4.4","_","|",
+    "D2:4.5","U:D2:2.8","D2:4.5","_","|",
+    */
+    "#PARTE 3",
+    "R:A:1.3","R:A:1.3","R:A:1.3","R:A:1.3","R:A:2.4",
+    "R:B:1.3","G:R:B:1.3","R:A:1.3","A:1.3","R:B:1.5","F:2.4","|",
+    "U:F","U:F","U:F","U:F","U:F:1.5","A:1.5","R:A","A:3.5","_","|",
+
+    "#PARTE 4",
+    "R:A:1.3","R:A:1.3","R:A:1.3","R:A:1.3","R:A:2.4","R:B:1.3","R:A:1.6",
+    "R:A:1.3","A:1.3","A:1.3","R:B:1.5","F:2.4","|",
+    "U:F","U:F","U:F","U:F","U:F:1.5","F","Z:F","F","|",
+    // ultimos 3 foi minha finalizacao estiloo mario agua
+
   ],nm:"🐎 Epona's Song"},
-
-
-  {seq:"D2,B,A,D2,B,A",full:[
-    "D2:1.2","B:1.2","A:3.5","D2:1.2","B:1.2","A:3.5",
-    "D2:1.2","B:1.2","A:2.2","B:1.5","A:3","|",
-    "R:F","F","R:F:2.2","U:B","D2:2","B:3.2","|",
-    "D2","D2","U:B","B","A:3.5","_",
-
-    "D2:1.2","B:1.2","A:3.2","D2:1.2","B:1.2","A:3.2","|",
-    "D2:1.2","B:1.2","A:2.2","B:1.5","A:3","|",
-    "R:F","F","R:F:2.2","|",
-    "B","U:B","D2","D2:1.5","U:D2","D2:3","_",
-
-    "R:A","R:A","R:A","R:A","R:A:1.5","R:B","R:A:1.5","R:A:1.5","A","A","R:B","F:2.5","|",
-    "U:F","U:F","U:F","U:F","U:F:1.5","A:1.5","R:A","A:3.5","_",
-
-    "R:A","R:A","R:A","R:A","R:A:1.5","R:B","R:A:1.5","R:A:1.5","A","A","R:B","F:2.5","|",
-    "U:F","U:F","U:F","U:F","U:F:1.5","A:1.5","R:A","A:4"
-  ],nm:"🤠 Lon Lon Ranch Theme"},
-
 
   {seq:"F,A,B,F,A,B",full:[
     "F","A","B:1.8", 
@@ -1115,7 +1114,7 @@ var OCA_SONGS=[
   ],nm:"🏜️ Requiem of Spirit"},
 ];
 
-var OCA_NMAP={D:["A","a"],F:["▼","c"],A:["►","c"],B:["◄","c"],D2:["▲","c"]};
+var OCA_NMAP={D:["A","a"],F:["▼","c"],A:["►","c"],B:["","c"],D2:["▲","c"]};
 
 function ocaFile(inst,n){
   var suf=inst==="Frog"?"":(inst==="Harp"||inst==="Ocarina"?"_long":"_med");
@@ -1212,10 +1211,11 @@ function ocaDemo(arr){
     var p=raw.split(":"),last=p[p.length-1],mul=1;
     if(/^\d+(\.\d+)?$/.test(last)){mul=parseFloat(last);p.pop()}
     var dur=Math.round(250*mul),hold=Math.max(130,dur-70);
+    if(raw[0]==="#")return;
     var mod=p.slice(0,-1).join(""),k=p[p.length-1];
-    if(k==="|")return;
+    if(k==="|"||raw[0]==="@")return;
     if(k==="_"){t+=700;return}
-    var semi=(mod.indexOf("O")>-1?12:0)+(mod.indexOf("U")>-1?2:(mod.indexOf("R")>-1?1:(mod.indexOf("G")>-1?-2:(mod.indexOf("Z")>-1?-1:0))));
+    var semi=(mod.indexOf("O")>-1?12:0)+(mod.indexOf("U")>-1?2:0)+(mod.indexOf("R")>-1?1:0)+(mod.indexOf("G")>-1?-2:0)+(mod.indexOf("Z")>-1?-1:0);
     OCA_DEMO_TM.push(setTimeout(function(){
       OCA_SEMI=semi;
       if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){
@@ -1238,8 +1238,11 @@ function setOcaMode(is3ds){
   OCA_3DS=is3ds;
   $("v-ocarina").classList.toggle("n64",!is3ds);
   var om=$("oca-mode");if(om)om.textContent=is3ds?"🎮 Modo 3DS ➖":"🕹️ Modo N64 ➖";
-  OCA_NMAP=is3ds?{D:["L","a"],F:["R","c"],A:["A","c"],B:["Y","c"],D2:["X","c"]}:{D:["A","a"],F:["▼","c"],A:["►","c"],B:["◄","c"],D2:["▲","c"]};
-  var lb=is3ds?{".n64-a":"L",".n64-cu":"X",".n64-cl":"Y",".n64-cr":"A",".n64-cd":"R"}:{".n64-a":"A",".n64-cu":"▲",".n64-cl":"◄",".n64-cr":"►",".n64-cd":"▼"};
+
+    // Botões controles baixo cima esquerda direita tudo
+  OCA_NMAP=is3ds?{D:["L","a"],F:["R","c"],A:["A","c"],B:["Y","c"],D2:["X","c"]}:{D:["A","a"],F:["▼","c"],A:["▶","c"],B:["◀","c"],D2:["▲","c"]};
+  var lb=is3ds?{".n64-a":"L",".n64-cu":"X",".n64-cl":"Y",".n64-cr":"A",".n64-cd":"R"}:{".n64-a":"A",".n64-cu":"▲",".n64-cl":"◀",".n64-cr":"▶",".n64-cd":"▼"};
+
   Object.keys(lb).forEach(function(s){var el=$("n64-pad").querySelector(s);if(el)el.textContent=lb[s]});
   var pad=$("n64-pad");
   if(pad){
@@ -1262,64 +1265,106 @@ function ocaGuide(){
   var ls=mk("div","oca-list"),rows=[];
 
   OCA_SONGS.forEach(function(sg){
-    var row=mk("div","oca-item"),ns=mk("div","oca-notes"),open=false;
+    var row=mk("div","oca-item"),ns=mk("div","oca-notes"),step=0;
     var nBase=sg.seq.split(",").length,full=sg.full||sg.seq.split(","),cnt=0,cut=0;
-    while(cut<full.length&&cnt<nBase){if(full[cut]!=="_")cnt++;cut++}
-    var base=full.slice(0,cut),hasMore=full.slice(cut).some(function(x){return x!=="_"});
+    while(cut<full.length&&cnt<nBase){if(full[cut]!=="_"&&full[cut]!=="|"&&full[cut][0]!=="#")cnt++;cut++}
+    var base=full.slice(0,cut).filter(function(x){return x[0]!=="#"}),hasMore=full.slice(cut).some(function(x){return x!=="_"&&x!=="|"&&x[0]!=="#"});
+    var modes=[{lb:"Base",arr:base}];
+    if(hasMore)modes.push({lb:"Completa",arr:full});
+    if(sg.extra)modes.push({lb:sg.extra.lb,arr:sg.extra.arr});
     row.appendChild(mk("b","",sg.nm));
     
     var playB=mk("button","pill","▶");playB.type="button";
     playB.style.cssText="position:absolute;top:6px;left:8px;padding:2px 10px;font-size:12px";
-    playB.onclick=function(e){e.stopPropagation();o.remove();ocaDemo(open?full:base)};
+    playB.onclick=function(e){e.stopPropagation();o.remove();ocaDemo(modes[step].arr)};
     row.appendChild(playB);
 
-    var tag=hasMore?mk("span","oca-tag","Base"):null;
+    var tag=modes.length>1?mk("span","oca-tag","Base"):null;
     if(tag)row.appendChild(tag);
-        function addNotes(box,arr){
-        arr.forEach(function(raw){
+    function addNotes(box,arr){
+      var grp=[];
+      arr.forEach(function(raw){
+        if(raw[0]==="#"){grp.push({lbl:raw.slice(1)});return}
         var p=raw.split(":");
         if(/^\d+(\.\d+)?$/.test(p[p.length-1]))p.pop();
-        if(p[p.length-1]==="_"||p[p.length-1]==="|"){
+        var key=p.join(":");
+        if(key==="_"){grp.push({sep:true});return}
+        if(key==="|"){grp.push({br:true});return}
+        var last=grp[grp.length-1];
+        if(last&&!last.br&&last.key===key)last.n++;
+        else grp.push({key:key,p:p,n:1});
+      });
+      grp.forEach(function(it){
+        if(it.sep)return;
+        if(it.lbl){
+          var lb=mk("span","oca-sec",it.lbl);
+          box.appendChild(lb);return;
+        }
+        if(it.br){
           var br=mk("span","");br.style.flexBasis="100%";br.style.height="2px";
           box.appendChild(br);return;
         }
-        var mod=p.slice(0,-1).join(""),k=p[p.length-1],m=OCA_NMAP[k];
-        var pre=mod==="R"?"♯":(mod==="U"?"⬆":(mod==="Z"?"♭":(mod==="G"?"⬇":(mod==="O"?"8ª":""))));
-        box.appendChild(mk("span","oca-n "+m[1],m[0]+pre));
+        var p=it.p,mod=p.slice(0,-1).join(""),k=p[p.length-1],m=OCA_NMAP[k];
+        var hasO=mod.indexOf("O")>-1,hasU=mod.indexOf("U")>-1,hasG=mod.indexOf("G")>-1;
+        var pre=hasO?(hasU?"↗":(hasG?"↘":"")):(hasU?"↑":(hasG?"↓":""));
+        var suf=(hasO&&!hasU&&!hasG?"8ª":"")+(mod.indexOf("R")>-1?"♯":"")+(mod.indexOf("Z")>-1?"♭":"");
+        var sp=mk("span","oca-n "+m[1],pre+m[0]+suf);
+        if(it.n>1)sp.appendChild(mk("sub","oca-rep",it.n+"x"));
+        box.appendChild(sp);
       });
     }
-    function draw(isFull){
+    function draw(m){
       ns.textContent="";
       var r1=mk("div","oca-notes");
-      addNotes(r1,base);
+      addNotes(r1,m.split?m.arr.slice(0,m.split):m.arr);
       ns.appendChild(r1);
-      if(isFull){
+      if(m.split){
         var r2=mk("div","oca-notes");
         r2.style.marginTop="6px";
-        addNotes(r2,full.slice(base.length));
+        addNotes(r2,m.arr.slice(m.split));
         ns.appendChild(r2);
       }
     }
-    draw(false);
-    if(hasMore)row.onclick=function(){
-      open=!open;
-      tag.textContent=open?"Completa":"Base";
-      tag.classList.toggle("full",open);
-      draw(open);
+    draw(modes[0]);
+    if(modes.length>1)row.onclick=function(){
+      step=(step+1)%modes.length;
+      tag.textContent=modes[step].lb;
+      tag.classList.toggle("full",modes[step].lb==="Completa");
+      tag.classList.toggle("grave",modes[step].lb==="Grave");
+      draw(modes[step]);
     };
     row.appendChild(ns);ls.appendChild(row);
-    rows.push({el:row,toggle:function(){if(hasMore)row.click()},play:function(){o.remove();ocaDemo(open?full:base)}});
+    rows.push({el:row,toggle:function(){if(modes.length>1)row.click()},play:function(){o.remove();ocaDemo(modes[step].arr)}});
   });
+
+  var partIdx=-1;
   function paintSel(){
     rows.forEach(function(r,i){
       r.el.style.outline=i===OCA_SEL?"2px solid var(--acc)":"none";
-      if(i===OCA_SEL)r.el.scrollIntoView({block:"nearest"});
+      if(i===OCA_SEL&&partIdx<0)r.el.scrollIntoView({block:"nearest",behavior:"smooth"});
     });
+    bx.querySelectorAll(".oca-sec").forEach(function(s){s.classList.remove("on")});
+    if(partIdx>=0){
+      var secs=rows[OCA_SEL].el.querySelectorAll(".oca-sec");
+      if(secs[partIdx]){
+        secs[partIdx].classList.add("on");
+        secs[partIdx].scrollIntoView({behavior:"smooth",block:"center"});
+      }
+    }
   }
   paintSel();
   o._ocaNav={
-    move:function(d){OCA_SEL=(OCA_SEL+d+rows.length)%rows.length;paintSel()},
-    toggle:function(){rows[OCA_SEL].toggle()},
+    move:function(d){
+      var secs=rows[OCA_SEL].el.querySelectorAll(".oca-sec");
+      if(secs.length){
+        var nx=(partIdx<0)?(d>0?0:secs.length-1):partIdx+d;
+        if(nx>=0&&nx<secs.length){partIdx=nx;paintSel();return}
+      }
+      partIdx=-1;
+      OCA_SEL=(OCA_SEL+d+rows.length)%rows.length;
+      paintSel();
+    },
+    toggle:function(){partIdx=-1;rows[OCA_SEL].toggle();paintSel()},
     play:function(){rows[OCA_SEL].play()}
   };
   bx.appendChild(ls);o.appendChild(bx);
@@ -1329,7 +1374,7 @@ function ocaBuild(){
   var box=$("oca-insts");if(!box)return;
   box.textContent="";
   OCA_INSTS.forEach(function(it){
-    var b=btn(it.lb,function(){OCA_CUR=it.id;ocaPreload(OCA_CUR);ocaBuild()});
+    var b=btn(it.lb,function(){OCA_CUR=it.id;save("jv.ocainst",OCA_CUR);ocaPreload(OCA_CUR);ocaBuild()});
     if(OCA_CUR===it.id)b.classList.add("on");
     box.appendChild(b);
   });
@@ -1366,7 +1411,7 @@ if($("oca-go")){
   ocaBuild();
   var pad=$("n64-pad");
   if(pad&&!pad.querySelector(".n64-mod")){
-    [["♭ ⬇",-1,"z"],["♯ ⬆",1,"r"],["+2 ⬆",2,"st-up"],["-2 ⬇",-2,"st-dn"],["◄+8ª►",12,"oct"]].forEach(function(x){
+    [["♭ ↓",-1,"z"],["♯ ↑",1,"r"],["+2 ↑",2,"st-up"],["-2 ↓",-2,"st-dn"],["◄+8ª►",12,"oct"]].forEach(function(x){
 
       var b=mk("button","n64-mod "+x[2],x[0]),tDown=0,wasOn=false;b.type="button";
       function syncMods(){
@@ -1444,7 +1489,7 @@ if($("oca-go")){
           if(dp&&dp!==GP_DP){
             var idx=OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR);
             OCA_CUR=OCA_INSTS[(idx+dp+OCA_INSTS.length)%OCA_INSTS.length].id;
-            ocaPreload(OCA_CUR);ocaBuild();
+            save("jv.ocainst",OCA_CUR);ocaPreload(OCA_CUR);ocaBuild();
           }
           GP_DP=dp;
         }
@@ -1454,7 +1499,7 @@ if($("oca-go")){
           var sU=((A[1]||0)<-0.55)?2:0;
           var sD=((A[1]||0)>0.55)?-2:0;
           var sO=(Math.abs(A[0]||0)>0.55)?12:0;
-          var mod=sO||(sZ+sR+sU+sD);
+          var mod=sO+sZ+sR+sU+sD;
 
           if(mod!==GP_MOD){
             GP_MOD=mod;OCA_SEMI=mod;
