@@ -428,7 +428,7 @@ input[type=range]{width:100%;accent-color:var(--acc);display:block;margin:6px 0 
 .hvazio{display:grid;gap:4px;padding:26px 8px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:var(--r)}
 .hvazio b{color:var(--ink);font-size:18px}
 .ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:16px}
-.hed{width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;justify-items:stretch;position:relative;padding-top:24px}
+.hed{width:min(450px,100%);max-height:calc(100dvh - 32px);overflow:auto;justify-items:stretch;position:relative;padding-top:24px}
 .hed h2{margin:0;padding-right:36px}
 .hlb{margin:6px 0 0;font-weight:800;color:var(--mute);font-size:14px}
 .hdsel{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
