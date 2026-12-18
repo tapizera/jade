@@ -1119,7 +1119,7 @@ _ = 0.7s pausa */
 var OCA_SONGS=[
   {seq:"B,D2,A,B,D2,A",full:[
     "B:4","D2:2","A:6",
-    "B:4","D2:2","A:6","|",
+    "G:A","A","B:4","D2:2","A:6","|",
     "B:4","D2:2","O:A:4","|",
     "O:U:F:2","D2:4","R:B","B","A:6"
   ], 
@@ -1334,6 +1334,8 @@ function ocaDemoStop(){
 
   OCA_SEMI=0;
   var pad=$("n64-pad");if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){q.classList.remove("on")});
+  var sg=$("oca-song");if(sg&&sg.dataset.demo){delete sg.dataset.demo;sg.textContent="🎶 Toque livre"}
+  var pb=$("oca-prac-play");if(pb)pb.textContent=OCA_PRAC&&OCA_PRAC.win?"↺":"▶";
 }
 function ocaDemo(arr){
   ocaDemoStop();
@@ -1342,9 +1344,18 @@ function ocaDemo(arr){
   ocaPreload(OCA_CUR);
   var ready=["D","F","A","B","D2"].every(function(n){var b=OCA_BUF[OCA_CUR+"_"+n];return b&&b!=="loading"});
   if(!ready){setTimeout(function(){ocaDemo(arr)},120);return}
+  var sg=$("oca-song");
+  if(sg){
+    sg.dataset.demo="1";sg.textContent="";
+    var sb=btn("⏹️ Parar demo (➖)",ocaDemoStop);
+    sb.style.cssText="height:30px;padding:0 12px;font-size:13px";
+    sg.appendChild(sb);
+  }
+  var pb=$("oca-prac-play");if(pb)pb.textContent="⏹";
   var t=0,pad=$("n64-pad");
-  arr.forEach(function(raw){
 
+
+  arr.forEach(function(raw){
     var p=raw.split(":"),last=p[p.length-1],mul=1;
     if(/^\d+(\.\d+)?$/.test(last)){mul=parseFloat(last);p.pop()}
     var dur=Math.round(250*mul),hold=Math.max(130,dur-70);
@@ -1442,15 +1453,19 @@ function ocaPracRender(){
   var top=mk("div","oh-top");
   top.appendChild(mk("span","",OCA_PRAC.nm+(totP>1&&!OCA_PRAC.win?" · "+(p+1)+"/"+totP:"")));
   var rBtns=mk("div","");rBtns.style.cssText="display:flex;gap:4px";
+  rBtns.appendChild(btn("👁️",function(){ocaSheet(OCA_PRAC.nm,OCA_PRAC.arr)}));
   if(totP>1&&!OCA_PRAC.win){
     rBtns.appendChild(btn("‹",function(){ocaPracPage(-1)}));
     rBtns.appendChild(btn("›",function(){ocaPracPage(1)}));
   }
-  rBtns.appendChild(btn(OCA_PRAC.win?"↺":"▶",function(){
+  var pBtn=btn(OCA_DEMO_TM.length?"⏹":(OCA_PRAC.win?"↺":"▶"),function(){
+    if(OCA_DEMO_TM.length){ocaDemoStop();return}
     if(OCA_PRAC.win){OCA_PRAC.win=false;OCA_PRAC.idx=0;OCA_PRAC.page=0;ocaPracRender()}
     else ocaDemo(OCA_PRAC.arr);
-  }));
-  rBtns.appendChild(btn("✕",function(){OCA_PRAC=null;ocaPracRender()}));
+  });
+  pBtn.id="oca-prac-play";
+  rBtns.appendChild(pBtn);
+  rBtns.appendChild(btn("✕",function(){ocaDemoStop();OCA_PRAC=null;ocaPracRender()}));
   top.appendChild(rBtns);st.appendChild(top);
   if(OCA_PRAC.win){
     st.appendChild(mk("div","oh-win","✨ Concluído! ✨"));
@@ -1474,8 +1489,6 @@ function ocaPracStart(nm,arr){
   ocaPracRender();
 }
 function ocaPracHit(){
-  if(!OCA_PRAC||OCA_PRAC.win)return;
-  OCA_PRAC.idx++;
   if(OCA_PRAC.idx>=OCA_PRAC.steps.length){
     OCA_PRAC.win=true;
     sfx("roleta_win");
@@ -1487,6 +1500,46 @@ function ocaPracHit(){
   ocaPracRender();
 }
 
+function ocaSheet(nm,arr){
+  var o=mk("div","ov oca-focus");
+  document.body.appendChild(o);
+  var card=mk("div","oca-item");
+  var xb=mk("button","pill","✕");xb.type="button";
+  xb.style.cssText="position:absolute;top:10px;right:10px;padding:2px 8px;font-size:12px;z-index:2";
+  xb.onclick=function(){o.remove()};
+  card.appendChild(xb);
+  var chd=mk("div","oca-card-hd");
+  chd.appendChild(mk("b","",nm));
+  card.appendChild(chd);
+  var ns=mk("div","oca-notes"),grp=[];
+  arr.forEach(function(raw){
+    if(raw[0]==="#"){grp.push({lbl:raw.slice(1)});return}
+    var p=raw.split(":");
+    if(/^\d+(\.\d+)?$/.test(p[p.length-1]))p.pop();
+    var key=p.join(":");
+    if(key==="_"){grp.push({sep:true});return}
+    if(key==="|"){grp.push({br:true});return}
+    var last=grp[grp.length-1];
+    if(last&&!last.br&&last.key===key)last.n++;
+    else grp.push({key:key,p:p,n:1});
+  });
+  grp.forEach(function(it){
+    if(it.sep)return;
+    if(it.lbl){ns.appendChild(mk("span","oca-sec",it.lbl));return}
+    if(it.br){var br=mk("span","");br.style.cssText="flex-basis:100%;height:2px";ns.appendChild(br);return}
+    var p=it.p,mod=p.slice(0,-1).join(""),k=p[p.length-1],m=OCA_NMAP[k];
+    var hasO=mod.indexOf("O")>-1,hasU=mod.indexOf("U")>-1,hasG=mod.indexOf("G")>-1;
+    var pre=hasO?(hasU?"↗":(hasG?"↘":"")):(hasU?"↑":(hasG?"↓":""));
+    var suf=(hasO&&!hasU&&!hasG?"8ª":"")+(mod.indexOf("R")>-1?"♯":"")+(mod.indexOf("Z")>-1?"♭":"");
+    var sp=mk("span","oca-n "+m[1],pre+m[0]+suf);
+    if(it.n>1)sp.appendChild(mk("sub","oca-rep",it.n+"x"));
+    ns.appendChild(sp);
+  });
+  card.appendChild(ns);
+  o.appendChild(card);
+}
+var OCA_CARDS=load("jv.ocacards",true)!==false;
+
 function ocaGuide(){
   var o=ov(true),bx=mk("div","rbox"),xb=mk("button","hx","✕");
   o.style.pointerEvents="none";o.style.background="rgba(5,12,8,.55)";
@@ -1494,33 +1547,50 @@ function ocaGuide(){
 
   xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
   var hd=mk("div","");
-  hd.style.cssText="position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:40px;margin-bottom:8px";
-  var bDemo=btn("🎶 Ouvir (➖)",function(){if(rows[OCA_SEL])rows[OCA_SEL].play()});
-  var bPrac=btn("🎼 Praticar (➕)",function(){if(rows[OCA_SEL])rows[OCA_SEL].prac()});
-  bDemo.style.cssText=bPrac.style.cssText="height:36px;padding:0 14px;font-size:15px;display:inline-flex;align-items:center;white-space:nowrap"; 
-  // muda o font-size:14px p tamanho da fonte dos botoes ouvir e praticar
+  hd.style.cssText="position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:40px;margin-bottom:8px;padding:0 42px";
+  var bView=btn(OCA_CARDS?"📋":"🃏",function(){
+    OCA_CARDS=!OCA_CARDS;
+    save("jv.ocacards",OCA_CARDS);
+    bView.textContent=OCA_CARDS?"📋":"🃏";
+    bView.title=OCA_CARDS?"Ver em Lista":"Ver em Cartas";
+    ls.classList.toggle("mode-cards",OCA_CARDS);
+    bPrev.style.display=bNext.style.display=OCA_CARDS?"grid":"none";
+    cnt.style.display=OCA_CARDS?"block":"none";
+    paintSel();
+  });
+  bView.title=OCA_CARDS?"Ver em Lista":"Ver em Cartas";
+  bView.style.cssText="position:absolute;left:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;font-size:17px;display:grid;place-items:center";
+  var bDemo=btn("🎶 Ouvir (L3)",function(){if(rows[OCA_SEL])rows[OCA_SEL].play()});
+  var bPrac=btn("🎼 Praticar (R3)",function(){if(rows[OCA_SEL])rows[OCA_SEL].prac()});
+  bDemo.style.cssText=bPrac.style.cssText="height:36px;padding:0 13px;font-size:14.5px;display:inline-flex;align-items:center;white-space:nowrap";
   var h2=mk("h2","","📜 Músicas");
   h2.style.cssText="margin:0;font-size:21px;line-height:40px;text-align:center;white-space:nowrap";
-  xb.style.cssText="position:absolute;right:0;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center";
-  hd.appendChild(bDemo);hd.appendChild(h2);hd.appendChild(bPrac);hd.appendChild(xb);
+  var bPrev=mk("button","pill","‹"),bNext=mk("button","pill","›");
+  bPrev.type=bNext.type="button";
+  bPrev.style.cssText=bNext.style.cssText="width:34px;height:34px;padding:0;font-size:20px;line-height:1;display:grid;place-items:center";
+  bPrev.hidden=bNext.hidden=!OCA_CARDS;
+  bPrev.onclick=function(){o._ocaNav.move(-1)};
+  bNext.onclick=function(){o._ocaNav.move(1)};
+  xb.style.cssText="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center";
+  hd.appendChild(bView);hd.appendChild(bDemo);hd.appendChild(bPrev);hd.appendChild(h2);hd.appendChild(bNext);hd.appendChild(bPrac);hd.appendChild(xb);
 
   bx.appendChild(hd);
-  // O gap:12px controla a distância entre os botões e o título, e a ordem bDemo -> h2 -> bPrac deixa um de cada lado do título!) 🎯
 
-  var ls=mk("div","oca-list"),rows=[];
+  var ls=mk("div","oca-list"+(OCA_CARDS?" mode-cards":"")),rows=[];
 
   OCA_SONGS.forEach(function(sg){
     var row=mk("div","oca-item"),ns=mk("div","oca-notes"),step=0;
-    var nBase=sg.seq.split(",").length,full=sg.full||sg.seq.split(","),cnt=0,cut=0;
-    while(cut<full.length&&cnt<nBase){if(full[cut]!=="_"&&full[cut]!=="|"&&full[cut][0]!=="#")cnt++;cut++}
-    var base=full.slice(0,cut).filter(function(x){return x[0]!=="#"}),hasMore=full.slice(cut).some(function(x){return x!=="_"&&x!=="|"&&x[0]!=="#"});
+    var base=sg.seq.split(","),full=sg.full||base;
+    var hasMore=sg.full&&sg.full.filter(function(x){return x!=="_"&&x!=="|"&&x[0]!=="#"}).length>base.length;
     var modes=[{lb:"Base",arr:base}];
     if(hasMore)modes.push({lb:"Completa",arr:full});
     if(sg.extra)modes.push({lb:sg.extra.lb,arr:sg.extra.arr});
-    row.appendChild(mk("b","",sg.nm));
-
+    var chd=mk("div","oca-card-hd");
+    chd.appendChild(mk("b","",sg.nm));
     var tag=modes.length>1?mk("span","oca-tag","Base"):null;
-    if(tag)row.appendChild(tag);
+    if(tag)chd.appendChild(tag);
+    row.appendChild(chd);
+
     function addNotes(box,arr){
       var grp=[];
       arr.forEach(function(raw){
@@ -1566,22 +1636,41 @@ function ocaGuide(){
       }
     }
     draw(modes[0]);
-    if(modes.length>1)row.onclick=function(){
+    var myIdx=rows.length;
+    function cycleMode(){
+      if(modes.length<=1)return;
       step=(step+1)%modes.length;
       tag.textContent=modes[step].lb;
       tag.classList.toggle("full",modes[step].lb==="Completa");
       tag.classList.toggle("grave",modes[step].lb==="Grave");
       draw(modes[step]);
+    }
+    row.onclick=function(){
+      if(OCA_CARDS&&OCA_SEL!==myIdx){partIdx=-1;OCA_SEL=myIdx;paintSel();return}
+      OCA_SEL=myIdx;
+      cycleMode();
     };
     row.appendChild(ns);ls.appendChild(row);
-    rows.push({el:row,toggle:function(){if(modes.length>1)row.click()},play:function(){o.remove();ocaDemo(modes[step].arr)},prac:function(){o.remove();ocaPracStart(sg.nm+" ("+modes[step].lb+")",modes[step].arr)}});
+    rows.push({el:row,toggle:cycleMode,play:function(){o.remove();ocaDemo(modes[step].arr)},prac:function(){o.remove();ocaPracStart(sg.nm+" ("+modes[step].lb+")",modes[step].arr)}});
   });
 
   var partIdx=-1;
   function paintSel(){
+    var n=rows.length;
+    if(cnt)cnt.textContent=(OCA_SEL+1)+"/"+n;
     rows.forEach(function(r,i){
-      r.el.style.outline=i===OCA_SEL?"2px solid var(--acc)":"none";
-      if(i===OCA_SEL&&partIdx<0)r.el.scrollIntoView({block:"nearest",behavior:"smooth"});
+      if(OCA_CARDS){
+        r.el.style.outline="none";
+        var d=i-OCA_SEL;
+        if(d>n/2)d-=n;
+        if(d<-n/2)d+=n;
+        if(Math.abs(d)<=2)r.el.setAttribute("data-o",String(d));
+        else r.el.removeAttribute("data-o");
+      }else{
+        r.el.removeAttribute("data-o");
+        r.el.style.outline=i===OCA_SEL?"2px solid var(--acc)":"none";
+        if(i===OCA_SEL&&partIdx<0)r.el.scrollIntoView({block:"nearest",behavior:"smooth"});
+      }
     });
     bx.querySelectorAll(".oca-sec").forEach(function(s){s.classList.remove("on")});
     if(partIdx>=0){
@@ -1595,20 +1684,25 @@ function ocaGuide(){
   paintSel();
   o._ocaNav={
     move:function(d){
+      partIdx=-1;
+      OCA_SEL=(OCA_SEL+d+rows.length)%rows.length;
+      paintSel();
+    },
+    scroll:function(d){
       var secs=rows[OCA_SEL].el.querySelectorAll(".oca-sec");
       if(secs.length){
         var nx=(partIdx<0)?(d>0?0:secs.length-1):partIdx+d;
         if(nx>=0&&nx<secs.length){partIdx=nx;paintSel();return}
       }
-      partIdx=-1;
-      OCA_SEL=(OCA_SEL+d+rows.length)%rows.length;
-      paintSel();
+      rows[OCA_SEL].el.scrollBy({top:d*110,behavior:"smooth"});
     },
     toggle:function(){partIdx=-1;rows[OCA_SEL].toggle();paintSel()},
     play:function(){rows[OCA_SEL].play()},
     prac:function(){rows[OCA_SEL].prac()}
   };
-  bx.appendChild(ls);o.appendChild(bx);
+  var cnt=mk("div","", (OCA_SEL+1)+"/"+OCA_SONGS.length);
+  cnt.style.cssText="text-align:center;font-size:15px;font-weight:800;color:var(--acc2);letter-spacing:1px;margin-top:4px;display:"+(OCA_CARDS?"block":"none");
+  bx.appendChild(ls);bx.appendChild(cnt);o.appendChild(bx);
 }
 
 function ocaStepInst(d){
@@ -1672,9 +1766,9 @@ function ocaBuild(){
         ["🟡 X / Y / A / R","Y / X / B / RB (ou A)"],
         ["⬛ ✚▼ ♭ / ✚▲ ♯","ZL / ZR ou D-Pad ⬇ / ⬆"],
         ["🕹️ +2 / -2 / +8ª","Analógico ⬆ / ⬇ / ◄►"],
-        ["➕ Start","Músicas / 🎼 Praticar / Fechar pauta"],
-        ["➖ Select","Modo 3DS/N64 / 🎶 Ouvir"],
-        ["🔽 / ▶️ (no guia)","Base/Completa · Fechar menu"],
+        ["➕ Start","Abrir/fechar Músicas (ou fechar pauta)"],
+        ["➖ Select","Base/Completa (no guia) · Modo 3DS/N64"],
+        ["🕹️ L3 / R3","🎶 Ouvir / 🎼 Praticar (no guia)"],
         ["⬅️➡️ D-Pad ◄►","Instrumento (ou pág. pauta)"]
       ]:[
         ["🔵 A","LB"],
@@ -1777,26 +1871,30 @@ if($("oca-go")){
         var ovM=document.querySelector(".ov");
         var st=pr(9),slc=pr(8),du=pr(12),dd=pr(13),dl=pr(14),dr=pr(15),bDir=pr(1),bBai=pr(0);
         if(ovM&&ovM._ocaNav){
-          var cols=window.innerWidth>=640?2:1;
-          if(du&&!GP_PREV.du)ovM._ocaNav.move(-cols);
-          if(dd&&!GP_PREV.dd)ovM._ocaNav.move(cols);
+          var cols=(!OCA_CARDS&&window.innerWidth>=640)?2:1;
+          if(du&&!GP_PREV.du){if(OCA_CARDS)ovM._ocaNav.scroll(-1);else ovM._ocaNav.move(-cols)}
+          if(dd&&!GP_PREV.dd){if(OCA_CARDS)ovM._ocaNav.scroll(1);else ovM._ocaNav.move(cols)}
           if(dl&&!GP_PREV.dl)ovM._ocaNav.move(-1);
           if(dr&&!GP_PREV.dr)ovM._ocaNav.move(1);
-          if(bBai&&!GP_PREV.bBai)ovM._ocaNav.toggle();
-          if(slc&&!GP_PREV.slc)ovM._ocaNav.play();
-          if(st&&!GP_PREV.st)ovM._ocaNav.prac();
-          if(bDir&&!GP_PREV.bDir){GP_PREV["A"]=true;ovM.remove()}
-          GP_PREV.du=du;GP_PREV.dd=dd;GP_PREV.dl=dl;GP_PREV.dr=dr;GP_PREV.slc=slc;GP_PREV.st=st;GP_PREV.bDir=bDir;GP_PREV.bBai=bBai;
+          var l3=pr(10),r3=pr(11);
+          if(slc&&!GP_PREV.slc)ovM._ocaNav.toggle();
+          if(l3&&!GP_PREV.l3)ovM._ocaNav.play();
+          if(r3&&!GP_PREV.r3)ovM._ocaNav.prac();
+          if(st&&!GP_PREV.st)ovM.remove();
+          GP_PREV.du=du;GP_PREV.dd=dd;GP_PREV.dl=dl;GP_PREV.dr=dr;GP_PREV.slc=slc;GP_PREV.st=st;GP_PREV.l3=l3;GP_PREV.r3=r3;
         }else{
+
           if(st&&!GP_PREV.st){
-            if(ovM)ovM.remove();
+            if(ovM&&ovM._prac)ovM._prac();
+            else if(ovM){if(ovM._onClose)ovM._onClose();ovM.remove()}
             else if(OCA_PRAC){OCA_PRAC=null;ocaPracRender()}
             else ocaGuide();
           }
           GP_PREV.st=st;
 
           if(slc&&!GP_PREV.slc){
-            if(OCA_PRAC)ocaDemo(OCA_PRAC.arr);
+            if(OCA_DEMO_TM.length)ocaDemoStop();
+            else if(OCA_PRAC)ocaDemo(OCA_PRAC.arr);
             else setOcaMode(!OCA_3DS);
           }
           GP_PREV.slc=slc;
@@ -1811,9 +1909,9 @@ if($("oca-go")){
           }
           GP_DP=dp;
         }
-        if(!ovM&&!OCA_DEMO_TM.length){
-          var sZ=(pr(6)||dd)?-1:0;
-          var sR=(pr(7)||du||(!OCA_3DS&&pr(5)))?1:0;
+        if((!ovM||ovM._ocaNav)&&!OCA_DEMO_TM.length){
+          var sZ=(pr(6)||(!ovM&&dd))?-1:0;
+          var sR=(pr(7)||(!ovM&&du)||(!OCA_3DS&&pr(5)))?1:0;
           var sU=((A[1]||0)<-0.55)?2:0;
           var sD=((A[1]||0)>0.55)?-2:0;
           var sO=(Math.abs(A[0]||0)>0.55)?12:0;

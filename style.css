@@ -931,8 +931,8 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   #v-relaxar .oca-open{order:-1}
 }
 
-/* Espaço acima do pad (aumente 74px se quiser descer os 4 ombros juntos) */
-#v-ocarina .oca-song{margin:0 0 74px !important}
+/* 3DS:Espaço acima do pad (aumente 74px se quiser descer os 4 ombros juntos) */
+#v-ocarina .oca-song{margin:0 0 84px !important}
 
 /* Andar 1 (mais alto): ♭ Z e # R */
 #v-ocarina:not(.n64) .n64-mod.z,#v-ocarina:not(.n64) .n64-mod.r{top:-50px}
@@ -952,7 +952,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #v-ocarina .n64-mod.oct{left:118px;top:150px}
 
 /* Layout Modo N64 */
-#v-ocarina.n64 .oca-song{margin:0 0 92px !important}
+#v-ocarina.n64 .oca-song{margin:0 0 104px !important}
 
 /* Gatilhos ♭ Z e # R mais baixos */
 #v-ocarina.n64 .n64-mod.z { left: 4px; top: -66px; }   /* ♭ Z */
@@ -1034,23 +1034,168 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #v-ocarina.n64 .n64-mod.st-dn { left: 12px; top: 50px; }  /* -2 ⬇ */
 #v-ocarina.n64 .n64-a         { left: 14px; top: 112px; } /* A azul */
 
+/* === MENU MÚSICAS: MODO LISTA CLÁSSICA === */
 @media (min-width: 700px) {
-  .ov:has(.oca-list) .rbox {
-    width: min(640px, 92vw); /* <-- mude 620px pra largura que preferir */
+  .ov:has(.oca-list:not(.mode-cards)) .rbox {
+    width: min(640px, 92vw);
   }
-  .oca-list {
+  .oca-list:not(.mode-cards) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
 }
 
+
+/* === MENU MÚSICAS: MODO PALCO CARTAS (LEVE 60FPS) === */
+body:has(.oca-list.mode-cards) #v-ocarina > * {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.ov:has(.oca-list.mode-cards) .rbox {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  width: min(940px, 98vw) !important;
+  padding: 6px 0 !important;
+}
+.oca-list.mode-cards {
+  --cw: min(315px, 76vw);
+  --ch: min(380px, 62vh);
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: calc(var(--ch) + 28px) !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+}
+.oca-list.mode-cards .oca-item {
+  position: absolute !important;
+  left: 50%;
+  top: 50%;
+  width: var(--cw) !important;
+  height: var(--ch) !important;
+  margin: 0 !important;
+  padding: 14px 12px 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  overflow-y: auto !important;
+  background: color-mix(in srgb, var(--panel) 95%, #06100a) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--sh) !important;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.7);
+  transition: transform .26s ease, opacity .26s ease !important;
+  will-change: transform, opacity;
+}
+.oca-card-hd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 4px;
+}
+.oca-list.mode-cards .oca-card-hd b {
+  width: auto !important;
+  padding: 0 !important;
+  font-size: 15.5px !important;
+  line-height: 1.2 !important;
+}
+.oca-list.mode-cards .oca-card-hd .oca-tag {
+  position: static !important;
+  height: 21px !important;
+  padding: 0 7px !important;
+  font-size: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0;
+}
+.oca-list.mode-cards .oca-sec {
+  font-size: 11.5px !important;
+}
+.oca-list.mode-cards .oca-notes {
+  gap: 5px !important;
+}
+.oca-list.mode-cards .oca-n {
+  min-width: 31px !important;
+  height: 31px !important;
+  font-size: 13.5px !important;
+}
+.oca-list.mode-cards .oca-item > .oca-notes {
+  margin: auto 0;
+}
+.oca-list.mode-cards .oca-item[data-o="0"] {
+  z-index: 4;
+  opacity: 1;
+  pointer-events: auto;
+  border-color: var(--acc) !important;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--acc) 45%, transparent) !important;
+  transform: translate(-50%, -50%) scale(1);
+}
+.oca-list.mode-cards .oca-item[data-o="1"] {
+  z-index: 3;
+  opacity: .85;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) translateX(calc(var(--cw) * 1.12)) scale(.88);
+}
+.oca-list.mode-cards .oca-item[data-o="-1"] {
+  z-index: 3;
+  opacity: .85;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) translateX(calc(var(--cw) * -1.12)) scale(.88);
+}
+.oca-list.mode-cards .oca-item[data-o="2"] {
+  z-index: 2;
+  opacity: .42;
+  transform: translate(-50%, -50%) translateX(calc(var(--cw) * 1.92)) scale(.76);
+}
+.oca-list.mode-cards .oca-item[data-o="-2"] {
+  z-index: 2;
+  opacity: .42;
+  transform: translate(-50%, -50%) translateX(calc(var(--cw) * -1.92)) scale(.76);
+}
+.oca-arr {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--panel) 92%, #000);
+  border: 1.5px solid var(--acc);
+  color: var(--acc);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .55);
+}
+.oca-arr.prev { left: max(6px, calc(50% - var(--cw) * .5 - 52px)); }
+.oca-arr.next { right: max(6px, calc(50% - var(--cw) * .5 - 52px)); }
+@media (max-width: 699px) {
+  .oca-list.mode-cards { --cw: min(74vw, 280px); --ch: min(400px, 64vh); }
+  .oca-list.mode-cards .oca-item[data-o="1"] { transform: translate(-50%, -50%) translateX(calc(var(--cw) * .96)) scale(.85); }
+  .oca-list.mode-cards .oca-item[data-o="-1"] { transform: translate(-50%, -50%) translateX(calc(var(--cw) * -.96)) scale(.85); }
+  .oca-list.mode-cards .oca-item[data-o="2"], .oca-list.mode-cards .oca-item[data-o="-2"] { opacity: 0; }
+  .oca-arr { width: 38px; height: 38px; font-size: 22px; }
+  .oca-arr.prev { left: 4px; }
+  .oca-arr.next { right: 4px; }
+}
+
+
 /* === PAUTA INTERATIVA (MODO PRATICAR LIMPO) === */
 #v-ocarina{position:relative}
 #v-ocarina:has(#oca-staff:not([hidden])) #oca-insts,
 #v-ocarina:has(#oca-staff:not([hidden])) .rw.ctr,
 #v-ocarina:has(#oca-staff:not([hidden])) #oca-song{display:none!important}
-#oca-staff{width:fit-content;max-width:min(450px,96vw);margin:0 auto 108px;background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 94%,#08140d),color-mix(in srgb,var(--bg) 92%,#050d08));border:2px solid var(--acc2);border-radius:16px;padding:8px 12px 10px;box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 0 18px color-mix(in srgb,var(--acc2) 14%,transparent)}
+#oca-staff{width:min(440px,96vw);margin:0 auto 108px;background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 94%,#08140d),color-mix(in srgb,var(--bg) 92%,#050d08));border:2px solid var(--acc2);border-radius:16px;padding:8px 12px 10px;box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 0 18px color-mix(in srgb,var(--acc2) 14%,transparent)}
 .oh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:13px;font-weight:800;color:var(--acc2);white-space:nowrap}
 .oh-top .pill{padding:2px 8px;font-size:12px}
 .oh-track{position:relative;display:flex;align-items:stretch;justify-content:center;gap:8px;padding:8px 10px 6px;background:repeating-linear-gradient(180deg,transparent 0,transparent 10px,rgba(230,216,120,.22) 10px,rgba(230,216,120,.22) 11px);background-size:100% 44px;background-position:0 12px;background-repeat:no-repeat}
@@ -1086,3 +1231,52 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
     zoom: 1.2; /* <-- mude pra 1.3 se quiser exatamente igual ao seu print de 130% */
   }
 }
+
+/* === MODO FOCO / LEITURA IDÊNTICO AO CARD === */
+body:has(.oca-focus) #v-ocarina > * {
+  opacity: 0 !important;
+}
+.oca-focus {
+  pointer-events: none !important;
+  background: rgba(5, 12, 8, .55) !important;
+  z-index: 50 !important;
+}
+.oca-focus .oca-item {
+  pointer-events: auto;
+  width: min(380px, 92vw);
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .75);
+}
+@media (min-width: 700px) {
+  .oca-focus .oca-item {
+    zoom: 1.28;
+  }
+}
+.oca-focus .pill.on {
+  background: var(--acc);
+  color: var(--bg);
+  border-color: var(--acc);
+}
+.oca-focus .oca-item > .oca-notes {
+  background: var(--track);
+  border-radius: 12px;
+  padding: 8px 10px 14px;
+}
+.oca-focus .oca-item b {
+  padding: 0 68px;
+}
+.oca-focus .oca-n.oh-f-done {
+  opacity: .35;
+}
+.oca-focus .oca-n.oh-f-cur {
+  outline: 2.5px solid var(--warm);
+  outline-offset: 2px;
+  transform: scale(1.18);
+  box-shadow: 0 0 14px var(--warm);
+}
+
