@@ -1280,3 +1280,13 @@ body:has(.oca-focus) #v-ocarina > * {
   box-shadow: 0 0 14px var(--warm);
 }
 
+.oca-hd{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;margin-bottom:8px;padding:0 44px;box-sizing:border-box}
+.oca-act{height:36px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;white-space:nowrap}
+.oca-title{margin:0;font-size:20px;line-height:1.1;text-align:center;white-space:nowrap}
+.ov:has(.oca-list:not(.mode-cards)) .rbox{width:min(640px,96vw);padding:12px 10px;overflow-x:hidden}
+
+@media (max-width:699px){
+  .oca-hd{flex-wrap:wrap;gap:6px;padding:0 38px}
+  .oca-title{order:-1;flex-basis:100%;font-size:18px;margin-bottom:2px}
+  .oca-act{height:32px;padding:0 10px;font-size:13px}
+}
