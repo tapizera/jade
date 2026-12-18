@@ -1546,8 +1546,7 @@ function ocaGuide(){
   bx.style.pointerEvents="auto";
 
   xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
-  var hd=mk("div","");
-  hd.style.cssText="position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:40px;margin-bottom:8px;padding:0 42px";
+  var hd=mk("div","oca-hd");
   var bView=btn(OCA_CARDS?"📋":"🃏",function(){
     OCA_CARDS=!OCA_CARDS;
     save("jv.ocacards",OCA_CARDS);
@@ -1560,11 +1559,12 @@ function ocaGuide(){
   });
   bView.title=OCA_CARDS?"Ver em Lista":"Ver em Cartas";
   bView.style.cssText="position:absolute;left:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;font-size:17px;display:grid;place-items:center";
-  var bDemo=btn("🎶 Ouvir (L3)",function(){if(rows[OCA_SEL])rows[OCA_SEL].play()});
-  var bPrac=btn("🎼 Praticar (R3)",function(){if(rows[OCA_SEL])rows[OCA_SEL].prac()});
-  bDemo.style.cssText=bPrac.style.cssText="height:36px;padding:0 13px;font-size:14.5px;display:inline-flex;align-items:center;white-space:nowrap";
+  var isMob=window.innerWidth<700;
+  var bDemo=btn(isMob?"🎶 Ouvir":"🎶 Ouvir (L3)",function(){if(rows[OCA_SEL])rows[OCA_SEL].play()});
+  var bPrac=btn(isMob?"🎼 Praticar":"🎼 Praticar (R3)",function(){if(rows[OCA_SEL])rows[OCA_SEL].prac()});
+  bDemo.className+=" oca-act";bPrac.className+=" oca-act";
   var h2=mk("h2","","📜 Músicas");
-  h2.style.cssText="margin:0;font-size:21px;line-height:40px;text-align:center;white-space:nowrap";
+  h2.className="oca-title";
   var bPrev=mk("button","pill","‹"),bNext=mk("button","pill","›");
   bPrev.type=bNext.type="button";
   bPrev.style.cssText=bNext.style.cssText="width:34px;height:34px;padding:0;font-size:20px;line-height:1;display:grid;place-items:center";
