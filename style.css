@@ -909,9 +909,11 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 .n64-mod.oct{left:22px;top:36px;width:54px;height:54px;border-radius:50%;font-size:12px;color:#2b2f36;background:radial-gradient(circle at 35% 30%,#f2f4f8,#b8bec9 70%,#8d94a1);border:4px solid #595f6b;box-shadow:0 5px 0 #383c45,0 8px 14px rgba(0,0,0,.45)}
 .n64-mod.oct:active,.n64-mod.oct.on{transform:translateY(3px);background:radial-gradient(circle at 35% 30%,#7ef29d,#34b864 70%,#1f8243);color:#fff;border-color:#15592d;box-shadow:0 2px 0 #15592d}
 
-.oca-list{display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto;width:100%;margin:4px 0 0}
+
+/* (É só ajustar esse 76vh se quiser mais alto ou mais baixo!) 🎯 */
+.oca-list{display:flex;flex-direction:column;gap:8px;max-height:76vh;overflow:auto;width:100%;margin:4px 0 0}
 .oca-item{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;box-sizing:border-box;padding:10px 12px;gap:7px;cursor:pointer}
-.oca-item b{font-size:15px;width:100%;text-align:center;padding:0 64px}
+.oca-item b{font-size:15px;width:100%;text-align:center;padding:0 44px;white-space:nowrap}
 .oca-tag{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.3px;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--mute);pointer-events:none}
 .oca-tag.full{background:color-mix(in srgb,var(--acc) 26%,transparent);color:var(--acc)}
 .oca-tag.grave{background:rgba(34, 115, 245, 0.403)!important;color:#bfdbfe!important;border-color:rgba(106, 175, 255, 0.6)!important}
@@ -1007,9 +1009,9 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
 /* === MODO 3DS (desce analógico e amarelos pra dar respiro pro L e R) === */
 
-/* Diminua o 245px (3DS) e o 205px (N64) pra subir o ? e o Voltar */
-#v-ocarina:not(.n64) .n64-pad { width: 310px !important; height: 205px !important; }
-#v-ocarina.n64 .n64-pad       { width: 300px !important; height: 185px !important; }
+/* Aumente o 220px (3DS) e o 202px (N64) pra dar mais espaço pro Voltar */
+#v-ocarina:not(.n64) .n64-pad { width: 310px !important; height: 220px !important; }
+#v-ocarina.n64 .n64-pad       { width: 300px !important; height: 202px !important; }
 
 /* bolinha +2 ⬆ */
 #v-ocarina:not(.n64) .n64-mod.st-up { left: 16px; top: 64px; }  
@@ -1034,11 +1036,53 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
 @media (min-width: 700px) {
   .ov:has(.oca-list) .rbox {
-    width: min(740px, 92vw);
+    width: min(640px, 92vw); /* <-- mude 620px pra largura que preferir */
   }
   .oca-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+  }
+}
+
+/* === PAUTA INTERATIVA (MODO PRATICAR LIMPO) === */
+#v-ocarina{position:relative}
+#v-ocarina:has(#oca-staff:not([hidden])) #oca-insts,
+#v-ocarina:has(#oca-staff:not([hidden])) .rw.ctr,
+#v-ocarina:has(#oca-staff:not([hidden])) #oca-song{display:none!important}
+#oca-staff{width:fit-content;max-width:min(450px,96vw);margin:0 auto 108px;background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 94%,#08140d),color-mix(in srgb,var(--bg) 92%,#050d08));border:2px solid var(--acc2);border-radius:16px;padding:8px 12px 10px;box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 0 18px color-mix(in srgb,var(--acc2) 14%,transparent)}
+.oh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:13px;font-weight:800;color:var(--acc2);white-space:nowrap}
+.oh-top .pill{padding:2px 8px;font-size:12px}
+.oh-track{position:relative;display:flex;align-items:stretch;justify-content:center;gap:8px;padding:8px 10px 6px;background:repeating-linear-gradient(180deg,transparent 0,transparent 10px,rgba(230,216,120,.22) 10px,rgba(230,216,120,.22) 11px);background-size:100% 44px;background-position:0 12px;background-repeat:no-repeat}
+.oh-col{position:relative;flex:0 0 38px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:76px;padding:4px 2px;border-radius:12px;transition:transform .15s,opacity .2s}
+.oh-col.done{opacity:.38}
+.oh-col.done::after{content:"✦";position:absolute;top:-6px;right:-2px;color:var(--warm);font-size:13px;animation:ohPop .4s ease}
+@keyframes ohPop{0%{transform:scale(.2) rotate(0deg);opacity:1}100%{transform:scale(1.5) rotate(45deg);opacity:0}}
+.oh-col.cur{transform:scale(1.1);background:color-mix(in srgb,var(--warm) 18%,transparent);box-shadow:0 0 0 2px var(--warm),0 0 14px color-mix(in srgb,var(--warm) 55%,transparent)}
+.oh-btn{width:28px;height:22px;border-radius:999px;display:grid;place-items:center;font-weight:900;font-size:11.5px;box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.oh-btn.a{background:radial-gradient(circle at 35% 30%,#55a8ff,#1764d1);color:#fff}
+.oh-btn.c{background:radial-gradient(circle at 35% 30%,#ffe45e,#f2b705);color:#5e4200}
+.oh-btn.sh{border-radius:10px 10px 4px 4px;width:32px;height:18px}
+.oh-mod{height:26px;display:grid;place-items:center}
+.oh-stick{position:relative;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center}
+.oh-stick i{display:block;width:10px;height:10px;border-radius:50%;background:#e5eaf0;box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.oh-stick.u i{transform:translateY(-4px);background:var(--ok)}
+.oh-stick.d i{transform:translateY(4px);background:#ef6a63}
+.oh-stick.o i{transform:translateX(4px);background:var(--warm)}
+.oh-dpad{position:relative;width:22px;height:22px;display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--acc)}
+.oh-dpad.r{color:#ffe45e}
+.oh-dpad.z{color:#7cc0ff}
+
+.oh-stick.ou i{transform:translate(3.5px,-3.5px);background:linear-gradient(135deg,var(--ok),var(--warm))}
+
+/* === EFEITO CONCLUÍDO NA PAUTA === */
+#oca-staff.win{border-color:var(--ok);box-shadow:0 0 28px color-mix(in srgb,var(--ok) 65%,transparent),inset 0 0 22px color-mix(in srgb,var(--ok) 25%,transparent);animation:ohWinGlow .6s ease}
+@keyframes ohWinGlow{0%{transform:scale(.96)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+.oh-win{display:flex;align-items:center;justify-content:center;gap:8px;min-height:76px;padding:6px 14px;font-size:17px;font-weight:900;color:var(--ok);text-shadow:0 0 12px color-mix(in srgb,var(--ok) 65%,transparent);animation:ohWinPop .4s cubic-bezier(.18,.89,.32,1.28)}
+@keyframes ohWinPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+
+@media (min-width: 700px) {
+  #v-ocarina {
+    zoom: 1.2; /* <-- mude pra 1.3 se quiser exatamente igual ao seu print de 130% */
   }
 }

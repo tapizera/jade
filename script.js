@@ -1106,7 +1106,7 @@ var OCA_INSTS=[
   {id:"Frog",lb:"🐸 Sapo",hold:false},
   {id:"Flute",lb:"🪈 Flauta",hold:true}
 ];
-var OCA_CUR=load("jv.ocainst","Ocarina"),OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null,OCA_SEMI=0,OCA_SEL=0,OCA_REC=[],OCA_LAST=0;
+var OCA_CUR=load("jv.ocainst","Ocarina"),OCA_CTX=null,OCA_BUF={},OCA_ACT={},OCA_HIST=[],OCA_TM=null,OCA_SEMI=0,OCA_SEL=0,OCA_REC=[],OCA_LAST=0,OCA_PRAC=null,OCA_BEND=load("jv.ocabend",true)!==false;
 
 /* CONTROLES:
 Z: = ♭ Bemol (-1 bemol)           D = A / L (RéG)
@@ -1262,6 +1262,16 @@ function ocaKill(cur){
   cur.g.gain.exponentialRampToValueAtTime(0.001,t+0.08);
   setTimeout(function(){try{cur.s.stop()}catch(e){}},90);
 }
+function ocaBend(){
+  if(!OCA_CTX||!OCA_BEND)return;
+  var rate=Math.pow(2,OCA_SEMI/12),t=OCA_CTX.currentTime;
+  Object.keys(OCA_ACT).forEach(function(k){
+    if(OCA_ACT[k]&&OCA_ACT[k].s){
+      OCA_ACT[k].s.playbackRate.cancelScheduledValues(t);
+      OCA_ACT[k].s.playbackRate.setTargetAtTime(rate,t,0.02);
+    }
+  });
+}
 function ocaStop(n){
   var last=OCA_REC[OCA_REC.length-1];
   if(last&&typeof last==="object"&&last.k.slice(-n.length)===n&&last.dur===1){
@@ -1299,6 +1309,11 @@ function ocaPlay(n){
   OCA_REC.push({k:pfx+n,t0:now,dur:1});
   OCA_LAST=now;
   if(obj&&obj.hold)OCA_ACT[n]={s:s,g:g,t0:now};
+  if(OCA_PRAC){
+    var cur=OCA_PRAC.steps[OCA_PRAC.idx];
+    var okSemi=cur&&(cur.semi===OCA_SEMI||(cur.semi===14&&OCA_SEMI===12)||(cur.semi===10&&OCA_SEMI===12));
+    if(cur&&cur.k===n&&okSemi)ocaPracHit();
+  }
   OCA_HIST.push(n);if(OCA_HIST.length>8)OCA_HIST.shift();
   var h=OCA_HIST.join(",");
   OCA_SONGS.some(function(sg){
@@ -1359,7 +1374,7 @@ var OCA_3DS=false;
 function setOcaMode(is3ds){
   OCA_3DS=is3ds;
   $("v-ocarina").classList.toggle("n64",!is3ds);
-  var om=$("oca-mode");if(om)om.textContent=is3ds?"🎮 Modo 3DS ➖":"🕹️ Modo N64 ➖";
+  var om=$("oca-mode");if(om)om.textContent=is3ds?"🎮 Modo 3DS (➖)":"🕹️ Modo N64 (➖)";
 
     // Botões controles baixo cima esquerda direita tudo
   OCA_NMAP=is3ds?{D:["L","a"],F:["R","c"],A:["A","c"],B:["Y","c"],D2:["X","c"]}:{D:["A","a"],F:["▼","c"],A:["▶","c"],B:["◀","c"],D2:["▲","c"]};
@@ -1372,17 +1387,125 @@ function setOcaMode(is3ds){
     if(bz)bz.textContent=is3ds?"♭ ZL":"♭ Z";
     if(br)br.textContent=is3ds?"♯ ZR":"♯ R";
   }
+  if(OCA_PRAC)ocaPracRender();
 }
 
 setOcaMode(false);
 
+function ocaParsePages(arr){
+  var pages=[],cur=[],steps=[],idx=0;
+  function pushPage(){if(cur.length){pages.push(cur);cur=[]}}
+  arr.forEach(function(raw){
+    if(!raw||raw[0]==="#"||raw[0]==="@")return;
+    var p=raw.split(":");
+    if(/^\d+(\.\d+)?$/.test(p[p.length-1]))p.pop();
+    var mod=p.slice(0,-1).join(""),k=p[p.length-1];
+    if(k==="_")return;
+    if(k==="|"){pushPage();return}
+    if(cur.length>=8)pushPage();
+    var semi=(mod.indexOf("O")>-1?12:0)+(mod.indexOf("U")>-1?2:0)+(mod.indexOf("R")>-1?1:0)+(mod.indexOf("G")>-1?-2:0)+(mod.indexOf("Z")>-1?-1:0);
+    var it={k:k,mod:mod,semi:semi,idx:idx++,page:pages.length};
+    cur.push(it);steps.push(it);
+  });
+  pushPage();
+  return{pages:pages,steps:steps};
+}
+function ocaModIcon(mod){
+  var box=mk("div","oh-mod");
+  var hasO=mod.indexOf("O")>-1,hasU=mod.indexOf("U")>-1,hasG=mod.indexOf("G")>-1;
+  if(hasO&&hasU){var st=mk("span","oh-stick ou");st.appendChild(mk("i"));box.appendChild(st)}
+  else if(hasO){var st=mk("span","oh-stick o");st.appendChild(mk("i"));box.appendChild(st)}
+  else if(hasU){var st=mk("span","oh-stick u");st.appendChild(mk("i"));box.appendChild(st)}
+  else if(hasG){var st=mk("span","oh-stick d");st.appendChild(mk("i"));box.appendChild(st)}
+  else if(mod.indexOf("R")>-1){box.appendChild(mk("span","oh-dpad r",OCA_3DS?"♯ZR":"♯R"))}
+  else if(mod.indexOf("Z")>-1){box.appendChild(mk("span","oh-dpad z",OCA_3DS?"♭ZL":"♭Z"))}
+  return box;
+}
+function ocaPracPage(d){
+  if(!OCA_PRAC)return;
+  var p=(OCA_PRAC.page+d+OCA_PRAC.pages.length)%OCA_PRAC.pages.length;
+  OCA_PRAC.page=p;
+  OCA_PRAC.idx=OCA_PRAC.pages[p][0].idx;
+  ocaPracRender();
+}
+function ocaPracRender(){
+  var sec=$("v-ocarina");if(!sec)return;
+  var st=$("oca-staff");
+  if(!OCA_PRAC){if(st)st.hidden=true;return}
+  if(!st){
+    st=mk("div","");st.id="oca-staff";
+    sec.insertBefore(st,$("oca-song"));
+  }
+  st.hidden=false;st.textContent="";
+  st.classList.toggle("win",!!OCA_PRAC.win);
+  var totP=OCA_PRAC.pages.length,p=OCA_PRAC.page;
+  var top=mk("div","oh-top");
+  top.appendChild(mk("span","",OCA_PRAC.nm+(totP>1&&!OCA_PRAC.win?" · "+(p+1)+"/"+totP:"")));
+  var rBtns=mk("div","");rBtns.style.cssText="display:flex;gap:4px";
+  if(totP>1&&!OCA_PRAC.win){
+    rBtns.appendChild(btn("‹",function(){ocaPracPage(-1)}));
+    rBtns.appendChild(btn("›",function(){ocaPracPage(1)}));
+  }
+  rBtns.appendChild(btn(OCA_PRAC.win?"↺":"▶",function(){
+    if(OCA_PRAC.win){OCA_PRAC.win=false;OCA_PRAC.idx=0;OCA_PRAC.page=0;ocaPracRender()}
+    else ocaDemo(OCA_PRAC.arr);
+  }));
+  rBtns.appendChild(btn("✕",function(){OCA_PRAC=null;ocaPracRender()}));
+  top.appendChild(rBtns);st.appendChild(top);
+  if(OCA_PRAC.win){
+    st.appendChild(mk("div","oh-win","✨ Concluído! ✨"));
+    return;
+  }
+  var tr=mk("div","oh-track");
+  OCA_PRAC.pages[p].forEach(function(it){
+    var col=mk("div","oh-col"+(it.idx<OCA_PRAC.idx?" done":"")+(it.idx===OCA_PRAC.idx?" cur":""));
+    var m=OCA_NMAP[it.k],isSh=OCA_3DS&&(it.k==="D"||it.k==="F");
+    var b=mk("span","oh-btn "+m[1]+(isSh?" sh":""),m[0]);
+    col.appendChild(b);
+    col.appendChild(ocaModIcon(it.mod));
+    tr.appendChild(col);
+  });
+  st.appendChild(tr);
+}
+function ocaPracStart(nm,arr){
+  var parsed=ocaParsePages(arr);
+  if(!parsed.steps.length)return;
+  OCA_PRAC={nm:nm,arr:arr,pages:parsed.pages,steps:parsed.steps,idx:0,page:0};
+  ocaPracRender();
+}
+function ocaPracHit(){
+  if(!OCA_PRAC||OCA_PRAC.win)return;
+  OCA_PRAC.idx++;
+  if(OCA_PRAC.idx>=OCA_PRAC.steps.length){
+    OCA_PRAC.win=true;
+    sfx("roleta_win");
+    var ref=OCA_PRAC;
+    setTimeout(function(){if(OCA_PRAC===ref){OCA_PRAC=null;ocaPracRender()}},2500);
+  }else{
+    OCA_PRAC.page=OCA_PRAC.steps[OCA_PRAC.idx].page;
+  }
+  ocaPracRender();
+}
 
 function ocaGuide(){
   var o=ov(true),bx=mk("div","rbox"),xb=mk("button","hx","✕");
-  o.style.pointerEvents="none";o.style.background="transparent";
+  o.style.pointerEvents="none";o.style.background="rgba(5,12,8,.55)";
   bx.style.pointerEvents="auto";
+
   xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
-  bx.appendChild(xb);bx.appendChild(mk("h2","","📜 Músicas da Ocarina"));
+  var hd=mk("div","");
+  hd.style.cssText="position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:40px;margin-bottom:8px";
+  var bDemo=btn("🎶 Ouvir (➖)",function(){if(rows[OCA_SEL])rows[OCA_SEL].play()});
+  var bPrac=btn("🎼 Praticar (➕)",function(){if(rows[OCA_SEL])rows[OCA_SEL].prac()});
+  bDemo.style.cssText=bPrac.style.cssText="height:36px;padding:0 14px;font-size:15px;display:inline-flex;align-items:center;white-space:nowrap"; 
+  // muda o font-size:14px p tamanho da fonte dos botoes ouvir e praticar
+  var h2=mk("h2","","📜 Músicas");
+  h2.style.cssText="margin:0;font-size:21px;line-height:40px;text-align:center;white-space:nowrap";
+  xb.style.cssText="position:absolute;right:0;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center";
+  hd.appendChild(bDemo);hd.appendChild(h2);hd.appendChild(bPrac);hd.appendChild(xb);
+
+  bx.appendChild(hd);
+  // O gap:12px controla a distância entre os botões e o título, e a ordem bDemo -> h2 -> bPrac deixa um de cada lado do título!) 🎯
 
   var ls=mk("div","oca-list"),rows=[];
 
@@ -1395,11 +1518,6 @@ function ocaGuide(){
     if(hasMore)modes.push({lb:"Completa",arr:full});
     if(sg.extra)modes.push({lb:sg.extra.lb,arr:sg.extra.arr});
     row.appendChild(mk("b","",sg.nm));
-    
-    var playB=mk("button","pill","▶");playB.type="button";
-    playB.style.cssText="position:absolute;top:6px;left:8px;padding:2px 10px;font-size:12px";
-    playB.onclick=function(e){e.stopPropagation();o.remove();ocaDemo(modes[step].arr)};
-    row.appendChild(playB);
 
     var tag=modes.length>1?mk("span","oca-tag","Base"):null;
     if(tag)row.appendChild(tag);
@@ -1456,7 +1574,7 @@ function ocaGuide(){
       draw(modes[step]);
     };
     row.appendChild(ns);ls.appendChild(row);
-    rows.push({el:row,toggle:function(){if(modes.length>1)row.click()},play:function(){o.remove();ocaDemo(modes[step].arr)}});
+    rows.push({el:row,toggle:function(){if(modes.length>1)row.click()},play:function(){o.remove();ocaDemo(modes[step].arr)},prac:function(){o.remove();ocaPracStart(sg.nm+" ("+modes[step].lb+")",modes[step].arr)}});
   });
 
   var partIdx=-1;
@@ -1487,45 +1605,102 @@ function ocaGuide(){
       paintSel();
     },
     toggle:function(){partIdx=-1;rows[OCA_SEL].toggle();paintSel()},
-    play:function(){rows[OCA_SEL].play()}
+    play:function(){rows[OCA_SEL].play()},
+    prac:function(){rows[OCA_SEL].prac()}
   };
   bx.appendChild(ls);o.appendChild(bx);
 }
 
+function ocaStepInst(d){
+  var idx=OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR);
+  OCA_CUR=OCA_INSTS[(idx+d+OCA_INSTS.length)%OCA_INSTS.length].id;
+  save("jv.ocainst",OCA_CUR);ocaPreload(OCA_CUR);ocaBuild();
+}
 function ocaBuild(){
   var box=$("oca-insts");if(!box)return;
   box.textContent="";
-  OCA_INSTS.forEach(function(it){
-    var b=btn(it.lb,function(){OCA_CUR=it.id;save("jv.ocainst",OCA_CUR);ocaPreload(OCA_CUR);ocaBuild()});
-    if(OCA_CUR===it.id)b.classList.add("on");
-    box.appendChild(b);
-  });
-  box.appendChild(btn("📜 Músicas ➕",ocaGuide));
+  var curIdx=Math.max(0,OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR));
+  var curObj=OCA_INSTS[curIdx];
+  var prevB=btn("‹",function(){ocaStepInst(-1)});
+  var mainB=btn("",function(){ocaStepInst(1)});
+  mainB.innerHTML=curObj.lb+' <small style="color:var(--mute);font-weight:700;margin-left:4px">'+(curIdx+1)+"/"+OCA_INSTS.length+"</small>";
+  var nextB=btn("›",function(){ocaStepInst(1)});
+  mainB.style.minWidth="146px"; // largura do botão dos insturmento
+  prevB.style.padding=nextB.style.padding="8px 13px";
+  box.appendChild(prevB);box.appendChild(mainB);box.appendChild(nextB);
+
+  // botões da nova linha com modo, músicas, bend e ?
   var secO=$("v-ocarina");
   if(secO&&!$("oca-help")){
     var bar=mk("div","rw ctr");
-    /* Mude o primeiro valor (16px) pra subir/descer a barra toda: maior = desce, menor = sobe */
-    bar.style.cssText="margin:16px auto 10px;gap:8px;align-items:center";
-    var mb=btn(OCA_3DS?"🎮 Modo 3DS":"🕹️ Modo N64",function(){setOcaMode(!OCA_3DS)});
+    bar.style.cssText="margin:0 auto 12px;gap:8px;align-items:center";
+    var mb=btn(OCA_3DS?"🎮 Modo 3DS (➖)":"🕹️ Modo N64 (➖)",function(){setOcaMode(!OCA_3DS)});
     mb.id="oca-mode";
     mb.style.cssText="height:34px;padding:0 14px;font-size:14px;display:inline-flex;align-items:center;justify-content:center";
+    var mg=btn("📜 Músicas (➕)",ocaGuide);
+    mg.style.cssText="height:34px;padding:0 14px;font-size:14px;display:inline-flex;align-items:center;justify-content:center";
     var hp=mk("button","pill","❔");
     hp.type="button";hp.id="oca-help";hp.setAttribute("aria-label","Ajuda dos controles");
     hp.style.cssText="height:34px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;margin:0!important";
 
+
     hp.onclick=function(){
       var o=ov(true),bx=mk("div","rbox hq-box"),xb=mk("button","hx","✕");
-      bx.style.width="min(300px,92vw)";
+      bx.style.width="min(640px,94vw)"; 
+      /* <-- mude 640px pra largura que preferir */
+
+      bx.style.cssText="width:min(340px,94vw);padding-top:14px";
       xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
-      bx.appendChild(xb);bx.appendChild(mk("h2","","🎮 Controles"));
-      var tx=mk("div","");tx.style.cssText="text-align:left;line-height:1.65;font-size:15px";
-      tx.innerHTML=OCA_3DS
-        ?"🔵 LB: L · 🟡 Y/X/RB/A: X◄►R<br>⬛ ZL/ZR ou D-Pad ⬇⬆: ♭/♯<br>🕹️ Analógico ⬆⬇: +2/-2 · ◄►: +8ª<br>➕ + (start): Guia das Músicas<br>➖ - (select): Modo N64/3DS<br>⬅️➡️ D-Pad ◄►: Instrumento"
-        :"🔵 LB: A azul · 🟡 Y/X/A/B: ▲◄▼►<br>⬛ Z/R ou D-Pad ⬇⬆: ♭/♯<br>🕹️ Analógico ⬆⬇: +2/-2 · ◄►: +8ª<br>➕ + (start): Guia das Músicas<br>➖ - (select): Modo N64/3DS<br>⬅️➡️ D-Pad ◄►: Instrumento";
-      bx.appendChild(tx);o.appendChild(bx);
+
+      var hd=mk("div","");
+      hd.style.cssText="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:6px";
+      var sp=mk("span","");sp.style.width="25px"; 
+      /* mude style.width 16px p 0px se quiser o título mais à esquerda */
+
+      var h2=mk("h2","","🎮 Como funciona?");
+      h2.style.cssText="margin:-2px;text-align:center;font-size:18px;transform:translateY(-1px)";
+      /* mude translateY 0px, pra subir -2px, e pra descer 2px */
+
+      xb.style.cssText="position:static;width:34px;height:34px;display:flex;align-items:center;justify-content:center;transform:translateY(-1px)"; 
+      /* mude translateY 0px, pra subir -2px, e pra descer 2px */
+
+      hd.appendChild(sp);hd.appendChild(h2);hd.appendChild(xb);
+      bx.appendChild(hd);
+
+      var rows=OCA_3DS?[
+        ["🔵 L","LB"],
+        ["🟡 X / Y / A / R","Y / X / B / RB (ou A)"],
+        ["⬛ ✚▼ ♭ / ✚▲ ♯","ZL / ZR ou D-Pad ⬇ / ⬆"],
+        ["🕹️ +2 / -2 / +8ª","Analógico ⬆ / ⬇ / ◄►"],
+        ["➕ Start","Músicas / 🎼 Praticar / Fechar pauta"],
+        ["➖ Select","Modo 3DS/N64 / 🎶 Ouvir"],
+        ["🔽 / ▶️ (no guia)","Base/Completa · Fechar menu"],
+        ["⬅️➡️ D-Pad ◄►","Instrumento (ou pág. pauta)"]
+      ]:[
+        ["🔵 A","LB"],
+        ["🟡 ▲ / ◄ / ► / ▼","Y / X / B / A (ou RB)"],
+        ["⬛ ✚▼ ♭ / ✚▲ ♯","Z / R ou D-Pad ⬇ / ⬆"],
+        ["🕹️ +2 / -2 / +8ª","Analógico ⬆ / ⬇ / ◄►"],
+        ["➕ Start","Músicas / 🎼 Praticar / Fechar pauta"],
+        ["➖ Select","Modo N64/3DS / 🎶 Ouvir"],
+        ["🔽 / ▶️ (no guia)","Base/Completa · Fechar menu"],
+        ["⬅️➡️ D-Pad ◄►","Instrumento (ou pág. pauta)"]
+      ];
+      var tb=mk("table","");tb.style.cssText="width:100%;font-size:14px;text-align:left";
+      tb.innerHTML="<tr><th style='color:var(--acc);padding-bottom:4px'>No Guia</th><th style='color:var(--acc);padding-bottom:4px'>No Controle</th></tr>"+
+        rows.map(function(r){return"<tr><td style='color:var(--ink);font-weight:700'>"+r[0]+"</td><td style='color:var(--mute)'>"+r[1]+"</td></tr>"}).join("");
+      bx.appendChild(tb);o.appendChild(bx);
     };
-    bar.appendChild(hp);bar.appendChild(mb);
-    secO.insertBefore(bar,$("oca-back"));
+    var bb=btn(OCA_BEND?"🎚️ Bend: ON":"🎚️ Bend: OFF",function(){
+      OCA_BEND=!OCA_BEND;
+      save("jv.ocabend",OCA_BEND);
+      bb.textContent=OCA_BEND?"🎚️ Bend: ON":"🎚️ Bend: OFF";
+      sfx(OCA_BEND?"sfx_on":"sfx_off");
+    });
+    bb.id="oca-bend";
+    bb.style.cssText="height:34px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;justify-content:center";
+    bar.appendChild(mb);bar.appendChild(mg);bar.appendChild(bb);bar.appendChild(hp) // mudar ordem dos botões da nova linha modo, músicas, bend e ?
+    secO.insertBefore(bar,$("oca-song"));
   }
 }
 
@@ -1542,13 +1717,13 @@ if($("oca-go")){
       }
       b.addEventListener("pointerdown",function(e){
         e.preventDefault();tDown=performance.now();wasOn=(OCA_SEMI===x[1]);
-        OCA_SEMI=x[1];syncMods();
+        OCA_SEMI=x[1];ocaBend();syncMods();
       });
       ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
         b.addEventListener(ev,function(){
           if(!tDown)return;
           var held=performance.now()-tDown>220;tDown=0;
-          if(held||wasOn){OCA_SEMI=0;syncMods()}
+          if(held||wasOn){OCA_SEMI=0;ocaBend();syncMods()}
         });
       });
       pad.appendChild(b);
@@ -1570,6 +1745,11 @@ if($("oca-go")){
   addEventListener("keydown",function(e){
     if(location.hash!=="#ocarina"||e.repeat)return;
     if(e.key==="Escape"){sfx("sair");Object.keys(OCA_ACT).forEach(ocaStop);location.hash="relaxar";return}
+    if(/^[1-7]$/.test(e.key)){
+      var it=OCA_INSTS[parseInt(e.key,10)-1];
+      if(it&&OCA_CUR!==it.id){OCA_CUR=it.id;save("jv.ocainst",OCA_CUR);ocaPreload(OCA_CUR);ocaBuild()}
+      return;
+    }
     var n=KMAP[e.key];if(!n)return;
     e.preventDefault();
     var b=document.querySelector('#n64-pad [data-n="'+n+'"]');if(b)b.classList.add("hit");
@@ -1595,27 +1775,43 @@ if($("oca-go")){
       if(gp){
         var B=gp.buttons,A=gp.axes||[],pr=function(k){return !!(B[k]&&B[k].pressed)};
         var ovM=document.querySelector(".ov");
-        var st=pr(9),slc=pr(8),du=pr(12),dd=pr(13),dl=pr(14),dr=pr(15),bA=pr(1),bB=pr(0);
-        if(st&&!GP_PREV.st){if(ovM)ovM.remove();else ocaGuide()}
-        GP_PREV.st=st;
+        var st=pr(9),slc=pr(8),du=pr(12),dd=pr(13),dl=pr(14),dr=pr(15),bDir=pr(1),bBai=pr(0);
         if(ovM&&ovM._ocaNav){
-          if(du&&!GP_PREV.du)ovM._ocaNav.move(-1);
-          if(dd&&!GP_PREV.dd)ovM._ocaNav.move(1);
-          if((dl&&!GP_PREV.dl)||(dr&&!GP_PREV.dr))ovM._ocaNav.toggle();
+          var cols=window.innerWidth>=640?2:1;
+          if(du&&!GP_PREV.du)ovM._ocaNav.move(-cols);
+          if(dd&&!GP_PREV.dd)ovM._ocaNav.move(cols);
+          if(dl&&!GP_PREV.dl)ovM._ocaNav.move(-1);
+          if(dr&&!GP_PREV.dr)ovM._ocaNav.move(1);
+          if(bBai&&!GP_PREV.bBai)ovM._ocaNav.toggle();
           if(slc&&!GP_PREV.slc)ovM._ocaNav.play();
-          GP_PREV.du=du;GP_PREV.dd=dd;GP_PREV.dl=dl;GP_PREV.dr=dr;GP_PREV.slc=slc;
+          if(st&&!GP_PREV.st)ovM._ocaNav.prac();
+          if(bDir&&!GP_PREV.bDir){GP_PREV["A"]=true;ovM.remove()}
+          GP_PREV.du=du;GP_PREV.dd=dd;GP_PREV.dl=dl;GP_PREV.dr=dr;GP_PREV.slc=slc;GP_PREV.st=st;GP_PREV.bDir=bDir;GP_PREV.bBai=bBai;
         }else{
-          if(slc&&!GP_PREV.slc)setOcaMode(!OCA_3DS);
+          if(st&&!GP_PREV.st){
+            if(ovM)ovM.remove();
+            else if(OCA_PRAC){OCA_PRAC=null;ocaPracRender()}
+            else ocaGuide();
+          }
+          GP_PREV.st=st;
+
+          if(slc&&!GP_PREV.slc){
+            if(OCA_PRAC)ocaDemo(OCA_PRAC.arr);
+            else setOcaMode(!OCA_3DS);
+          }
           GP_PREV.slc=slc;
           var dp=dl?-1:(dr?1:0);
           if(dp&&dp!==GP_DP){
-            var idx=OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR);
-            OCA_CUR=OCA_INSTS[(idx+dp+OCA_INSTS.length)%OCA_INSTS.length].id;
-            save("jv.ocainst",OCA_CUR);ocaPreload(OCA_CUR);ocaBuild();
+            if(OCA_PRAC)ocaPracPage(dp);
+            else{
+              var idx=OCA_INSTS.map(function(x){return x.id}).indexOf(OCA_CUR);
+              OCA_CUR=OCA_INSTS[(idx+dp+OCA_INSTS.length)%OCA_INSTS.length].id;
+              save("jv.ocainst",OCA_CUR);ocaPreload(OCA_CUR);ocaBuild();
+            }
           }
           GP_DP=dp;
         }
-        if((!ovM||ovM._ocaNav)&&!OCA_DEMO_TM.length){
+        if(!ovM&&!OCA_DEMO_TM.length){
           var sZ=(pr(6)||dd)?-1:0;
           var sR=(pr(7)||du||(!OCA_3DS&&pr(5)))?1:0;
           var sU=((A[1]||0)<-0.55)?2:0;
@@ -1624,7 +1820,7 @@ if($("oca-go")){
           var mod=sO+sZ+sR+sU+sD;
 
           if(mod!==GP_MOD){
-            GP_MOD=mod;OCA_SEMI=mod;
+            GP_MOD=mod;OCA_SEMI=mod;ocaBend();
             if(pad)pad.querySelectorAll(".n64-mod").forEach(function(q){
               q.classList.toggle("on",(!!sZ&&q.classList.contains("z"))||(!!sR&&q.classList.contains("r"))||(!!sU&&q.classList.contains("st-up"))||(!!sD&&q.classList.contains("st-dn"))||(!!sO&&q.classList.contains("oct")));
             });
