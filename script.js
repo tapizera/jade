@@ -526,14 +526,10 @@ function sec(t){var d=mk("div","sec");d.appendChild(mk("h2","",t));return d}
 
 
 function buildSettings(){
-
   var S=$("set");S.textContent="";S.className=COMPACT?"compact":"";
   var a=sec("Você");
   a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()}),btn(COMPACT?"✅ Compacto (PC)":"⬜ Compacto (PC)",function(){COMPACT=!COMPACT;save("jv.compact",COMPACT);buildSettings()})]));
-
   S.appendChild(a);
-
-
 
   var isSaf=root.getAttribute("data-theme")==="safira";
   var curBG=isSaf?BG_S:BG_J;
@@ -1442,31 +1438,21 @@ function ocaPracPage(d){
 function ocaPracRender(){
   var sec=$("v-ocarina");if(!sec)return;
   var st=$("oca-staff");
-  if(!OCA_PRAC){if(st)st.hidden=true;return}
+  if(!OCA_PRAC){if(st)st.hidden=true;if($("oca-prac-bar"))$("oca-prac-bar").hidden=true;return}
   if(!st){
     st=mk("div","");st.id="oca-staff";
     sec.insertBefore(st,$("oca-song"));
   }
   st.hidden=false;st.textContent="";
   st.classList.toggle("win",!!OCA_PRAC.win);
+  
   var totP=OCA_PRAC.pages.length,p=OCA_PRAC.page;
   var top=mk("div","oh-top");
-  top.appendChild(mk("span","",OCA_PRAC.nm+(totP>1&&!OCA_PRAC.win?" · "+(p+1)+"/"+totP:"")));
-  var rBtns=mk("div","");rBtns.style.cssText="display:flex;gap:4px";
-  rBtns.appendChild(btn("👁️",function(){ocaSheet(OCA_PRAC.nm,OCA_PRAC.arr)}));
-  if(totP>1&&!OCA_PRAC.win){
-    rBtns.appendChild(btn("‹",function(){ocaPracPage(-1)}));
-    rBtns.appendChild(btn("›",function(){ocaPracPage(1)}));
-  }
-  var pBtn=btn(OCA_DEMO_TM.length?"⏹":(OCA_PRAC.win?"↺":"▶"),function(){
-    if(OCA_DEMO_TM.length){ocaDemoStop();return}
-    if(OCA_PRAC.win){OCA_PRAC.win=false;OCA_PRAC.idx=0;OCA_PRAC.page=0;ocaPracRender()}
-    else ocaDemo(OCA_PRAC.arr);
-  });
-  pBtn.id="oca-prac-play";
-  rBtns.appendChild(pBtn);
-  rBtns.appendChild(btn("✕",function(){ocaDemoStop();OCA_PRAC=null;ocaPracRender()}));
-  top.appendChild(rBtns);st.appendChild(top);
+  var title=mk("span","oh-title",OCA_PRAC.nm+(totP>1&&!OCA_PRAC.win?" · "+(p+1)+"/"+totP:""));
+  var xBtn=btn("✕",function(){ocaDemoStop();OCA_PRAC=null;ocaPracRender()});
+  xBtn.className+=" oh-close";
+  top.appendChild(title);top.appendChild(xBtn);
+  st.appendChild(top);
   if(OCA_PRAC.win){
     st.appendChild(mk("div","oh-win","✨ Concluído! ✨"));
     return;
@@ -1481,7 +1467,25 @@ function ocaPracRender(){
     tr.appendChild(col);
   });
   st.appendChild(tr);
+  if(totP>1){
+    var pgRow=mk("div","oh-pg-row");
+    pgRow.appendChild(btn("‹",function(){ocaPracPage(-1)}));
+    pgRow.appendChild(btn("›",function(){ocaPracPage(1)}));
+    st.appendChild(pgRow);
+  }
+  var bar=$("oca-prac-bar");
+  if(!bar){bar=mk("div","rw ctr");bar.id="oca-prac-bar";sec.insertBefore(bar,$("oca-back"))}
+  bar.textContent="";bar.hidden=false;
+  bar.appendChild(btn("👁️ Ver pauta",function(){ocaSheet(OCA_PRAC.nm,OCA_PRAC.arr)}));
+  var pBtn=btn(OCA_DEMO_TM.length?"⏹ Parar":(OCA_PRAC.win?"↺ Repetir":"▶ Ouvir"),function(){
+    if(OCA_DEMO_TM.length){ocaDemoStop();return}
+    if(OCA_PRAC.win){OCA_PRAC.win=false;OCA_PRAC.idx=0;OCA_PRAC.page=0;ocaPracRender()}
+    else ocaDemo(OCA_PRAC.arr);
+  });
+  pBtn.id="oca-prac-play";
+  bar.appendChild(pBtn);
 }
+  
 function ocaPracStart(nm,arr){
   var parsed=ocaParsePages(arr);
   if(!parsed.steps.length)return;
@@ -1489,6 +1493,7 @@ function ocaPracStart(nm,arr){
   ocaPracRender();
 }
 function ocaPracHit(){
+  OCA_PRAC.idx++;
   if(OCA_PRAC.idx>=OCA_PRAC.steps.length){
     OCA_PRAC.win=true;
     sfx("roleta_win");
@@ -1554,7 +1559,7 @@ function ocaGuide(){
     bView.title=OCA_CARDS?"Ver em Lista":"Ver em Cartas";
     ls.classList.toggle("mode-cards",OCA_CARDS);
     bPrev.style.display=bNext.style.display=OCA_CARDS?"grid":"none";
-    cnt.style.display=OCA_CARDS?"block":"none";
+    navRow.style.display=OCA_CARDS?"flex":"none";
     paintSel();
   });
   bView.title=OCA_CARDS?"Ver em Lista":"Ver em Cartas";
@@ -1700,9 +1705,16 @@ function ocaGuide(){
     play:function(){rows[OCA_SEL].play()},
     prac:function(){rows[OCA_SEL].prac()}
   };
-  var cnt=mk("div","", (OCA_SEL+1)+"/"+OCA_SONGS.length);
-  cnt.style.cssText="text-align:center;font-size:15px;font-weight:800;color:var(--acc2);letter-spacing:1px;margin-top:4px;display:"+(OCA_CARDS?"block":"none");
-  bx.appendChild(ls);bx.appendChild(cnt);o.appendChild(bx);
+  var navRow=mk("div","oca-cnt-row");
+  var bPrevM=mk("button","pill oca-mnav","‹"),bNextM=mk("button","pill oca-mnav","›");
+  bPrevM.type=bNextM.type="button";
+  bPrevM.onclick=function(){o._ocaNav.move(-1)};
+  bNextM.onclick=function(){o._ocaNav.move(1)};
+  var cnt=mk("div","",(OCA_SEL+1)+"/"+OCA_SONGS.length);
+  cnt.style.cssText="text-align:center;font-size:15px;font-weight:800;color:var(--acc2);letter-spacing:1px";
+  navRow.style.display=OCA_CARDS?"flex":"none";
+  navRow.appendChild(bPrevM);navRow.appendChild(cnt);navRow.appendChild(bNextM);
+  bx.appendChild(ls);bx.appendChild(navRow);o.appendChild(bx);
 }
 
 function ocaStepInst(d){
@@ -1782,7 +1794,7 @@ function ocaBuild(){
       ];
       var tb=mk("table","");tb.style.cssText="width:100%;font-size:14px;text-align:left";
       tb.innerHTML="<tr><th style='color:var(--acc);padding-bottom:4px'>No Guia</th><th style='color:var(--acc);padding-bottom:4px'>No Controle</th></tr>"+
-        rows.map(function(r){return"<tr><td style='color:var(--ink);font-weight:700'>"+r[0]+"</td><td style='color:var(--mute)'>"+r[1]+"</td></tr>"}).join("");
+      rows.map(function(r){return"<tr><td style='color:var(--ink);font-weight:700'>"+r[0]+"</td><td style='color:var(--mute)'>"+r[1]+"</td></tr>"}).join("");
       bx.appendChild(tb);o.appendChild(bx);
     };
     var bb=btn(OCA_BEND?"🎚️ Bend: ON":"🎚️ Bend: OFF",function(){
