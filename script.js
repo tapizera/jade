@@ -1159,7 +1159,7 @@ var OCA_SONGS=[
 
   ],nm:"🐎 Epona's Song"},
 
-{seq:"F,A,B,F,A,B",full:[
+  {seq:"F,A,B,F,A,B",full:[
     "F","A","B:1.8",
     "F","A","B:1.8","|",
     "F","A","B","O:D2","B:1.8","|",
