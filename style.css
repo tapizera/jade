@@ -1308,9 +1308,9 @@ body:has(.oca-focus) #v-ocarina > * {
   /* Modal Cartas: menor na largura e altura + setas do lado do 1/12 */
   .oca-hd .pill:has(+ .oca-title), .oca-title + .pill{display:none!important}
   .oca-mnav{display:grid!important;place-items:center;width:32px;height:32px;padding:0;font-size:19px}
-  .oca-list.mode-cards{--cw:min(78vw,292px)!important;--ch:min(285px,44vh)!important;height:calc(var(--ch) + 16px)!important}
-  .oca-list.mode-cards .oca-item{padding:10px 6px 12px!important}
-  .oca-list.mode-cards .oca-notes{gap:3px!important}
+  .oca-list.mode-cards{--cw:min(72vw,268px)!important;--ch:min(285px,44vh)!important;height:calc(var(--ch) + 16px)!important}
+  .oca-list.mode-cards .oca-item{padding:10px 4px 12px!important}
+  .oca-list.mode-cards .oca-notes{gap:2px!important}
   .oca-list.mode-cards .oca-n{min-width:25px!important;height:25px!important;padding:0 4px!important;font-size:11.5px!important}
   
   /* Pauta Praticar: título centralizado, < > no canto inferior direito e notas cabendo dentro */
