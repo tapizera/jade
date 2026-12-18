@@ -1283,10 +1283,11 @@ body:has(.oca-focus) #v-ocarina > * {
 .oca-hd{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;margin-bottom:8px;padding:0 44px;box-sizing:border-box}
 .oca-act{height:36px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;white-space:nowrap}
 .oca-title{margin:0;font-size:20px;line-height:1.1;text-align:center;white-space:nowrap}
-.ov:has(.oca-list:not(.mode-cards)) .rbox{width:min(640px,96vw);padding:12px 10px;overflow-x:hidden}
+.ov:has(.oca-list:not(.mode-cards)) .rbox{width:min(640px,94vw)!important;max-width:94vw!important;padding:12px 10px!important;overflow-x:hidden!important}
 
 @media (max-width:699px){
-  .oca-hd{flex-wrap:wrap;gap:6px;padding:0 38px}
-  .oca-title{order:-1;flex-basis:100%;font-size:18px;margin-bottom:2px}
-  .oca-act{height:32px;padding:0 10px;font-size:13px}
+  .ov:has(.oca-list.mode-cards) .rbox{width:94vw!important;max-width:94vw!important}
+  .oca-hd{flex-wrap:wrap!important;gap:6px!important;padding:0 38px!important}
+  .oca-title{order:-1!important;flex-basis:100%!important;font-size:18px!important;margin-bottom:2px!important}
+  .oca-act{height:32px!important;padding:0 10px!important;font-size:13px!important}
 }
