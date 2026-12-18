@@ -1291,3 +1291,43 @@ body:has(.oca-focus) #v-ocarina > * {
   .oca-title{order:-1!important;flex-basis:100%!important;font-size:18px!important;margin-bottom:2px!important}
   .oca-act{height:32px!important;padding:0 10px!important;font-size:13px!important}
 }
+
+.oca-cnt-row{align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.oca-mnav{display:none!important}
+#oca-prac-bar{margin:4px auto 10px!important;gap:8px!important}
+#oca-prac-bar .pill{height:34px;padding:0 14px;font-size:14px;display:inline-flex;align-items:center}
+
+@media (max-width:699px){
+  /* Modal Lista: largura justa pro Bolero sem quebrar e altura sem cobrir header/nav */
+  .ov:has(.oca-list:not(.mode-cards)){padding:76px 10px calc(var(--nav-h,46px) + 22px)!important}
+  .ov:has(.oca-list:not(.mode-cards)) .rbox{width:min(326px,90vw)!important;max-height:100%!important;padding:10px 8px!important;display:flex!important;flex-direction:column!important}
+  .ov:has(.oca-list:not(.mode-cards)) .oca-list{max-height:none!important;flex:1!important}
+  .ov:has(.oca-list:not(.mode-cards)) .oca-item{padding:8px 6px!important}
+  .ov:has(.oca-list:not(.mode-cards)) .oca-n{min-width:24px!important;height:24px!important;font-size:11px!important}
+
+  /* Modal Cartas: menor na largura e altura + setas do lado do 1/12 */
+  .oca-hd .pill:has(+ .oca-title), .oca-title + .pill{display:none!important}
+  .oca-mnav{display:grid!important;place-items:center;width:32px;height:32px;padding:0;font-size:19px}
+  .oca-list.mode-cards{--cw:min(68vw,255px)!important;--ch:min(285px,44vh)!important;height:calc(var(--ch) + 16px)!important}
+  .oca-list.mode-cards .oca-item{padding:10px 8px 12px!important}
+  .oca-list.mode-cards .oca-n{min-width:27px!important;height:27px!important;font-size:12px!important}
+
+  /* Pauta Praticar: título centralizado, < > no canto inferior direito e notas cabendo dentro */
+  #oca-staff{width:min(340px,92vw)!important;padding:8px 8px 6px!important;margin:0 auto 88px!important}
+  .oh-top{position:relative!important;justify-content:center!important;padding:0 28px!important;margin-bottom:4px!important}
+  .oh-title{text-align:center!important;font-size:13px!important;overflow:hidden;text-overflow:ellipsis}
+  .oh-close{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important}
+  .oh-track{gap:3px!important;padding:6px 4px 4px!important;justify-content:space-between!important}
+  .oh-col{flex:1 1 0!important;min-width:0!important;min-height:68px!important;padding:3px 1px!important}
+  .oh-btn{width:24px!important;height:20px!important;font-size:10.5px!important}
+  .oh-btn.sh{width:26px!important;height:16px!important}
+  .oh-dpad{font-size:10px!important}
+  .oh-pg-row{display:flex!important;justify-content:flex-end!important;gap:4px!important;margin-top:4px!important}
+  .oh-pg-row .pill{padding:1px 9px!important;font-size:14px!important;line-height:1.2!important}
+
+  /* Modo View (olho) centralizado e alinhado */
+  .oca-focus{display:grid!important;place-items:center!important;padding:74px 12px calc(var(--nav-h,46px) + 20px)!important}
+  .oca-focus .oca-item{width:min(330px,90vw)!important;max-height:100%!important;margin:0 auto!important;padding:12px 10px!important}
+  .oca-focus .oca-card-hd b{padding:0 34px!important;font-size:14.5px!important;white-space:normal!important;text-align:center!important}
+  .oca-focus .oca-n{min-width:26px!important;height:26px!important;font-size:12px!important}
+}
