@@ -1380,11 +1380,11 @@ body:has(.oca-focus) #v-ocarina > * {
 
   /* 2. PAUTA PRATICAR: maior altura pra baixo e botões internos maiores */
   #oca-staff{margin:0 auto 108px!important;padding:10px 10px 12px!important}
-  .oh-act-row{margin-top:10px!important}
-  .oh-act-l{gap:8px!important}
-  .oh-act-row .pill{height:38px!important;padding:0 13px!important;font-size:15px!important}
-  .oh-pg-row{gap:6px!important}
-  .oh-pg-row .pill{padding:0 12px!important;font-size:18px!important}
+  .oh-act-row{margin-top:10px!important;gap:4px!important}
+  .oh-act-l{gap:5px!important}
+  .oh-act-row .pill{height:34px!important;padding:0 9px!important;font-size:13px!important;white-space:nowrap!important}
+  .oh-pg-row{gap:4px!important}
+  .oh-pg-row .pill{padding:0 10px!important;font-size:16px!important}
 
   /* 3. INSTRUMENTOS, MODO, MÚSICAS, BEND E INFO MAIORES */
   #oca-insts .pill{height:44px!important;font-size:16px!important}
