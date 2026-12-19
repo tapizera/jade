@@ -1410,8 +1410,8 @@ function ocaParsePages(arr){
     var semi=(mod.indexOf("O")>-1?12:0)+(mod.indexOf("U")>-1?2:0)+(mod.indexOf("R")>-1?1:0)+(mod.indexOf("G")>-1?-2:0)+(mod.indexOf("Z")>-1?-1:0);
     var lastStep=steps[steps.length-1];
     if(lastStep&&lastStep.k===k&&lastStep.mod===mod&&cur.length){
-      lastStep.total++;
-      steps.push({k:k,mod:mod,semi:semi,page:lastStep.page,group:lastStep});
+      lastStep.group.total++;
+      steps.push({k:k,mod:mod,semi:semi,page:lastStep.page,group:lastStep.group});
       return;
     }
     if(cur.length>=maxPerPage)pushPage();
@@ -1488,7 +1488,8 @@ function ocaPracRender(){
     }
     if(it.total>1){
       var rem=Math.max(1,it.total-it.done);
-      sp.appendChild(mk("sub","oca-rep",isDone?(it.total+"x"):(rem+"x")));
+      var lbl=isDone?(it.total+"x"):((isCur&&it.done>0)?(it.done+"/"+it.total):(rem+"x"));
+      sp.appendChild(mk("sub","oca-rep",lbl));
     }
     tr.appendChild(sp);
   });
