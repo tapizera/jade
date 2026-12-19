@@ -698,8 +698,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
   .v-foco #bnav, .v-relaxar #bnav { display: none !important; }
   #fback, #cback, #v-relaxar #exit { display: inline-flex !important; }
-
-  #v-relaxar { position: fixed !important; left: 0 !important; right: 0 !important; bottom: 24px !important; top: auto !important; }
+  #v-relaxar { position: fixed !important; left: 0 !important; right: 0 !important; bottom: 18px !important; top: auto !important; }
   #v-relaxar > div:first-child, #v-relaxar .rw { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; width: min(300px, 86vw) !important; }
   #v-relaxar .snd { width: 100% !important; justify-content: center !important; }
 }
@@ -1353,17 +1352,25 @@ body:has(.oca-focus) #v-ocarina > * {
   .oca-list.mode-cards{--cw:min(62vw,228px)!important;--ch:min(340px,50vh)!important;height:calc(var(--ch) + 16px)!important}
   .oca-hd{padding:0 36px!important}
   .oca-title{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important;margin:0!important}
-  .oca-act{font-size:12px!important;padding:0 9px!important}
+  .oca-act{height:40px!important;font-size:14.5px!important;padding:0 14px!important}
+  .oca-mnav{width:40px!important;height:40px!important;font-size:22px!important}
 
-  /* 2. PAUTA PRATICAR: mude o 98px pra subir/descer a pauta sem colar no ♭Z / #R */
-  #oca-staff{margin:0 auto 98px!important}
+  /* 2. PAUTA PRATICAR: maior altura pra baixo e botões internos maiores */
+  #oca-staff{margin:0 auto 108px!important;padding:10px 10px 12px!important}
+  .oh-act-row{margin-top:10px!important}
+  .oh-act-l{gap:8px!important}
+  .oh-act-row .pill{height:38px!important;padding:0 13px!important;font-size:15px!important}
+  .oh-pg-row{gap:6px!important}
+  .oh-pg-row .pill{padding:0 12px!important;font-size:18px!important}
 
-  /* 3. TOQUE LIVRE: mude o 22px pra aproximar ou afastar dos botões e do controle */
-  #v-ocarina .rw.ctr:has(#oca-mode){margin:0 auto 22px!important}
-  #v-ocarina.n64 .oca-song,#v-ocarina:not(.n64) .oca-song{margin:0 0 84px!important}
+  /* 3. INSTRUMENTOS, MODO, MÚSICAS, BEND E INFO MAIORES */
+  #oca-insts .pill{height:44px!important;font-size:16px!important}
+  #v-ocarina .rw.ctr:has(#oca-mode){margin:0 auto 20px!important;gap:10px!important}
+  #v-ocarina .rw.ctr:has(#oca-mode) .pill,#oca-sub-bar .pill{height:42px!important;padding:0 16px!important;font-size:15.5px!important}
 
-  /* 4. CENTRALIZAÇÃO DA TELA DA OCARINA: mude o 18px pra descer ou subir tudo do cabeçalho */
-  #v-ocarina{min-height:calc(100dvh - var(--nav-h,46px) - 86px)!important;justify-content:center!important;padding-top:18px!important;padding-bottom:calc(var(--nav-h,46px) + 18px)!important}
-  #oca-sub-bar{margin:12px auto 8px!important;gap:8px!important}
-  #oca-back{margin-top:4px!important;margin-bottom:4px!important}
+  /* 4. TOQUE LIVRE E DESCIDA DOS CONTROLES + VOLTAR */
+  #v-ocarina.n64 .oca-song,#v-ocarina:not(.n64) .oca-song{margin:0 0 88px!important;font-size:17px!important}
+  #v-ocarina{min-height:calc(100dvh - var(--nav-h,46px) - 86px)!important;justify-content:center!important;padding-top:22px!important;padding-bottom:calc(var(--nav-h,46px) + 18px)!important}
+  #oca-sub-bar{margin:16px auto 10px!important;gap:10px!important}
+  #oca-back{margin-top:6px!important;margin-bottom:4px!important}
 }
