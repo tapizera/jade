@@ -1546,6 +1546,7 @@ function ocaSheet(nm,arr){
 var OCA_CARDS=load("jv.ocacards",true)!==false;
 
 function ocaGuide(){
+  var old=document.querySelector(".ov:has(.oca-list)");if(old){old.remove();return}
   var o=ov(true),bx=mk("div","rbox"),xb=mk("button","hx","✕");
   o.style.pointerEvents="none";o.style.background="rgba(5,12,8,.55)";
   bx.style.pointerEvents="auto";
