@@ -1212,12 +1212,6 @@ var OCA_SONGS=[
     "U:D2:0.8","U:D2:0.8","U:D2:0.8","U:D2:0.8"
   ],nm:"🌲 Saria's Song"},
 
-  {seq:"A,F,D2,A,F,D2",full:[
-    "A:0.7","F:0.7","D2:3",
-    "A:0.7","F:0.7","D2:3","|",
-    "A:0.5","D2:0.5","O:F:0.5","O:R:F:0.5","O:A:2"
-  ],nm:"☀️ Sun's Song"},
-
   {seq:"A,D,F,A,D,F",full:[
     "A:2","D:4","F:2","A:2","D:4","F:2","|",
     "A","G:D2","U:A:2","U:F:2","|",
@@ -1233,21 +1227,32 @@ var OCA_SONGS=[
     "A","D","F:0.5","U:F:0.5","U:D:3"
   ],nm:"⛈️ Song of Storms"},
 
+  {seq:"A,F,D2,A,F,D2",full:[
+    "A:0.7","F:0.7","D2:3",
+    "A:0.7","F:0.7","D2:3","|",
+    "A:0.5","D2:0.5","O:F:0.5","O:R:F:0.5","O:A:2"
+  ],nm:"☀️ Sun's Song"},
+
   {seq:"D2,A,D2,A,B,D2",full:[
-    "D2:2","A","D2:7",
-    "A","B","D2:2.5"
+    "D2:2","A:4","D2","A","B","D2:4"
   ],nm:"☀️ Prelude of Light"},
 
   {seq:"D,D2,B,A,B,A",full:[
     "D:1.5","D2:1.5","B:2.7",
-    "A:1.5","B:1.5","A:2.5"
+    "A:1.5","B:1.5","A:2.7"
   ],nm:"🌿 Minuet of Forest"},
 
-  {seq:"F,D,F,D,A,F,A,F",full:["F","D","F","D","A","F","A","F:2.5"],nm:"🔥 Bolero of Fire"},
+  {seq:"F,D,F,D,A,F,A,F",full:[
+    "F","D","F","D","A","F","A","F:2.5"
+  ],nm:"🔥 Bolero of Fire"},
 
-  {seq:"D,F,A,A,B",full:["D:1.5","F:1.5","A:1.5","A:1.5","B:2.5"],nm:"💧 Serenade of Water"},
+  {seq:"D,F,A,A,B",full:[
+    "D:1.5","F:1.5","A:1.5","A:1.5","B:2.5"
+  ],nm:"💧 Serenade of Water"},
 
-  {seq:"B,A,A,D,B,A,F",full:["B:1.8","A:1.8","A","D","B","A","F:2.5"],nm:"👻 Nocturne of Shadow"},
+  {seq:"B,A,A,D,B,A,F",full:[
+    "B:1.8","A:1.8","A","D","B","A","F:2.5"
+  ],nm:"👻 Nocturne of Shadow"},
 
   {seq:"D,F,D,A,F,D",full:[
     "D:2","F:1.5","D:2.7",
@@ -1649,7 +1654,7 @@ function ocaGuide(){
     var row=mk("div","oca-item"),ns=mk("div","oca-notes"),step=0;
     var base=sg.seq.split(","),full=sg.full||base;
     var hasMore=sg.full&&sg.full.filter(function(x){return x!=="_"&&x!=="|"&&x[0]!=="#"}).length>base.length;
-    var modes=[{lb:"Base",arr:base}];
+    var modes=[{lb:"Base",arr:hasMore?base:full}];
     if(hasMore)modes.push({lb:"Completa",arr:full});
     if(sg.extra)(Array.isArray(sg.extra)?sg.extra:[sg.extra]).forEach(function(ex){modes.push({lb:ex.lb,arr:ex.arr})});
     var chd=mk("div","oca-card-hd");
