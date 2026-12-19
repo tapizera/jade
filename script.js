@@ -1114,18 +1114,47 @@ _ = 0.7s pausa */
 
 var OCA_SONGS=[
   {seq:"B,D2,A,B,D2,A",full:[
-    "B:4","D2:2","A:6",
+    "#PARTE 1",
+    "B:4","D2:2","A:4",
     "G:A","A","B:4","D2:2","A:6","|",
     "B:4","D2:2","O:A:4","|",
-    "O:U:F:2","D2:4","R:B","B","A:6"
+    "O:U:F:2","D2:4","R:B","B","A:6", 
+
+    "#PARTE 2", 
+    "B:4","D2:2","A:4",
+    "G:A","A","B:4","D2:2","A:6","|", 
+    "Z:G:D:4","D:2","A:4","G:A:2","D2:6","_","_","|",
+    
+    "#PARTE 3", 
+    "D2:4","G:D2","B","R:B","B","G:A:4","|",
+    "R:B:4","B","A","U:A","A","U:D:4","|",
+    "D2:4","G:D2","B","R:B","B","G:A:2","|",
+    "G:D2:2","O:G:A:6","_"
   ], 
-   extra:{lb:"Grave",arr:[
+   extra:[{lb:"Grave",arr:[
     "U:D:4","U:F:2","D:4","|",
     "G:D","D","U:D:4","U:F:2","D:5.4","|",
     "U:D:4","U:F:2","D2:4","|",
     "R:B:2","U:F:4","F","Z:F","D:5.4"
-  ]
-  },nm:"✨ Zelda's Lullaby"},
+  ]},
+  {lb:"Grave+",arr:[/*
+    "#PARTE 1",
+    "Z:F:4","G:A:2","D:4",
+    "G:D","D","Z:F:4","G:A:2","D:6","|",
+    "Z:F:4","G:A:2","D2:4","|",
+    "R:B:2","G:A:4","F","Z:F","D:6","|",
+
+    "#PARTE 2",
+    "Z:F:4","G:A:2","D:4",
+    "G:D","D","Z:F:4","G:A:2","D:6","|",
+    "Z:F:4","G:A:2","D2:4","R:B:2","G:A:6","_","_","|",
+
+    "#PARTE 3", */
+    "G:A:4","F","Z:F","F","Z:F","G:D:4","|",
+    "F:4","Z:F","D","Z:F","D","Z:G:F:4","|",
+    "G:A:4","F","Z:F","F","Z:F","G:D:2","|",
+    "F:2","R:B:6","_"
+  ]}],nm:"✨ Zelda's Lullaby"},
 
   {seq:"D2,B,A,D2,B,A",full:[
     "#PARTE 1",
@@ -1401,15 +1430,14 @@ function ocaParsePages(arr){
   var pages=[],cur=[],steps=[],idx=0,maxPerPage=window.innerWidth<700?6:8;
   function pushPage(){if(cur.length){pages.push(cur);cur=[]}}
   arr.forEach(function(raw){
-    if(!raw||raw[0]==="#"||raw[0]==="@")return;
+    if(!raw||raw[0]==="#"||raw[0]==="@"){pushPage();return}
     var p=raw.split(":");
     if(/^\d+(\.\d+)?$/.test(p[p.length-1]))p.pop();
     var mod=p.slice(0,-1).join(""),k=p[p.length-1];
-    if(k==="_")return;
-    if(k==="|"){pushPage();return}
+    if(k==="_"||k==="|"){pushPage();return}
     var semi=(mod.indexOf("O")>-1?12:0)+(mod.indexOf("U")>-1?2:0)+(mod.indexOf("R")>-1?1:0)+(mod.indexOf("G")>-1?-2:0)+(mod.indexOf("Z")>-1?-1:0);
     var lastStep=steps[steps.length-1];
-    if(lastStep&&lastStep.k===k&&lastStep.mod===mod&&cur.length){
+    if(lastStep&&lastStep.k===k&&lastStep.mod===mod&&cur.length&&lastStep.page===pages.length&&lastStep.group===cur[cur.length-1]){
       lastStep.group.total++;
       steps.push({k:k,mod:mod,semi:semi,page:lastStep.page,group:lastStep.group});
       return;
@@ -1422,6 +1450,7 @@ function ocaParsePages(arr){
   pushPage();
   return{pages:pages,steps:steps};
 }
+
 function ocaPracPage(d){
   if(!OCA_PRAC)return;
   var p=(OCA_PRAC.page+d+OCA_PRAC.pages.length)%OCA_PRAC.pages.length;
@@ -1628,7 +1657,7 @@ function ocaGuide(){
     var hasMore=sg.full&&sg.full.filter(function(x){return x!=="_"&&x!=="|"&&x[0]!=="#"}).length>base.length;
     var modes=[{lb:"Base",arr:base}];
     if(hasMore)modes.push({lb:"Completa",arr:full});
-    if(sg.extra)modes.push({lb:sg.extra.lb,arr:sg.extra.arr});
+    if(sg.extra)(Array.isArray(sg.extra)?sg.extra:[sg.extra]).forEach(function(ex){modes.push({lb:ex.lb,arr:ex.arr})});
     var chd=mk("div","oca-card-hd");
     chd.appendChild(mk("b","",sg.nm));
     var tag=modes.length>1?mk("span","oca-tag","Base"):null;
@@ -1687,6 +1716,7 @@ function ocaGuide(){
       tag.textContent=modes[step].lb;
       tag.classList.toggle("full",modes[step].lb==="Completa");
       tag.classList.toggle("grave",modes[step].lb==="Grave");
+      tag.classList.toggle("mais-grave",modes[step].lb==="Grave+");
       draw(modes[step]);
     }
     row.onclick=function(){

@@ -916,6 +916,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 .oca-tag{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.3px;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--mute);pointer-events:none}
 .oca-tag.full{background:color-mix(in srgb,var(--acc) 26%,transparent);color:var(--acc)}
 .oca-tag.grave{background:rgba(34, 115, 245, 0.403)!important;color:#bfdbfe!important;border-color:rgba(106, 175, 255, 0.6)!important}
+.oca-tag.mais-grave{background:rgba(155, 107, 255, 0.35)!important;color:#e9d5ff!important;border-color:rgba(192, 132, 252, 0.6)!important}
 .oca-n{position:relative}
 .oca-rep{position:absolute;bottom:-3px;right:-4px;background:#132e20;color:#fef08a;font-size:8.5px;font-weight:800;padding:1px 3.5px;border-radius:5px;line-height:1;border:1px solid rgba(250,204,21,.45)}
 .oca-sec{flex-basis:100%;font-size:10px;font-weight:800;letter-spacing:.8px;color:var(--mute);margin-top:6px;text-transform:uppercase;transition:color .15s}
