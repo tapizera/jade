@@ -1348,13 +1348,22 @@ body:has(.oca-focus) #v-ocarina > * {
 .oh-pg-row{display:flex;gap:4px;margin-top:0!important}
 
 @media (max-width:699px){
-  /* Centraliza o modal de Músicas na tela */
+  /* 1. MODAL MÚSICAS: mude 68px pra subir/descer tudo, e --cw / --ch pro tamanho da carta */
   .ov:has(.oca-list){padding:68px 10px calc(var(--nav-h,46px) + 18px)!important;align-items:center!important}
+  .oca-list.mode-cards{--cw:min(62vw,228px)!important;--ch:min(340px,50vh)!important;height:calc(var(--ch) + 16px)!important}
   .oca-hd{padding:0 36px!important}
   .oca-title{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important;margin:0!important}
   .oca-act{font-size:12px!important;padding:0 9px!important}
 
-  /* Centraliza o simulador e a pauta Praticar verticalmente no mobile */
+  /* 2. PAUTA PRATICAR: mude o 98px pra subir/descer a pauta sem colar no ♭Z / #R */
+  #oca-staff{margin:0 auto 98px!important}
+
+  /* 3. TOQUE LIVRE: distância igual acima e abaixo (mude o 48px se quiser maior/menor) */
+  #v-ocarina .rw.ctr:has(#oca-mode){margin:0 auto 48px!important}
+  #v-ocarina.n64 .oca-song,#v-ocarina:not(.n64) .oca-song{margin:0 0 112px!important}
+
+  /* 4. CENTRALIZAÇÃO DA TELA DA OCARINA */
   #v-ocarina{min-height:calc(100dvh - var(--nav-h,46px) - 86px)!important;justify-content:center!important;padding-bottom:calc(var(--nav-h,46px) + 18px)!important}
   #oca-sub-bar{margin:12px auto 8px!important;gap:8px!important}
   #oca-back{margin-top:4px!important;margin-bottom:4px!important}
+}
