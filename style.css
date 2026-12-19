@@ -1407,7 +1407,15 @@ body:has(.oca-focus) #v-ocarina > * {
   #v-relaxar .snd[data-k="fire"]::before{content:"🔥"}
 }
 
-.oca-tip{text-align:center!important;font-size:15px!important;font-weight:700;color:var(--mute);margin:-2px auto 10px!important;letter-spacing:.2px;opacity:.92}
+#oca-staff{transition:opacity .65s ease,transform .65s ease}
+#oca-staff.fade-out{opacity:0!important;transform:translateY(-8px)!important;pointer-events:none}
+.oca-tip{text-align:center!important;font-size:13.5px!important;font-weight:700;color:var(--mute);margin:12px auto -6px!important;padding:0 10px!important;line-height:1.45!important;letter-spacing:.2px;opacity:.92}
+.ov:has(.oca-list:not(.mode-cards)) .oca-list{margin-top:0!important}
+
+@media (min-width:700px){
+  .oca-tip{font-size:15px!important;margin:-2px auto 10px!important;padding:0!important;line-height:1.35!important}
+}
+
 /* posição altura de tudo da home do ocarina, mexe no margin-top */
 @media (min-width:700px){
   .v-ocarina main{height:100dvh!important;min-height:0!important;padding:18px 16px!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
