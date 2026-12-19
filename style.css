@@ -1413,7 +1413,10 @@ body:has(.oca-focus) #v-ocarina > * {
 .ov:has(.oca-list:not(.mode-cards)) .oca-list{margin-top:0!important}
 
 @media (min-width:700px){
-  .oca-tip{font-size:15px!important;margin:-2px auto 10px!important;padding:0!important;line-height:1.35!important}
+  .ov:has(.oca-list:not(.mode-cards)) .rbox{gap:4px!important}
+  .ov:has(.oca-list:not(.mode-cards)) .oca-hd{margin-bottom:0!important}
+  .ov:has(.oca-list:not(.mode-cards)) .oca-list{max-height:80vh!important;padding:3px!important;box-sizing:border-box!important}
+  .oca-tip{font-size:15px!important;margin:2px auto 4px!important;padding:0!important;line-height:1.35!important}
 }
 
 /* posição altura de tudo da home do ocarina, mexe no margin-top */
