@@ -1358,12 +1358,12 @@ body:has(.oca-focus) #v-ocarina > * {
   /* 2. PAUTA PRATICAR: mude o 98px pra subir/descer a pauta sem colar no ♭Z / #R */
   #oca-staff{margin:0 auto 98px!important}
 
-  /* 3. TOQUE LIVRE: distância igual acima e abaixo (mude o 48px se quiser maior/menor) */
-  #v-ocarina .rw.ctr:has(#oca-mode){margin:0 auto 48px!important}
-  #v-ocarina.n64 .oca-song,#v-ocarina:not(.n64) .oca-song{margin:0 0 112px!important}
+  /* 3. TOQUE LIVRE: mude o 22px pra aproximar ou afastar dos botões e do controle */
+  #v-ocarina .rw.ctr:has(#oca-mode){margin:0 auto 22px!important}
+  #v-ocarina.n64 .oca-song,#v-ocarina:not(.n64) .oca-song{margin:0 0 84px!important}
 
-  /* 4. CENTRALIZAÇÃO DA TELA DA OCARINA */
-  #v-ocarina{min-height:calc(100dvh - var(--nav-h,46px) - 86px)!important;justify-content:center!important;padding-bottom:calc(var(--nav-h,46px) + 18px)!important}
+  /* 4. CENTRALIZAÇÃO DA TELA DA OCARINA: mude o 18px pra descer ou subir tudo do cabeçalho */
+  #v-ocarina{min-height:calc(100dvh - var(--nav-h,46px) - 86px)!important;justify-content:center!important;padding-top:18px!important;padding-bottom:calc(var(--nav-h,46px) + 18px)!important}
   #oca-sub-bar{margin:12px auto 8px!important;gap:8px!important}
   #oca-back{margin-top:4px!important;margin-bottom:4px!important}
 }
