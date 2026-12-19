@@ -1374,4 +1374,7 @@ body:has(.oca-focus) #v-ocarina > * {
   #v-ocarina{min-height:calc(100dvh - var(--nav-h,46px) - 86px)!important;justify-content:center!important;padding-top:22px!important;padding-bottom:calc(var(--nav-h,46px) + 18px)!important}
   #oca-sub-bar{margin:16px auto 10px!important;gap:10px!important}
   #oca-back{margin-top:6px!important;margin-bottom:4px!important}
+
+  /* 5. RELAXAR: força o bloco inteiro a encostar na base da tela */
+  #v-relaxar{position:fixed!important;inset:auto 0 18px 0!important;transform:none!important;min-height:0!important;height:auto!important;align-content:end!important}
 }
