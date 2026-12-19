@@ -1646,7 +1646,7 @@ function ocaGuide(){
   xb.style.cssText="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center";
   hd.appendChild(bView);hd.appendChild(bDemo);hd.appendChild(bPrev);hd.appendChild(h2);hd.appendChild(bNext);hd.appendChild(bPrac);hd.appendChild(xb);
 
-  var tip=mk("div","oca-tip","❖ D-Pad: ◂▸ navega | ▴▾ versão da música | ➖ visualização");
+  var tip=mk("div","oca-tip","❖ D-Pad: ◂▸ navega | ▴▾ versão | ➖ visualização");
   bx.appendChild(hd);bx.appendChild(tip);
 
   var ls=mk("div","oca-list"+(OCA_CARDS?" mode-cards":"")),rows=[];
