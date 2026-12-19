@@ -880,7 +880,7 @@ function hSet(h,k,v){
   hSave();hRender();
 }
 
-function ov(fora){var o=mk("div","ov");if(fora)o.onclick=function(e){if(!e.target.closest(".rbox,.oca-item")){e.stopPropagation();o.remove()}};document.body.appendChild(o);return o}
+function ov(fora){var o=mk("div","ov");if(fora)o.onclick=function(e){if(e.target===o||e.target.classList.contains("rbox")){e.stopPropagation();o.remove()}};document.body.appendChild(o);return o}
 addEventListener("keydown",function(e){if(e.key!=="Escape")return;var o=document.querySelectorAll(".ov");if(o.length)o[o.length-1].remove()});
 
 function hRow(h,mon,tk){
