@@ -1731,11 +1731,13 @@ function ocaGuide(){
       OCA_SEL=(OCA_SEL+d+rows.length)%rows.length;
       paintSel();
     },
+    hasParts:function(){return rows[OCA_SEL].el.querySelectorAll(".oca-sec").length>0},
     scroll:function(d){
       var secs=rows[OCA_SEL].el.querySelectorAll(".oca-sec");
       if(secs.length){
         var nx=(partIdx<0)?(d>0?0:secs.length-1):partIdx+d;
         if(nx>=0&&nx<secs.length){partIdx=nx;paintSel();return}
+        if(d>0){partIdx=-1;rows[OCA_SEL].toggle();paintSel();return}
       }
       rows[OCA_SEL].el.scrollBy({top:d*110,behavior:"smooth"});
     },
@@ -1927,7 +1929,8 @@ if($("oca-go")){
         if(ovM&&ovM._ocaNav){
           var isMob=window.innerWidth<700;
           if(!isMob||OCA_CARDS){
-            if((du&&!GP_PREV.du)||(dd&&!GP_PREV.dd))ovM._ocaNav.toggle();
+            if(OCA_CARDS&&dd&&!GP_PREV.dd&&ovM._ocaNav.hasParts())ovM._ocaNav.scroll(1);
+            else if((du&&!GP_PREV.du)||(dd&&!GP_PREV.dd))ovM._ocaNav.toggle();
             if(dl&&!GP_PREV.dl)ovM._ocaNav.move(-1);
             if(dr&&!GP_PREV.dr)ovM._ocaNav.move(1);
           }else{
