@@ -1290,7 +1290,6 @@ function ocaPlay(n){
   var s=OCA_CTX.createBufferSource(),g=OCA_CTX.createGain();
   s.buffer=buf;
 
-
   var obj=OCA_INSTS.filter(function(x){return x.id===OCA_CUR})[0];
   if(obj&&obj.hold){s.loop=true;s.loopStart=buf.duration*0.25;s.loopEnd=buf.duration*0.75}
 
@@ -1564,9 +1563,8 @@ function ocaGuide(){
   });
   bView.title=OCA_CARDS?"Ver em Lista":"Ver em Cartas";
   bView.style.cssText="position:absolute;left:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;font-size:17px;display:grid;place-items:center";
-  var isMob=window.innerWidth<700;
-  var bDemo=btn(isMob?"🎶 Ouvir":"🎶 Ouvir (L3)",function(){if(rows[OCA_SEL])rows[OCA_SEL].play()});
-  var bPrac=btn(isMob?"🎼 Praticar":"🎼 Praticar (R3)",function(){if(rows[OCA_SEL])rows[OCA_SEL].prac()});
+  var bDemo=btn("🎶 Ouvir (L3)",function(){if(rows[OCA_SEL])rows[OCA_SEL].play()});
+  var bPrac=btn("🎼 Praticar (R3)",function(){if(rows[OCA_SEL])rows[OCA_SEL].prac()});
   bDemo.className+=" oca-act";bPrac.className+=" oca-act";
   var h2=mk("h2","","📜 Músicas");
   h2.className="oca-title";
@@ -1882,14 +1880,29 @@ if($("oca-go")){
         var B=gp.buttons,A=gp.axes||[],pr=function(k){return !!(B[k]&&B[k].pressed)};
         var ovM=document.querySelector(".ov");
         var st=pr(9),slc=pr(8),du=pr(12),dd=pr(13),dl=pr(14),dr=pr(15),bDir=pr(1),bBai=pr(0);
+        
         if(ovM&&ovM._ocaNav){
+          var isMob=window.innerWidth<700;
           var cols=(!OCA_CARDS&&window.innerWidth>=640)?2:1;
-          if(du&&!GP_PREV.du){if(OCA_CARDS)ovM._ocaNav.scroll(-1);else ovM._ocaNav.move(-cols)}
-          if(dd&&!GP_PREV.dd){if(OCA_CARDS)ovM._ocaNav.scroll(1);else ovM._ocaNav.move(cols)}
-          if(dl&&!GP_PREV.dl)ovM._ocaNav.move(-1);
-          if(dr&&!GP_PREV.dr)ovM._ocaNav.move(1);
+          if(isMob){
+           if(OCA_CARDS){
+              if((du&&!GP_PREV.du)||(dd&&!GP_PREV.dd))ovM._ocaNav.toggle();
+              if(dl&&!GP_PREV.dl)ovM._ocaNav.move(-1);
+              if(dr&&!GP_PREV.dr)ovM._ocaNav.move(1);
+            }else{
+              if(du&&!GP_PREV.du)ovM._ocaNav.move(-1);
+              if(dd&&!GP_PREV.dd)ovM._ocaNav.move(1);
+              if((dl&&!GP_PREV.dl)||(dr&&!GP_PREV.dr))ovM._ocaNav.toggle();
+            }
+            if(slc&&!GP_PREV.slc){var vb=ovM.querySelector(".oca-hd button");if(vb)vb.click()}
+          }else{
+            if(du&&!GP_PREV.du){if(OCA_CARDS)ovM._ocaNav.scroll(-1);else ovM._ocaNav.move(-cols)}
+            if(dd&&!GP_PREV.dd){if(OCA_CARDS)ovM._ocaNav.scroll(1);else ovM._ocaNav.move(cols)}
+            if(dl&&!GP_PREV.dl)ovM._ocaNav.move(-1);
+            if(dr&&!GP_PREV.dr)ovM._ocaNav.move(1);
+            if(slc&&!GP_PREV.slc)ovM._ocaNav.toggle();
+          }
           var l3=pr(10),r3=pr(11);
-          if(slc&&!GP_PREV.slc)ovM._ocaNav.toggle();
           if(l3&&!GP_PREV.l3)ovM._ocaNav.play();
           if(r3&&!GP_PREV.r3)ovM._ocaNav.prac();
           if(st&&!GP_PREV.st)ovM.remove();
