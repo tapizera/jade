@@ -1298,13 +1298,13 @@ body:has(.oca-focus) #v-ocarina > * {
 #oca-prac-bar .pill{height:34px;padding:0 14px;font-size:14px;display:inline-flex;align-items:center}
 
 @media (max-width:699px){
-  /* Modal Lista: largura justa até as 8 notas do Bolero sem colar nas bordas */
+  /* Modal Lista: largura confortável + bolinhas maiores */
   .ov:has(.oca-list:not(.mode-cards)){padding:76px 10px calc(var(--nav-h,46px) + 22px)!important}
-  .ov:has(.oca-list:not(.mode-cards)) .rbox{width:min(276px,84vw)!important;max-height:100%!important;padding:10px 8px!important;display:flex!important;flex-direction:column!important}
+  .ov:has(.oca-list:not(.mode-cards)) .rbox{width:min(330px,92vw)!important;max-height:100%!important;padding:10px 10px!important;display:flex!important;flex-direction:column!important}
   .ov:has(.oca-list:not(.mode-cards)) .oca-list{max-height:none!important;flex:1!important}
-  .ov:has(.oca-list:not(.mode-cards)) .oca-item{padding:8px 8px!important}
-  .ov:has(.oca-list:not(.mode-cards)) .oca-notes{gap:4px!important}
-  .ov:has(.oca-list:not(.mode-cards)) .oca-n{min-width:24px!important;height:24px!important;font-size:11px!important}
+  .ov:has(.oca-list:not(.mode-cards)) .oca-item{padding:9px 8px!important}
+  .ov:has(.oca-list:not(.mode-cards)) .oca-notes{gap:6px!important}
+  .ov:has(.oca-list:not(.mode-cards)) .oca-n{min-width:28px!important;height:28px!important;padding:0 5px!important;font-size:13px!important}
 
   /* Modal Cartas: largura justa pra 6 notas por linha + bolinhas grandes */
   .oca-hd .pill:has(+ .oca-title), .oca-title + .pill{display:none!important}
