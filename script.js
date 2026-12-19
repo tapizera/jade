@@ -880,7 +880,7 @@ function hSet(h,k,v){
   hSave();hRender();
 }
 
-function ov(fora){var o=mk("div","ov");if(fora)o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o);return o}
+function ov(fora){var o=mk("div","ov");if(fora)o.onclick=function(e){if(!e.target.closest(".rbox,.oca-item")){e.stopPropagation();o.remove()}};document.body.appendChild(o);return o}
 addEventListener("keydown",function(e){if(e.key!=="Escape")return;var o=document.querySelectorAll(".ov");if(o.length)o[o.length-1].remove()});
 
 function hRow(h,mon,tk){
@@ -1548,8 +1548,7 @@ var OCA_CARDS=load("jv.ocacards",true)!==false;
 function ocaGuide(){
   var old=document.querySelector(".ov:has(.oca-list)");if(old){old.remove();return}
   var o=ov(true),bx=mk("div","rbox"),xb=mk("button","hx","✕");
-  o.style.pointerEvents="none";o.style.background="rgba(5,12,8,.55)";
-  bx.style.pointerEvents="auto";
+  o.style.background="rgba(5,12,8,.55)";
 
   xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
   var hd=mk("div","oca-hd");
