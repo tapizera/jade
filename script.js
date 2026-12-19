@@ -1234,7 +1234,7 @@ var OCA_SONGS=[
   ],nm:"☀️ Sun's Song"},
 
   {seq:"D2,A,D2,A,B,D2",full:[
-    "D2:2","A:4","D2","A","B","D2:4"
+    "D2","A:3","D2","A","B","D2:3"
   ],nm:"☀️ Prelude of Light"},
 
   {seq:"D,D2,B,A,B,A",full:[
