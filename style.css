@@ -1333,3 +1333,29 @@ body:has(.oca-focus) #v-ocarina > * {
   .oca-focus .oca-card-hd b{padding:0 34px!important;font-size:14.5px!important;white-space:normal!important;text-align:center!important}
   .oca-focus .oca-n{min-width:26px!important;height:26px!important;font-size:12px!important}
 }
+
+/* Pauta com bolinhas iguais ao guia + pulso de repetição */
+.oh-track.oh-bubbles{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:8px!important;padding:10px 6px!important}
+.oh-bubbles .oca-n{min-width:32px!important;height:32px!important;font-size:14px!important;transition:transform .14s,opacity .14s,box-shadow .14s}
+.oh-bubbles .oca-n.done{opacity:.28!important;transform:scale(.9)}
+.oh-bubbles .oca-n.cur{outline:2.5px solid var(--warm)!important;outline-offset:2px;transform:scale(1.15);box-shadow:0 0 12px var(--warm)}
+@keyframes ocaPulse{0%{transform:scale(1.36);box-shadow:0 0 20px #fff}100%{transform:scale(1.15);box-shadow:0 0 12px var(--warm)}}
+.oh-bubbles .oca-n.cur.pulse{animation:ocaPulse .24s ease-out}
+
+.oh-act-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.oh-act-l{display:flex;align-items:center;gap:6px}
+.oh-act-row .pill{height:28px!important;padding:0 10px!important;font-size:12.5px!important;display:inline-flex!important;align-items:center!important}
+.oh-pg-row{display:flex;gap:4px;margin-top:0!important}
+
+@media (max-width:699px){
+  /* Centraliza de verdade o título Músicas (considerando o emoji) e sobe o modal */
+  .ov:has(.oca-list){padding:56px 10px calc(var(--nav-h,46px) + 34px)!important;align-items:flex-start!important}
+  .oca-hd{padding:0 40px!important}
+  .oca-title{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important;margin:0 auto!important;letter-spacing:0!important}
+  .oca-act{font-size:12px!important;padding:0 9px!important}
+
+  /* Bend + ? acima do Voltar e Voltar bem próximo da nav bar */
+  #v-ocarina{padding-bottom:calc(var(--nav-h,46px) + 12px)!important}
+  #oca-sub-bar{margin:auto auto 6px!important;gap:8px!important}
+  #oca-back{margin-top:2px!important;margin-bottom:4px!important}
+}
