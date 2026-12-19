@@ -1306,16 +1306,16 @@ body:has(.oca-focus) #v-ocarina > * {
   .ov:has(.oca-list:not(.mode-cards)) .oca-notes{gap:6px!important}
   .ov:has(.oca-list:not(.mode-cards)) .oca-n{min-width:28px!important;height:28px!important;padding:0 5px!important;font-size:13px!important}
 
-  /* Modal Cartas: largura justa pra 6 notas por linha + bolinhas grandes */
+  /* Modal Cartas: largura justa pra 6 notas + altura até a 3ª linha */
   .oca-hd .pill:has(+ .oca-title), .oca-title + .pill{display:none!important}
   .oca-mnav{display:grid!important;place-items:center;width:32px;height:32px;padding:0;font-size:19px}
-  .oca-list.mode-cards{--cw:min(62vw,228px)!important;--ch:min(275px,43vh)!important;height:calc(var(--ch) + 16px)!important}
-  .oca-list.mode-cards .oca-item{padding:10px 8px 12px!important}
+  .oca-list.mode-cards{--cw:min(62vw,228px)!important;--ch:min(350px,53vh)!important;height:calc(var(--ch) + 16px)!important}
+  .oca-list.mode-cards .oca-item{padding:12px 8px 14px!important}
   .oca-list.mode-cards .oca-notes{gap:5px!important;padding:0!important}
   .oca-list.mode-cards .oca-n{min-width:27px!important;height:27px!important;padding:0 4px!important;font-size:12.5px!important}
   
   /* Pauta Praticar: título centralizado, < > no canto inferior direito e notas cabendo dentro */
-  #oca-staff{width:min(340px,92vw)!important;padding:8px 8px 6px!important;margin:0 auto 88px!important}
+  #oca-staff{width:min(340px,92vw)!important;padding:8px 8px 6px!important;margin:0 auto 94px!important}
   .oh-top{position:relative!important;justify-content:center!important;padding:0 28px!important;margin-bottom:4px!important}
   .oh-title{text-align:center!important;font-size:13px!important;overflow:hidden;text-overflow:ellipsis}
   .oh-close{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important}
@@ -1348,14 +1348,13 @@ body:has(.oca-focus) #v-ocarina > * {
 .oh-pg-row{display:flex;gap:4px;margin-top:0!important}
 
 @media (max-width:699px){
-  /* Centraliza de verdade o título Músicas (considerando o emoji) e sobe o modal */
-  .ov:has(.oca-list){padding:56px 10px calc(var(--nav-h,46px) + 34px)!important;align-items:flex-start!important}
-  .oca-hd{padding:0 40px!important}
-  .oca-title{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important;margin:0 auto!important;letter-spacing:0!important}
+  /* Centraliza o modal de Músicas na tela */
+  .ov:has(.oca-list){padding:68px 10px calc(var(--nav-h,46px) + 18px)!important;align-items:center!important}
+  .oca-hd{padding:0 36px!important}
+  .oca-title{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important;margin:0!important}
   .oca-act{font-size:12px!important;padding:0 9px!important}
 
-  /* Bend + ? acima do Voltar e Voltar bem próximo da nav bar */
-  #v-ocarina{padding-bottom:calc(var(--nav-h,46px) + 12px)!important}
-  #oca-sub-bar{margin:auto auto 6px!important;gap:8px!important}
-  #oca-back{margin-top:2px!important;margin-bottom:4px!important}
-}
+  /* Centraliza o simulador e a pauta Praticar verticalmente no mobile */
+  #v-ocarina{min-height:calc(100dvh - var(--nav-h,46px) - 86px)!important;justify-content:center!important;padding-bottom:calc(var(--nav-h,46px) + 18px)!important}
+  #oca-sub-bar{margin:12px auto 8px!important;gap:8px!important}
+  #oca-back{margin-top:4px!important;margin-bottom:4px!important}
