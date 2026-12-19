@@ -119,7 +119,7 @@ background-position:12% 105%,57% 120%,86% 110%;animation:bub 14s linear infinite
 .ctr{justify-content:center}.pre{min-width:52px}
 .foco .mode{text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .v-foco header{display:none}
-.v-relaxar .tabs,.v-relaxar #theme,.v-relaxar #graphbtn{display:none}
+.v-relaxar .tabs,.v-relaxar #theme,.v-relaxar #graphbtn,.v-ocarina .tabs,.v-ocarina #theme,.v-ocarina #graphbtn{display:none}
 a.pill{text-decoration:none;color:inherit}
 input[type=number]{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 10px;width:84px;text-align:center}
 
@@ -301,7 +301,7 @@ li.it{row-gap:0}
 #fnav.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 #fnav .pill{border:0;box-shadow:none;background:transparent;font-size:20px;line-height:1;padding:6px 14px}
 #fnav .pill[aria-selected="true"]{background:color-mix(in srgb,var(--acc) 85%,transparent);color:var(--bg)}
-.v-foco #fnav,.v-relaxar #fnav{display:none}
+.v-foco #fnav,.v-relaxar #fnav,.v-ocarina #fnav{display:none!important}
 @media (max-width:699px){#fnav{display:none}}
 
 .hl{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -931,7 +931,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 }
 
 /* 3DS:Espaço acima do pad (aumente 74px se quiser descer os 4 ombros juntos) */
-#v-ocarina .oca-song{margin:0 0 84px !important}
+#v-ocarina .oca-song{margin:10px 0 96px !important}
 
 /* Andar 1 (mais alto): ♭ Z e # R */
 #v-ocarina:not(.n64) .n64-mod.z,#v-ocarina:not(.n64) .n64-mod.r{top:-50px}
@@ -951,7 +951,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #v-ocarina .n64-mod.oct{left:118px;top:150px}
 
 /* Layout Modo N64 */
-#v-ocarina.n64 .oca-song{margin:0 0 104px !important}
+#v-ocarina.n64 .oca-song{margin:10px 0 116px !important}
 
 /* Gatilhos ♭ Z e # R mais baixos */
 #v-ocarina.n64 .n64-mod.z { left: 4px; top: -66px; }   /* ♭ Z */
@@ -1051,19 +1051,28 @@ body:has(.oca-list.mode-cards) #v-ocarina > * {
   opacity: 0 !important;
   pointer-events: none !important;
 }
+.ov:has(.oca-list.mode-cards) {
+  padding: 16px 0 !important;
+  overflow-x: hidden !important;
+}
 .ov:has(.oca-list.mode-cards) .rbox {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
-  width: min(940px, 98vw) !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
   padding: 6px 0 !important;
+}
+.ov:has(.oca-list.mode-cards) .oca-hd {
+  width: min(940px, 94vw);
+  margin: 0 auto 8px;
 }
 .oca-list.mode-cards {
   --cw: min(315px, 76vw);
   --ch: min(380px, 62vh);
   position: relative !important;
   display: block !important;
-  width: 100% !important;
+  width: 100vw !important;
   height: calc(var(--ch) + 28px) !important;
   max-height: none !important;
   overflow: hidden !important;
@@ -1227,7 +1236,7 @@ body:has(.oca-list.mode-cards) #v-ocarina > * {
 
 @media (min-width: 700px) {
   #v-ocarina {
-    zoom: 1.2; /* <-- mude pra 1.3 se quiser exatamente igual ao seu print de 130% */
+    zoom: 1.14; /* <-- mude pra 1.3 se quiser exatamente igual ao seu print de 130% */
   }
 }
 
@@ -1281,7 +1290,12 @@ body:has(.oca-focus) #v-ocarina > * {
 
 .oca-hd{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;margin-bottom:8px;padding:0 44px;box-sizing:border-box}
 .oca-act{height:36px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;white-space:nowrap}
-.oca-title{margin:0;font-size:20px;line-height:1.1;text-align:center;white-space:nowrap}
+.oca-title{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0 10px 0 2px!important;font-size:20px;line-height:1.1;text-align:center;white-space:nowrap}
+@media (min-width:700px){
+  .oca-act{height:38px;width:154px;justify-content:center;font-size:15.5px}
+  .oca-list.mode-cards .oca-card-hd b{font-size:19px!important}
+}
+
 .ov:has(.oca-list:not(.mode-cards)) .rbox{width:min(640px,94vw)!important;max-width:94vw!important;padding:12px 10px!important;overflow-x:hidden!important}
 
 @media (max-width:699px){
@@ -1291,8 +1305,10 @@ body:has(.oca-focus) #v-ocarina > * {
   .oca-act{height:32px!important;padding:0 10px!important;font-size:13px!important}
 }
 
+.oca-hd .pill:has(+ .oca-title), .oca-title + .pill{display:none!important}
 .oca-cnt-row{align-items:center;justify-content:center;gap:14px;margin-top:6px}
-.oca-mnav{display:none!important}
+.oca-mnav{display:grid!important;place-items:center;width:36px;height:36px;padding:0;font-size:21px}
+
 #oca-prac-bar{margin:4px auto 10px!important;gap:8px!important}
 #oca-prac-bar .pill{height:34px;padding:0 14px;font-size:14px;display:inline-flex;align-items:center}
 
@@ -1348,13 +1364,18 @@ body:has(.oca-focus) #v-ocarina > * {
 
 @media (max-width:699px){
   /* 1. MODAL MÚSICAS: mude 68px pra subir/descer tudo, e --cw / --ch pro tamanho da carta */
-  .ov:has(.oca-list){padding:68px 10px calc(var(--nav-h,46px) + 18px)!important;align-items:center!important}
-  .oca-list.mode-cards{--cw:min(62vw,228px)!important;--ch:min(340px,50vh)!important;height:calc(var(--ch) + 16px)!important}
-  .oca-hd{padding:0 36px!important}
-  .oca-hd > button:first-child,.oca-hd .hx{top:-4px!important;transform:none!important}
-  .oca-title{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important;margin:0!important}
-  .oca-act{height:40px!important;font-size:14.5px!important;padding:0 14px!important}
+  .ov:has(.oca-list){padding:68px 0 calc(var(--nav-h,46px) + 18px)!important;align-items:center!important}
+  .ov:has(.oca-list.mode-cards) .rbox{width:100vw!important;max-width:100vw!important}
+  .oca-list.mode-cards{--cw:min(62vw,228px)!important;--ch:min(340px,50vh)!important;width:100vw!important;height:calc(var(--ch) + 16px)!important}
+
+  .oca-hd{width:100%!important;max-width:420px!important;margin:0 auto 6px!important;padding:0 12px!important;gap:10px!important;box-sizing:border-box!important}
+  .oca-hd > button:first-child{position:absolute!important;left:0!important;top:-4px!important;transform:none!important}
+  .oca-hd .hx{position:absolute!important;right:0!important;top:-4px!important;transform:none!important;display:grid!important}
+  .oca-title{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important;margin:0 auto!important;padding:0 8px 0 0!important}
+  .oca-act{height:34px!important;width:auto!important;min-width:0!important;flex:0 1 auto!important;font-size:13.5px!important;padding:0 13px!important;white-space:nowrap!important}
+
   .oca-mnav{width:40px!important;height:40px!important;font-size:22px!important}
+  #oca-mode{white-space:nowrap!important;padding:0 13px!important;font-size:14px!important}
 
   /* 2. PAUTA PRATICAR: maior altura pra baixo e botões internos maiores */
   #oca-staff{margin:0 auto 108px!important;padding:10px 10px 12px!important}
@@ -1384,4 +1405,20 @@ body:has(.oca-focus) #v-ocarina > * {
   #v-relaxar .snd[data-k="waves"]::before{content:"🌊"}
   #v-relaxar .snd[data-k="wind"]::before{content:"🍃"}
   #v-relaxar .snd[data-k="fire"]::before{content:"🔥"}
+}
+
+.oca-tip{text-align:center!important;font-size:15px!important;font-weight:700;color:var(--mute);margin:-2px auto 10px!important;letter-spacing:.2px;opacity:.92}
+/* posição altura de tudo da home do ocarina, mexe no margin-top */
+@media (min-width:700px){
+  .v-ocarina main{height:100dvh!important;min-height:0!important;padding:18px 16px!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+  .v-ocarina header{position:relative!important;z-index:2!important}
+  .v-ocarina #v-ocarina{
+    position:fixed!important;
+    left:50%!important;
+    top:50%!important;
+    margin:0!important;
+    padding:0!important;
+    zoom:1!important;
+    transform:translate(-50%,-50%) scale(clamp(0.94, calc(100dvh / 615px), 1.24))!important;
+  }
 }

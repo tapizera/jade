@@ -1594,7 +1594,8 @@ function ocaGuide(){
   xb.style.cssText="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center";
   hd.appendChild(bView);hd.appendChild(bDemo);hd.appendChild(bPrev);hd.appendChild(h2);hd.appendChild(bNext);hd.appendChild(bPrac);hd.appendChild(xb);
 
-  bx.appendChild(hd);
+  var tip=mk("div","oca-tip","❖ D-Pad: ◂▸ navega | ▴▾ versão da música | ➖ visualização");
+  bx.appendChild(hd);bx.appendChild(tip);
 
   var ls=mk("div","oca-list"+(OCA_CARDS?" mode-cards":"")),rows=[];
 
@@ -1820,17 +1821,12 @@ function ocaBuild(){
     });
     bb.id="oca-bend";
     bb.style.cssText="height:34px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;justify-content:center";
-    if(window.innerWidth<700){
-      bar.appendChild(mb);bar.appendChild(mg);
-      secO.insertBefore(bar,$("oca-song"));
-      var bar2=mk("div","rw ctr");bar2.id="oca-sub-bar";
-      bar2.appendChild(bb);bar2.appendChild(hp);
-      secO.insertBefore(bar2,$("oca-back"));
-    }else{
-      bar.appendChild(mb);bar.appendChild(mg);bar.appendChild(bb);bar.appendChild(hp);
-      secO.insertBefore(bar,$("oca-song"));
-    }
-
+    bar.appendChild(mb);bar.appendChild(mg);
+    secO.insertBefore(bar,$("oca-song"));
+    var bar2=mk("div","rw ctr");bar2.id="oca-sub-bar";
+    bar2.style.cssText="margin:12px auto 10px;gap:10px;align-items:center";
+    bar2.appendChild(bb);bar2.appendChild(hp);
+    secO.insertBefore(bar2,$("oca-back"));
   }
 }
 
@@ -1908,25 +1904,16 @@ if($("oca-go")){
         
         if(ovM&&ovM._ocaNav){
           var isMob=window.innerWidth<700;
-          var cols=(!OCA_CARDS&&window.innerWidth>=640)?2:1;
-          if(isMob){
-           if(OCA_CARDS){
-              if((du&&!GP_PREV.du)||(dd&&!GP_PREV.dd))ovM._ocaNav.toggle();
-              if(dl&&!GP_PREV.dl)ovM._ocaNav.move(-1);
-              if(dr&&!GP_PREV.dr)ovM._ocaNav.move(1);
-            }else{
-              if(du&&!GP_PREV.du)ovM._ocaNav.move(-1);
-              if(dd&&!GP_PREV.dd)ovM._ocaNav.move(1);
-              if((dl&&!GP_PREV.dl)||(dr&&!GP_PREV.dr))ovM._ocaNav.toggle();
-            }
-            if(slc&&!GP_PREV.slc){var vb=ovM.querySelector(".oca-hd button");if(vb)vb.click()}
-          }else{
-            if(du&&!GP_PREV.du){if(OCA_CARDS)ovM._ocaNav.scroll(-1);else ovM._ocaNav.move(-cols)}
-            if(dd&&!GP_PREV.dd){if(OCA_CARDS)ovM._ocaNav.scroll(1);else ovM._ocaNav.move(cols)}
+          if(!isMob||OCA_CARDS){
+            if((du&&!GP_PREV.du)||(dd&&!GP_PREV.dd))ovM._ocaNav.toggle();
             if(dl&&!GP_PREV.dl)ovM._ocaNav.move(-1);
             if(dr&&!GP_PREV.dr)ovM._ocaNav.move(1);
-            if(slc&&!GP_PREV.slc)ovM._ocaNav.toggle();
+          }else{
+            if(du&&!GP_PREV.du)ovM._ocaNav.move(-1);
+            if(dd&&!GP_PREV.dd)ovM._ocaNav.move(1);
+            if((dl&&!GP_PREV.dl)||(dr&&!GP_PREV.dr))ovM._ocaNav.toggle();
           }
+          if(slc&&!GP_PREV.slc){var vb=ovM.querySelector(".oca-hd button");if(vb)vb.click()}
           var l3=pr(10),r3=pr(11);
           if(l3&&!GP_PREV.l3)ovM._ocaNav.play();
           if(r3&&!GP_PREV.r3)ovM._ocaNav.prac();
