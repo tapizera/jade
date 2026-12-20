@@ -1113,7 +1113,7 @@ U: = +2 semitons (Stick ⬆)      D2 = ▲ / X (RéA)
 _ = 0.7s pausa */
 
 var OCA_SONGS=[
-  {seq:"B,D2,A,B,D2,A",full:[
+  {seq:"B:4, D2:2, A:4, B:4, D2:2, A:4",full:[
     "#PARTE 1",
     "B:4","D2:2","A:4",
     "G:A","A","B:4","D2:2","A:6","|",
@@ -1150,7 +1150,7 @@ var OCA_SONGS=[
     "F:2","R:B:6","_"
   ]},nm:"✨ Zelda's Lullaby"},
 
-  {seq:"D2,B,A,D2,B,A",full:[
+  {seq:"D2:1.3, B:1.3, A:5.2, D2:1.3, B:1.3, A:5.2",full:[
     "#PARTE 1",
     "D2:1.3","B:1.3","A:5.2","D2:1.3","B:1.3","A:5.2","|",
     "D2:1.3","B:1.3","A:2.8","B:2.3","A:5","_","|",
@@ -1176,7 +1176,7 @@ var OCA_SONGS=[
     // ultimos 3 foi minha finalizacao estilo mario agua
   ],nm:"🐎 Epona's Song"},
 
-  {seq:"F,A,B,F,A,B",full:[
+  {seq:"F:0.8, A:0.8, B:1.8 ,F:0.8 ,A:0.8 ,B:1.8",full:[
     "#PARTE 1",
     "F:0.8","A:0.8","B:1.8",
     "F:0.8","A:0.8","B:1.8","|",
@@ -1212,14 +1212,14 @@ var OCA_SONGS=[
     "U:D2:0.8","U:D2:0.8","U:D2:0.8","U:D2:0.8"
   ],nm:"🌲 Saria's Song"},
 
-  {seq:"A,D,F,A,D,F",full:[
+  {seq:"A:2,D:4,F:2,A:2,D:4,F:4",full:[
     "A:2","D:4","F:2","A:2","D:4","F:2","|",
     "A","G:D2","U:A:2","U:F:2","|",
     "F","U:F","A:2","|",
     "D:2","G:D","U:D","D:4"
   ],nm:"⏳ Song of Time"},
 
-  {seq:"D,F,D2,D,F,D2",full:[
+  {seq:"D:0.5,F:0.5,D2:2.5,D:0.5,F:0.5,D2:2.5",full:[
     "D:0.5","F:0.5","D2:2.5",
     "D:0.5","F:0.5","D2:2.5","|",
     "U:D2:1.5","O:F:0.5","U:D2:0.5","O:F:0.5","U:D2:0.5","R:B:0.5","A:3","|",
@@ -1227,36 +1227,36 @@ var OCA_SONGS=[
     "A","D","F:0.5","U:F:0.5","U:D:3"
   ],nm:"⛈️ Song of Storms"},
 
-  {seq:"A,F,D2,A,F,D2",full:[
+  {seq:"A:0.7,F:0.7,D2:2.3,A:0.7,F:0.7,D2:2.3",full:[
     "A:0.7","F:0.7","D2:3",
     "A:0.7","F:0.7","D2:3","|",
     "A:0.5","D2:0.5","O:F:0.5","O:R:F:0.5","O:A:2"
   ],nm:"☀️ Sun's Song"},
 
-  {seq:"D2,A,D2,A,B,D2",full:[
+  {seq:"D2,A:3,D2,A,B,D2:3",full:[
     "D2","A:3","D2","A","B","D2:3"
   ],nm:"☀️ Prelude of Light"},
 
-  {seq:"D,D2,B,A,B,A",full:[
-    "D:1.5","D2:1.5","B:3.5",
-    "A:1.5","B:1.5","A:3.5"
+  {seq:"D:1.5,D2:1.5,B:4,A:1.5,B:1.5,A:4",full:[
+    "D:1.5","D2:1.5","B:4",
+    "A:1.5","B:1.5","A:4"
   ],nm:"🌿 Minuet of Forest"},
 
-  {seq:"F,D,F,D,A,F,A,F",full:[
+  {seq:"F,D,F,D,A,F,A,F:2.5",full:[
     "F","D","F","D","A","F","A","F:2.5"
   ],nm:"🔥 Bolero of Fire"},
 
-  {seq:"D,F,A,A,B",full:[
+  {seq:"D:2,F:2,A:2,A:2,B:2.5",full:[
     "D:2","F:2","A:2","A:2","B:2.5"
   ],nm:"💧 Serenade of Water"},
 
-  {seq:"B,A,A,D,B,A,F",full:[
+  {seq:"B:1.8,A:1.8,A,D,B,A,F:2.5",full:[
     "B:1.8","A:1.8","A","D","B","A","F:2.5"
   ],nm:"👻 Nocturne of Shadow"},
 
-  {seq:"D,F,D,A,F,D",full:[
-    "D:2.5","F:1.5","D:2",
-    "A:2","F:2","D:2.5"
+  {seq:"D:2.5,F:1.5,D:1.5,A:2.5,F:2.5,D:2.5",full:[
+    "D:2.5","F:1.5","D:1.5",
+    "A:2.5","F:2.5","D:2.5"
   ],nm:"🏜️ Requiem of Spirit"},
 ];
 
