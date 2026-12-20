@@ -1238,8 +1238,8 @@ var OCA_SONGS=[
   ],nm:"☀️ Prelude of Light"},
 
   {seq:"D,D2,B,A,B,A",full:[
-    "D:1.5","D2:1.5","B:2.7",
-    "A:1.5","B:1.5","A:2.7"
+    "D:1.5","D2:1.5","B:3.5",
+    "A:1.5","B:1.5","A:3.5"
   ],nm:"🌿 Minuet of Forest"},
 
   {seq:"F,D,F,D,A,F,A,F",full:[
@@ -1247,7 +1247,7 @@ var OCA_SONGS=[
   ],nm:"🔥 Bolero of Fire"},
 
   {seq:"D,F,A,A,B",full:[
-    "D:1.5","F:1.5","A:1.5","A:1.5","B:2.5"
+    "D:2","F:2","A:2","A:2","B:2.5"
   ],nm:"💧 Serenade of Water"},
 
   {seq:"B,A,A,D,B,A,F",full:[
@@ -1255,8 +1255,8 @@ var OCA_SONGS=[
   ],nm:"👻 Nocturne of Shadow"},
 
   {seq:"D,F,D,A,F,D",full:[
-    "D:2","F:1.5","D:2.7",
-    "A:2","F:1.5","D:2.5"
+    "D:2.5","F:1.5","D:2",
+    "A:2","F:2","D:2.5"
   ],nm:"🏜️ Requiem of Spirit"},
 ];
 
