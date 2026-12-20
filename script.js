@@ -1176,7 +1176,7 @@ var OCA_SONGS=[
     // ultimos 3 foi minha finalizacao estilo mario agua
   ],nm:"🐎 Epona's Song"},
 
-  {seq:"F:0.8, A:0.8, B:1.8 ,F:0.8 ,A:0.8 ,B:1.8",full:[
+  {seq:"F:0.8, A:0.8, B:1.8, F:0.8, A:0.8, B:1.8",full:[
     "#PARTE 1",
     "F:0.8","A:0.8","B:1.8",
     "F:0.8","A:0.8","B:1.8","|",
@@ -1652,7 +1652,7 @@ function ocaGuide(){
 
   OCA_SONGS.forEach(function(sg){
     var row=mk("div","oca-item"),ns=mk("div","oca-notes"),step=0;
-    var base=sg.seq.split(","),full=sg.full||base;
+    var base=sg.seq.split(",").map(function(x){return x.trim()}),full=sg.full||base;
     var hasMore=sg.full&&sg.full.filter(function(x){return x!=="_"&&x!=="|"&&x[0]!=="#"}).length>base.length;
     var modes=[{lb:"Base",arr:hasMore?base:full}];
     if(hasMore)modes.push({lb:"Completa",arr:full});
