@@ -1242,8 +1242,8 @@ var OCA_SONGS=[
     "A:1.5","B:1.5","A:4"
   ],nm:"🌿 Minuet of Forest"},
 
-  {seq:"F,D,F,D,A,F,A,F:2.5",full:[
-    "F","D","F","D","A","F","A","F:2.5"
+  {seq:"F,D,F,D,A,F,A,F",full:[
+    "F","D","F","D","A","F","A","F"
   ],nm:"🔥 Bolero of Fire"},
 
   {seq:"D:2,F:2,A:2,A:2,B:2.5",full:[
