@@ -549,21 +549,26 @@ function buildSettings(){
     applyBg();pv.hidden=true;st.textContent="Nenhuma imagem personalizada neste tema."}),f]));
   b.appendChild(pv);b.appendChild(st);b.appendChild(mk("p","note","GIF ou imagem de até 3 MB. Cada tema guarda o seu próprio fundo."));S.appendChild(b);
   S.appendChild(navAjustes());
-  extraAjustes().forEach(function(x){S.appendChild(x)});
+  var ex=extraAjustes();
+  S.appendChild(ex[0]);
 
   var xps=sec("Sistema de XP");
+  var xpd=mk("details","lst");
+  xpd.appendChild(mk("summary","","🔮 Configurar valores de XP"));
   function xpRow(lb,key){
     var i=mk("input");i.type="number";i.min="0";i.max="9999";i.step="1";i.value=XPC[key];
     i.onchange=function(){XPC[key]=Math.max(0,Math.round(Number(i.value))||0);i.value=XPC[key];xpcSave()};
     return rw([mk("span","",lb),i]);
   }
-  xps.appendChild(xpRow("Tarefa concluída:", "tar"));
-  xps.appendChild(xpRow("Subitem concluído:", "sub"));
-  xps.appendChild(xpRow("Hábito concluído:", "hab"));
-  xps.appendChild(xpRow("Hábito (semana 100%):", "habW"));
-  xps.appendChild(xpRow("Timer (XP por minuto):", "tm"));
-  xps.appendChild(rw([btn(XPC.tmOn?"⏱️ XP no Timer: ON":"⏱️ XP no Timer: OFF",function(){XPC.tmOn=!XPC.tmOn;xpcSave();buildSettings()}),btn("↩️ Resetar XP padrão",function(){if(!confirm("Voltar os valores de XP pro padrão?"))return;XPC=Object.assign({},XP_DEF);xpcSave();buildSettings()})]));
+  xpd.appendChild(xpRow("Tarefa concluída:", "tar"));
+  xpd.appendChild(xpRow("Subitem concluído:", "sub"));
+  xpd.appendChild(xpRow("Hábito concluído:", "hab"));
+  xpd.appendChild(xpRow("Hábito (semana 100%):", "habW"));
+  xpd.appendChild(xpRow("Timer (XP por minuto):", "tm"));
+  xpd.appendChild(rw([btn(XPC.tmOn?"⏱️ XP no Timer: ON":"⏱️ XP no Timer: OFF",function(){XPC.tmOn=!XPC.tmOn;xpcSave();buildSettings()}),btn("↩️ Resetar XP padrão",function(){if(!confirm("Voltar os valores de XP pro padrão?"))return;XPC=Object.assign({},XP_DEF);xpcSave();buildSettings()})]));
+  xps.appendChild(xpd);
   S.appendChild(xps);
+  S.appendChild(ex[1]);
 
   var z=sec("Backup");
 
@@ -598,6 +603,7 @@ function buildSettings(){
         BG_S=(typeof o.bgS==="string"&&o.bgS.indexOf("data:image/")===0&&o.bgS.length<4500000)?o.bgS:"";save("safira.bg",BG_S);
       }else{
         incLists.forEach(function(nl){
+          if(!nl.i.length)return;
           var idx=lists.findIndex(function(el){return el.n===nl.n});
           if(idx<0){if(lists.length<12)lists.push(nl);return}
           nl.i.forEach(function(ni){
