@@ -1366,10 +1366,12 @@ body:has(.oca-focus) #v-ocarina > * {
 @media (max-width:699px){
   /* 1. MODAL MÚSICAS: mude 68px pra subir/descer tudo, e --cw / --ch pro tamanho da carta */
   .ov:has(.oca-list){padding:68px 0 calc(var(--nav-h,46px) + 18px)!important;align-items:center!important}
-  .ov:has(.oca-list.mode-cards) .rbox{width:100vw!important;max-width:100vw!important}
-  .oca-list.mode-cards{--cw:min(62vw,228px)!important;--ch:min(340px,50vh)!important;width:100vw!important;height:calc(var(--ch) + 16px)!important}
-
-  .oca-hd{width:100%!important;max-width:420px!important;margin:0 auto 6px!important;padding:0 12px!important;gap:10px!important;box-sizing:border-box!important}
+  .ov:has(.oca-list.mode-cards) .rbox{width:100vw!important;max-width:100vw!important;gap:6px!important}
+  .oca-list.mode-cards{--cw:min(62vw,228px)!important;--ch:min(340px,50vh)!important;width:100vw!important;height:calc(var(--ch) + 10px)!important}
+  .ov:has(.oca-list.mode-cards) .oca-tip{margin:4px auto -1px!important}
+  .ov:has(.oca-list.mode-cards) .oca-cnt-row{margin-top:2px!important}
+  
+  .oca-hd{width:100%!important;max-width:420px!important;margin:0 auto 2px!important;padding:0 12px!important;gap:10px!important;box-sizing:border-box!important}
   .oca-hd > button:first-child{position:absolute!important;left:0!important;top:-4px!important;transform:none!important}
   .oca-hd .hx{position:absolute!important;right:0!important;top:-4px!important;transform:none!important;display:grid!important}
   .oca-title{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important;margin:0 auto!important;padding:0 8px 0 0!important}
@@ -1380,11 +1382,11 @@ body:has(.oca-focus) #v-ocarina > * {
 
   /* 2. PAUTA PRATICAR: maior altura pra baixo e botões internos maiores */
   #oca-staff{margin:0 auto 108px!important;padding:10px 10px 12px!important}
-  .oh-act-row{margin-top:10px!important}
-  .oh-act-l{gap:8px!important}
-  .oh-act-row .pill{height:38px!important;padding:0 13px!important;font-size:15px!important}
-  .oh-pg-row{gap:6px!important}
-  .oh-pg-row .pill{padding:0 12px!important;font-size:18px!important}
+  .oh-act-row{margin-top:10px!important;gap:4px!important}
+  .oh-act-l{gap:5px!important}
+  .oh-act-row .pill{height:34px!important;padding:0 9px!important;font-size:13px!important;white-space:nowrap!important}
+  .oh-pg-row{gap:4px!important}
+  .oh-pg-row .pill{padding:0 10px!important;font-size:16px!important}
 
   /* 3. INSTRUMENTOS, MODO, MÚSICAS, BEND E INFO MAIORES */
   #oca-insts .pill{height:44px!important;font-size:16px!important}
@@ -1410,7 +1412,7 @@ body:has(.oca-focus) #v-ocarina > * {
 
 #oca-staff{transition:opacity .65s ease,transform .65s ease}
 #oca-staff.fade-out{opacity:0!important;transform:translateY(-8px)!important;pointer-events:none}
-.oca-tip{text-align:center!important;font-size:13.5px!important;font-weight:700;color:var(--mute);margin:12px auto -6px!important;padding:0 10px!important;line-height:1.45!important;letter-spacing:.2px;opacity:.92}
+.oca-tip{text-align:center!important;font-size:clamp(11.5px,3.2vw,13.5px)!important;font-weight:700;color:var(--mute);margin:12px auto -6px!important;padding:0 4px!important;line-height:1.45!important;letter-spacing:0!important;white-space:nowrap!important;opacity:.92}
 .ov:has(.oca-list:not(.mode-cards)) .oca-list{margin-top:0!important}
 
 @media (min-width:700px){

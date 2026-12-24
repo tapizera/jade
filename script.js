@@ -1119,7 +1119,7 @@ U: = +2 semitons (Stick ⬆)      D2 = ▲ / X (RéA)
 _ = 0.7s pausa */
 
 var OCA_SONGS=[
-  {seq:"B,D2,A,B,D2,A",full:[
+  {seq:"B:4, D2:2, A:4, B:4, D2:2, A:4",full:[
     "#PARTE 1",
     "B:4","D2:2","A:4",
     "G:A","A","B:4","D2:2","A:6","|",
@@ -1137,32 +1137,26 @@ var OCA_SONGS=[
     "D2:4","G:D2","B","R:B","B","G:A:2","|",
     "G:D2:2","O:G:A:6","_"
   ], 
-   extra:[{lb:"Grave",arr:[
-    "U:D:4","U:F:2","D:4","|",
-    "G:D","D","U:D:4","U:F:2","D:5.4","|",
-    "U:D:4","U:F:2","D2:4","|",
-    "R:B:2","U:F:4","F","Z:F","D:5.4"
-  ]},
-  {lb:"Grave+",arr:[/*
+  extra:{lb:"Grave",arr:[
     "#PARTE 1",
-    "Z:F:4","G:A:2","D:4",
-    "G:D","D","Z:F:4","G:A:2","D:6","|",
-    "Z:F:4","G:A:2","D2:4","|",
-    "R:B:2","G:A:4","F","Z:F","D:6","|",
+    "U:D:4","U:F:2","D:4",
+    "G:D","D","U:D:4","U:F:2","D:6","|",
+    "U:D:4","U:F:2","D2:4","|",
+    "R:B:2","U:F:4","F","Z:F","D:6","|",
 
     "#PARTE 2",
-    "Z:F:4","G:A:2","D:4",
-    "G:D","D","Z:F:4","G:A:2","D:6","|",
-    "Z:F:4","G:A:2","D2:4","R:B:2","G:A:6","_","_","|",
+    "U:D:4","U:F:2","D:4",
+    "G:D","D","U:D:4","U:F:2","D:6","|",
+    "U:D:4","U:F:2","D2:4","R:B:2","U:F:6","_","_","|",
 
-    "#PARTE 3", */
-    "G:A:4","F","Z:F","F","Z:F","G:D:4","|",
-    "F:4","Z:F","D","Z:F","D","Z:G:F:4","|",
-    "G:A:4","F","Z:F","F","Z:F","G:D:2","|",
+    "#PARTE 3",
+    "U:F:4","F","U:D","F","U:D","G:D:4","|",
+    "F:4","U:D","D","U:D","D","D:4","|",
+    "U:F:4","F","U:D","F","U:D","G:D:2","|",
     "F:2","R:B:6","_"
-  ]}],nm:"✨ Zelda's Lullaby"},
+  ]},nm:"✨ Zelda's Lullaby"},
 
-  {seq:"D2,B,A,D2,B,A",full:[
+  {seq:"D2:1.3, B:1.3, A:5.2, D2:1.3, B:1.3, A:5.2",full:[
     "#PARTE 1",
     "D2:1.3","B:1.3","A:5.2","D2:1.3","B:1.3","A:5.2","|",
     "D2:1.3","B:1.3","A:2.8","B:2.3","A:5","_","|",
@@ -1188,7 +1182,7 @@ var OCA_SONGS=[
     // ultimos 3 foi minha finalizacao estilo mario agua
   ],nm:"🐎 Epona's Song"},
 
-  {seq:"F,A,B,F,A,B",full:[
+  {seq:"F:0.8, A:0.8, B:1.8, F:0.8, A:0.8, B:1.8",full:[
     "#PARTE 1",
     "F:0.8","A:0.8","B:1.8",
     "F:0.8","A:0.8","B:1.8","|",
@@ -1224,20 +1218,14 @@ var OCA_SONGS=[
     "U:D2:0.8","U:D2:0.8","U:D2:0.8","U:D2:0.8"
   ],nm:"🌲 Saria's Song"},
 
-  {seq:"A,F,D2,A,F,D2",full:[
-    "A:0.7","F:0.7","D2:3",
-    "A:0.7","F:0.7","D2:3","|",
-    "A:0.5","D2:0.5","O:F:0.5","O:R:F:0.5","O:A:2"
-  ],nm:"☀️ Sun's Song"},
-
-  {seq:"A,D,F,A,D,F",full:[
+  {seq:"A:2,D:4,F:2,A:2,D:4,F:4",full:[
     "A:2","D:4","F:2","A:2","D:4","F:2","|",
     "A","G:D2","U:A:2","U:F:2","|",
     "F","U:F","A:2","|",
     "D:2","G:D","U:D","D:4"
   ],nm:"⏳ Song of Time"},
 
-  {seq:"D,F,D2,D,F,D2",full:[
+  {seq:"D:0.5,F:0.5,D2:2.5,D:0.5,F:0.5,D2:2.5",full:[
     "D:0.5","F:0.5","D2:2.5",
     "D:0.5","F:0.5","D2:2.5","|",
     "U:D2:1.5","O:F:0.5","U:D2:0.5","O:F:0.5","U:D2:0.5","R:B:0.5","A:3","|",
@@ -1245,25 +1233,36 @@ var OCA_SONGS=[
     "A","D","F:0.5","U:F:0.5","U:D:3"
   ],nm:"⛈️ Song of Storms"},
 
-  {seq:"D2,A,D2,A,B,D2",full:[
-    "D2:2","A","D2:7",
-    "A","B","D2:2.5"
+  {seq:"A:0.7,F:0.7,D2:2.3,A:0.7,F:0.7,D2:2.3",full:[
+    "A:0.7","F:0.7","D2:3",
+    "A:0.7","F:0.7","D2:3","|",
+    "A:0.5","D2:0.5","O:F:0.5","O:R:F:0.5","O:A:2"
+  ],nm:"☀️ Sun's Song"},
+
+  {seq:"D2,A:3,D2,A,B,D2:3",full:[
+    "D2","A:3","D2","A","B","D2:3"
   ],nm:"☀️ Prelude of Light"},
 
-  {seq:"D,D2,B,A,B,A",full:[
-    "D:1.5","D2:1.5","B:2.7",
-    "A:1.5","B:1.5","A:2.5"
+  {seq:"D:1.5,D2:1.5,B:4,A:1.5,B:1.5,A:4",full:[
+    "D:1.5","D2:1.5","B:4",
+    "A:1.5","B:1.5","A:4"
   ],nm:"🌿 Minuet of Forest"},
 
-  {seq:"F,D,F,D,A,F,A,F",full:["F","D","F","D","A","F","A","F:2.5"],nm:"🔥 Bolero of Fire"},
+  {seq:"F,D,F,D,A,F,A,F",full:[
+    "F","D","F","D","A","F","A","F"
+  ],nm:"🔥 Bolero of Fire"},
 
-  {seq:"D,F,A,A,B",full:["D:1.5","F:1.5","A:1.5","A:1.5","B:2.5"],nm:"💧 Serenade of Water"},
+  {seq:"D:2,F:2,A:2,A:2,B:2.5",full:[
+    "D:2","F:2","A:2","A:2","B:2.5"
+  ],nm:"💧 Serenade of Water"},
 
-  {seq:"B,A,A,D,B,A,F",full:["B:1.8","A:1.8","A","D","B","A","F:2.5"],nm:"👻 Nocturne of Shadow"},
+  {seq:"B:1.8,A:1.8,A,D,B,A,F:2.5",full:[
+    "B:1.8","A:1.8","A","D","B","A","F:2.5"
+  ],nm:"👻 Nocturne of Shadow"},
 
-  {seq:"D,F,D,A,F,D",full:[
-    "D:2","F:1.5","D:2.7",
-    "A:2","F:1.5","D:2.5"
+  {seq:"D:2.5,F:1.5,D:1.5,A:2.5,F:2.5,D:2.5",full:[
+    "D:2.5","F:1.5","D:1.5",
+    "A:2.5","F:2.5","D:2.5"
   ],nm:"🏜️ Requiem of Spirit"},
 ];
 
@@ -1652,16 +1651,16 @@ function ocaGuide(){
   xb.style.cssText="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center";
   hd.appendChild(bView);hd.appendChild(bDemo);hd.appendChild(bPrev);hd.appendChild(h2);hd.appendChild(bNext);hd.appendChild(bPrac);hd.appendChild(xb);
 
-  var tip=mk("div","oca-tip","❖ D-Pad: ◂▸ navega | ▴▾ versão da música | ➖ visualização");
+  var tip=mk("div","oca-tip","❖ D-Pad: ◂▸ navega | ▴▾ versão | ➖ visualização");
   bx.appendChild(hd);bx.appendChild(tip);
 
   var ls=mk("div","oca-list"+(OCA_CARDS?" mode-cards":"")),rows=[];
 
   OCA_SONGS.forEach(function(sg){
     var row=mk("div","oca-item"),ns=mk("div","oca-notes"),step=0;
-    var base=sg.seq.split(","),full=sg.full||base;
+    var base=sg.seq.split(",").map(function(x){return x.trim()}),full=sg.full||base;
     var hasMore=sg.full&&sg.full.filter(function(x){return x!=="_"&&x!=="|"&&x[0]!=="#"}).length>base.length;
-    var modes=[{lb:"Base",arr:base}];
+    var modes=[{lb:"Base",arr:hasMore?base:full}];
     if(hasMore)modes.push({lb:"Completa",arr:full});
     if(sg.extra)(Array.isArray(sg.extra)?sg.extra:[sg.extra]).forEach(function(ex){modes.push({lb:ex.lb,arr:ex.arr})});
     var chd=mk("div","oca-card-hd");
