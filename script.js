@@ -222,6 +222,12 @@ function render(){
   lists.forEach(function(l,k){var o=document.createElement("option");o.value=k;o.textContent=l.n;sel.appendChild(o)});
   sel.value=cur<lists.length?cur:"0";
   var box=$("lists");box.textContent="";var total=0,done=0;
+  if(!lists.length){
+    var emL=mk("div","hvazio jvazio");
+    emL.appendChild(mk("b","","+ Nova lista"));
+    emL.onclick=function(){lists.push({n:"📥 Nova lista",i:[]});openIdx=[0];commit();if(!edL)togL()};
+    box.appendChild(emL);
+  }
   lists.forEach(function(l,k){
     var d=document.createElement("details");d.className="lst";d.open=openIdx.indexOf(k)>-1;
     var u=units(l),dn=u[1],tl=u[0];total+=tl;done+=dn;
@@ -252,8 +258,15 @@ function render(){
         if(cb.checked&&!it.d){var pt=it.xp!==undefined?it.xp:XPC.tar;it.xpGot=pt;addXP(pt,"tarefa");var nw=new Date();it.doneAt=("0"+nw.getDate()).slice(-2)+"/"+("0"+(nw.getMonth()+1)).slice(-2)+" · "+("0"+nw.getHours()).slice(-2)+":"+("0"+nw.getMinutes()).slice(-2)}
         if(!cb.checked&&it.d){addXP(-(it.xpGot!==undefined?it.xpGot:XPC.tar));delete it.xpGot;delete it.doneAt}
         it.d=cb.checked;if(it.s)it.s.forEach(function(y){y.d=cb.checked});commit()};
-      if(it.s&&it.s.length){var bg=document.createElement("small");bg.className="sc";bg.textContent=it.s.filter(function(y){return y.d}).length+"/"+it.s.length;li.appendChild(bg)}
+      if(it.s&&it.s.length){
+        if(it.so===false)li.classList.add("sub-fold");
+        var bg=document.createElement("small");bg.className="sc";
+        bg.textContent=(it.so===false?"▸ ":"▾ ")+it.s.filter(function(y){return y.d}).length+"/"+it.s.length;
+        bg.onclick=function(){it.so=it.so===false;sfx(it.so?"lista_abrir":"lista_fechar");commit()};
+        li.appendChild(bg);
+      }
       var mb=ib("⋯",function(){amOpen(l,it,n)});mb.setAttribute("aria-label","Mais opções");li.appendChild(mb);
+
       li.appendChild(x);
       if(it.desc){var ds=document.createElement("div");ds.className="dsc";ds.textContent=it.desc;li.appendChild(ds)}
       if(it.link){var la=mk("a","lk","🔗 "+it.link.replace(/^https:\/\//,"").slice(0,45));la.href=it.link;la.target="_blank";la.rel="noopener";li.appendChild(la)}
@@ -454,6 +467,12 @@ document.querySelectorAll(".pre").forEach(function(b){b.onclick=function(){setMi
 function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function renderPanel(){
   var g=$("drawers");g.textContent="";
+  if(!CFG.drawers.length){
+    var emG=mk("div","hvazio jvazio");
+    emG.appendChild(mk("b","","+ Nova gaveta"));
+    emG.onclick=function(){if(!edG)togG();CFG.drawers.push({e:"📁",n:"Nova gaveta",d:"",u:""});saveCfg();renderPanel();fillDrawersEd($("drawersEd"))};
+    g.appendChild(emG);
+  }
   CFG.drawers.forEach(function(d){
     var c=mk("div","dr");c.setAttribute("role","link");c.tabIndex=0;
     c.appendChild(mk("b","",(d.e?d.e+" ":"")+d.n));c.appendChild(mk("span","",d.d));
@@ -737,7 +756,7 @@ function fillListsEd(c){
       inp("Nome da lista",l.n,"",function(v){l.n=v;save("jv.lists3",lists);render()}),
       btn("▲",function(){if(k>0)swapL(k,k-1)}),
       btn("▼",function(){if(k<lists.length-1)swapL(k,k+1)}),
-      btn("✕",function(){if(!confirm("Apagar a lista “"+l.n+"”"+(l.i.length?" e os "+l.i.length+" itens dela":"")+"?"))return;lists.splice(k,1);if(!lists.length)lists.push({n:"📥 Inbox",i:[]});commit();fillListsEd(c)})]))});
+      btn("✕",function(){if(!confirm("Apagar a lista “"+l.n+"”"+(l.i.length?" e os "+l.i.length+" itens dela":"")+"?"))return;lists.splice(k,1);commit();fillListsEd($("listsEd"))})]))});
 }
 
 function togG(){sfx("editar");edG=!edG;$("drawers").hidden=edG;$("drawersEd").hidden=!edG;$("edG").textContent=edG?"✅":"✏️";if(edG)fillDrawersEd($("drawersEd"))}
@@ -2251,8 +2270,28 @@ document.querySelectorAll("#v-diario .dtabs .pill").forEach(function(x){x.onclic
 addEventListener("hashchange",function(){if(location.hash==="#diario"){scrollTo(0,0);dRender()}});
 dRender();tutApply();dCheck();setInterval(dCheck,15000);
 if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});
+function welcomeCheck(){
+  if(localStorage.getItem("jv.welcomed")||localStorage.getItem("jv.lists3")||localStorage.getItem("jade.cfg"))return;
+  var o=ov(false),bx=mk("div","rbox hq-box");o.appendChild(bx);
+  bx.appendChild(mk("div","hbig","💎"));
+  bx.appendChild(mk("b","hnm","Bem-vindo ao Jade!"));
+  bx.appendChild(mk("p","note","Como você prefere começar?"));
+  var r1=mk("div","hbt");
+  var bZero=btn("✨ Do zero",function(){
+    localStorage.setItem("jv.welcomed","1");
+    lists=[];CFG.drawers=[];CFG.apps=[];
+    saveCfg();commit();renderPanel();o.remove();
+  });
+  var bMod=btn("📦 Modelo pronto",function(){
+    localStorage.setItem("jv.welcomed","1");
+    commit();renderPanel();o.remove();
+  });
+  bMod.className+=" hok";
+  r1.appendChild(bZero);r1.appendChild(bMod);bx.appendChild(r1);
+}
+
 applyBg();renderPanel();buildSettings();tick();tdraw();
-render();applyHideDone();xpRender();
+render();applyHideDone();xpRender();welcomeCheck();
 })();
 
 /* mudar icone jade x safira ao trocar de tema */

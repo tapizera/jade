@@ -1360,7 +1360,8 @@ body:has(.oca-focus) #v-ocarina > * {
 
 .oh-act-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
 .oh-act-l{display:flex;align-items:center;gap:6px}
-.oh-act-row .pill{height:28px!important;padding:0 10px!important;font-size:12.5px!important;display:inline-flex!important;align-items:center!important}
+.oh-act-row .pill{height:2/* posição altura de tudo da home do ocarina, mexe no margin-top */
+8px!important;padding:0 10px!important;font-size:12.5px!important;display:inline-flex!important;align-items:center!important}
 .oh-pg-row{display:flex;gap:4px;margin-top:0!important}
 
 @media (max-width:699px){
@@ -1421,6 +1422,9 @@ body:has(.oca-focus) #v-ocarina > * {
   .ov:has(.oca-list:not(.mode-cards)) .oca-list{max-height:80vh!important;padding:3px!important;box-sizing:border-box!important}
   .oca-tip{font-size:15px!important;margin:2px auto 4px!important;padding:0!important;line-height:1.35!important}
 }
+.jvazio{grid-column:1/-1;cursor:pointer;margin-top:8px}
+li.it .sc{cursor:pointer}
+li.it.sub-fold ul.sub{display:none}
 
 /* posição altura de tudo da home do ocarina, mexe no margin-top */
 @media (min-width:700px){
