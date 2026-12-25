@@ -1224,7 +1224,21 @@ function hEdit(h){
         });
         hSave();o.remove();hRender();alert(cnt+" dias importados da planilha! 🎉");
       };fr.readAsText(fl)};
-      bx.appendChild(rw([btn("📥 Importar planilha (.csv)",function(){csvIn.click()}),csvIn]));
+      var csvOut=btn("📤 Exportar",function(){
+        var ks=Object.keys(HB.log).filter(function(k){return HB.log[k]&&HB.log[k][d.id]&&HB.log[k][d.id]!=="p"}).sort();
+        if(!ks.length){alert("Ainda não há registros de sono pra exportar.");return}
+        var lastM="",lines=["Dia,Dormiu,Duração,Acordou"];
+        ks.forEach(function(k){
+          var sd=hSonoDec(HB.log[k][d.id]);if(!sd)return;
+          var mIdx=parseInt(k.slice(5,7),10)-1,mNm=DMES[mIdx]||"";
+          if(mNm!==lastM){lastM=mNm;lines.push("~ "+mNm+",,,,")}
+          var dur=Math.floor(sd.dur/60)+"h"+("0"+(sd.dur%60)).slice(-2);
+          lines.push(parseInt(k.slice(8,10),10)+","+hHM(sd.s)+","+dur+","+hHM(sd.w));
+        });
+        dl("jade-sono.csv","\uFEFF"+lines.join("\n"),"text/csv;charset=utf-8");
+      });
+      bx.appendChild(mk("p","hlb","Converter pra planilha (.csv)"));
+      bx.appendChild(rw([csvOut,btn("📥 Importar",function(){csvIn.click()}),csvIn]));
     }
     bx.appendChild(mk("p","note","Pausar ou arquivar tira o hábito da semana, mas o histórico fica salvo."))}
   var ft=mk("div","rw ctr"),ok=mk("button","btn","Salvar");ok.type="button";ok.onclick=function(){fim()};
