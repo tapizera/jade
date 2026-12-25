@@ -295,6 +295,7 @@ li.it{row-gap:0}
 #v-ajustes:has(#set.compact) img{margin-left:auto;margin-right:auto}
 #v-ajustes:has(#set.compact) details.lst{display:table!important;margin-left:auto!important;margin-right:auto!important}
 #v-ajustes:has(#set.compact) details.lst[open]{display:block!important;width:100%!important}
+#v-ajustes:has(#set.compact) details.lst summary{justify-content:center}
 #v-ajustes:has(#set.compact) details.lst .rw{justify-content:space-between}
 
 .edbox{margin-top:6px}
@@ -481,6 +482,7 @@ body.v-habitos #hnew{display:grid}
 
 .hbt.p4{grid-template-columns:1fr 1fr 1fr 52px}
 .hbt .hm{padding:12px 0;font-size:20px}
+.hed .rw:has(.hopt){display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:8px 12px}
 .hopt.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .hst{margin:0;font-weight:800;text-align:center;min-height:1.4em}
 .hst.ok{color:var(--ok)}
@@ -884,11 +886,10 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 .oca-n.a{background:#1764d1;color:#fff}
 .oca-n.c{background:#f2b705;color:#5e4200}
 
-#am .rbox{padding:14px 16px;gap:8px;max-height:92vh}
-#am #amt{font-size:16px;line-height:1.25}
-#am #amb{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:none;overflow:visible}
-#am #amb .pill{padding:9px 10px;font-size:14px;min-height:40px}
-#am #amb .pill:nth-child(5),#am #amb .pill:nth-child(6){grid-column:span 2}
+#am .rbox{padding:16px;gap:10px;max-height:92vh}
+#am #amt{font-size:19px;line-height:1.25}
+#am #amb{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:none;overflow:visible}
+#am #amb .pill{padding:10px 12px;font-size:16px;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}
 #am .rw{margin-top:2px}
 
 /* === AJUSTES FINAIS OCARINA & MODAL === */
@@ -1439,6 +1440,8 @@ body:has(.oca-focus) #v-ocarina > * {
 .jvazio{grid-column:1/-1;cursor:pointer;margin-top:8px}
 li.it .sc{cursor:pointer}
 li.it.sub-fold ul.sub{display:none}
+li.it.skip>span,li.sb.skip>span{text-decoration:line-through;opacity:.45;color:var(--mute)}
+li.it.skip input[type=checkbox],li.sb.skip input[type=checkbox]{opacity:.45}
 
 /* posição altura de tudo da home do ocarina, mexe no margin-top */
 @media (min-width:700px){
@@ -1453,4 +1456,26 @@ li.it.sub-fold ul.sub{display:none}
     zoom:1!important;
     transform:translate(-50%,-50%) scale(clamp(0.94, calc(100dvh / 615px), 1.24))!important;
   }
+}
+
+.hc.sono-c{line-height:1.05}
+.hc.sono-c>span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%}
+.hc.sono-c small{font-size:10.5px;font-weight:700;opacity:.88;letter-spacing:-.2px}
+.hc.sono-c b{font-size:14.5px;font-weight:900}
+.hed{gap:9px;padding-top:20px}
+.hed .rw{margin-bottom:4px}
+.hed .hlb{display:flex;align-items:center;gap:10px;text-align:center;font-size:16.5px;color:var(--acc);margin-top:12px}
+.hed .hlb::before,.hed .hlb::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--line) 85%,transparent)}
+.hed .note{text-align:center;margin-top:6px}
+.hed .rw:not(:first-of-type){justify-content:center}
+.sn-card{background:color-mix(in srgb,var(--bg) 26%,transparent);border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:16px;padding:10px 12px;margin:0 auto;width:100%;max-width:360px;display:grid;gap:8px}
+.sn-card .rw{margin:0;justify-content:center}
+.sn-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:340px;margin:0 auto}
+.sn-pair.one{grid-template-columns:minmax(0,170px);justify-content:center}
+.sn-pair input[type=time]{font-size:26px;padding:6px 4px;text-align:center}
+.sn-sel{padding:5px 10px;border-radius:10px;font-size:14px;font-weight:700}
+@media (max-width:699px){
+  .hc.sono-c small{font-size:9px}
+  .hc.sono-c b{font-size:12.5px}
+  .sn-pair input[type=time]{font-size:22px}
 }
