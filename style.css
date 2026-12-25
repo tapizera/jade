@@ -461,7 +461,9 @@ input[type=color]{width:38px;height:30px;padding:0;border:1px solid var(--line);
 .hbt.in{grid-template-columns:1fr auto}
 .hbt .pill{border-radius:14px;padding:12px;text-align:center}
 .hbt input{min-width:0;border-radius:14px}
-.hbt .hok{border-color:var(--ok);color:var(--ok)}
+.hbt .hok{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.hbt .hno{border-color:#ef6a63;color:#ff9b95;background:rgba(239,106,99,.14)}
+.hbt .hpu{border-color:#68b5ff;color:#9ed0ff;background:rgba(104,181,255,.14)}
 .hsk{width:100%;border-radius:14px;padding:12px;color:var(--mute);background:transparent;box-shadow:none}
 #hnew{display:none;position:fixed;right:20px;bottom:24px;z-index:15;width:58px;height:58px;padding:0;border-radius:50%;font-size:32px;line-height:1;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 body.v-habitos #hnew{display:grid}
@@ -1503,8 +1505,8 @@ li.it.skip input[type=checkbox],li.sb.skip input[type=checkbox]{opacity:.45}
 .hc.sono-c>span{display:grid;grid-template-rows:auto 1fr auto;align-items:center;justify-items:stretch;width:100%;height:100%;padding:0}
 .hc.sono-c small{font-size:10px;font-weight:800;letter-spacing:-.2px;padding:3px 2px 2px;line-height:1;text-align:center;background:rgba(0,0,0,.38);color:var(--ink)}
 .hc.sono-c small:last-child{padding:2px 2px 3px}
-.hc.sono-c.full small,.hc.sono-c small.ok,.hc.sono-c.full small.ok,.hc.sono-c.miss small.ok{background:color-mix(in srgb,var(--c) 32%,var(--bg));color:color-mix(in srgb,var(--c) 82%,#fff);box-shadow:none}
-.hc.sono-c small.no,.hc.sono-c.full small.no{background:rgba(120,18,24,.68);color:#ffd6d3;box-shadow:none}
+.hc.sono-c.full small,.hc.sono-c small.ok,.hc.sono-c.full small.ok,.hc.sono-c.miss small.ok{background:color-mix(in srgb,var(--c) 22%,var(--bg));color:color-mix(in srgb,var(--c) 85%,#fff);box-shadow:none}
+.hc.sono-c small.no,.hc.sono-c.full small.no,.hc.sono-c.miss small.no{background:rgba(95,12,18,.82);color:#ffd6d3;box-shadow:none}
 .hc.sono-c b{font-size:15px;font-weight:900;text-align:center}
 .hed{gap:9px;padding-top:20px}
 .hed .rw{margin-bottom:4px}
