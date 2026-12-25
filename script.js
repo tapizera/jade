@@ -523,7 +523,7 @@ function navAjustes(){
     btn(NAV.txt?"✅ Texto":"❌ Texto",function(){NAV.txt=!NAV.txt;applyNav();buildSettings()}),
     btn("↩️ Resetar",function(){if(!confirm("Resetar os ajustes da barra de navegação?"))return;NAV=Object.assign({},NAV_DEF);applyNav();buildSettings()})
   ]));
-  var nd=mk("details","lst");nd.appendChild(mk("summary","","🎚️ Ajustar tamanhos e transparência"));
+  var nd=mk("details","lst");nd.appendChild(mk("summary","","🎚️ Ajustar"));
   nd.appendChild(sl("Transparência",NAV.op,20,90,"%",function(x){NAV.op=x;applyNav()}));
   nd.appendChild(sl("Desfoque",NAV.blur,0,30,"px",function(x){NAV.blur=x;applyNav()}));
   nd.appendChild(sl("Tamanho dos ícones",NAV.s,16,34,"px",function(x){NAV.s=x;applyNav()}));
@@ -546,8 +546,14 @@ function sec(t){var d=mk("div","sec");d.appendChild(mk("h2","",t));return d}
 
 function buildSettings(){
   var S=$("set");S.textContent="";S.className=COMPACT?"compact":"";
+  var vAj=$("v-ajustes"),hdAj=vAj&&vAj.querySelector("h2");
+  if(hdAj){
+    var bCp=$("b-compact");
+    if(!bCp){bCp=btn("",function(){COMPACT=!COMPACT;save("jv.compact",COMPACT);buildSettings()});bCp.id="b-compact";hdAj.appendChild(bCp)}
+    bCp.textContent=COMPACT?"✅ Centralizado":"❌ Centralizado";
+  }
   var a=sec("Você");
-  a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()}),btn(COMPACT?"✅ Compacto (PC)":"⬜ Compacto (PC)",function(){COMPACT=!COMPACT;save("jv.compact",COMPACT);buildSettings()})]));
+  a.appendChild(rw([inp("Seu nome",CFG.name,"",function(v){CFG.name=v;saveCfg();tick()})]));
   S.appendChild(a);
 
   var isSaf=root.getAttribute("data-theme")==="safira";
@@ -567,13 +573,12 @@ function buildSettings(){
     if(isSaf){BG_S="";save("safira.bg","")}else{BG_J="";save("jade.bg","")}
     applyBg();pv.hidden=true;st.textContent="Nenhuma imagem personalizada neste tema."}),f]));
   b.appendChild(pv);b.appendChild(st);b.appendChild(mk("p","note","GIF ou imagem de até 3 MB. Cada tema guarda o seu próprio fundo."));S.appendChild(b);
+  S.appendChild(extraAjustes());
   S.appendChild(navAjustes());
-  var ex=extraAjustes();
-  S.appendChild(ex[0]);
 
   var xps=sec("Sistema de XP");
   var xpd=mk("details","lst");
-  xpd.appendChild(mk("summary","","🔮 Configurar valores de XP"));
+  xpd.appendChild(mk("summary","","🔮 Configurar"));
   function xpRow(lb,key){
     var i=mk("input");i.type="number";i.min="0";i.max="9999";i.step="1";i.value=XPC[key];
     i.onchange=function(){XPC[key]=Math.max(0,Math.round(Number(i.value))||0);i.value=XPC[key];xpcSave()};
@@ -587,16 +592,34 @@ function buildSettings(){
   xpd.appendChild(rw([btn(XPC.tmOn?"⏱️ XP no Timer: ON":"⏱️ XP no Timer: OFF",function(){XPC.tmOn=!XPC.tmOn;xpcSave();buildSettings()}),btn("↩️ Resetar XP padrão",function(){if(!confirm("Voltar os valores de XP pro padrão?"))return;XPC=Object.assign({},XP_DEF);xpcSave();buildSettings()})]));
   xps.appendChild(xpd);
   S.appendChild(xps);
-  S.appendChild(ex[1]);
 
   var z=sec("Backup");
 
   var imp=mk("input");imp.type="file";imp.accept="application/json";imp.hidden=true;
+  var fi=mk("input");fi.type="file";fi.accept=".md,.txt,text/markdown,text/plain";fi.hidden=true;
+  fi.onchange=function(){var fl=fi.files[0];fi.value="";if(!fl)return;var r=new FileReader();
+    r.onload=function(){var L=mdImport(r.result);
+      if(!L.length){alert("Não achei nenhuma lista nesse arquivo");return}
+      var c=L.reduce(function(s,l){return s+l.i.length},0);
+      if(!confirm("Importar "+c+" itens em "+L.length+" lista(s)? Eles são somados às suas listas atuais."))return;
+      L.forEach(function(l){var j=-1;lists.forEach(function(x,q){if(x.n===l.n)j=q});
+        if(j<0){if(lists.length>=12)j=0;else{lists.push({n:l.n,i:[]});j=lists.length-1}}
+        lists[j].i=lists[j].i.concat(l.i)});
+      commit()};
+    r.readAsText(fl)};
+  var qMd=btn("❔",function(){
+    var o=ov(true),bx=mk("div","rbox hq-box"),xb=mk("button","hx","✕");o.appendChild(bx);
+    xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
+    bx.appendChild(xb);bx.appendChild(mk("div","hbig","📝"));bx.appendChild(mk("b","hnm","Backup Notion (.md)"));
+    bx.appendChild(mk("p","note","O Notion não deixa sites soltos conversarem direto com ele (bloqueio de segurança), então a ponte é por arquivo: exporte aqui (⬇️ .md) e arraste pra dentro de uma página do Notion. Pra trazer de lá, exporte a página como Markdown e importe aqui (⬆️ .md)."));
+  });
+  qMd.setAttribute("aria-label","Ajuda sobre backup Notion");
   z.appendChild(rw([btn("⬇️ Exportar",function(){
       var data=JSON.stringify({v:2,cfg:CFG,lists:lists,bg:BG_J,bgS:BG_S,cards:kc,trash:trash,hab:HB,dia:DI,xp:XP,xpc:XPC},null,2);
       var a=mk("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="jade-backup.json";
       document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}),
     btn("⬆️ Importar",function(){imp.click()}),imp]));
+  z.appendChild(rw([btn("⬇️ (.md)",mdExport),btn("⬆️ (.md)",function(){fi.click()}),qMd,fi]));
   imp.onchange=function(){var fl=imp.files[0];if(!fl)return;var r=new FileReader();
     r.onload=function(){try{
       var o=JSON.parse(r.result);if(!o||!Array.isArray(o.lists))throw 0;
@@ -2231,16 +2254,15 @@ function mdImport(txt){
   return out.filter(function(l){return l.i.length})}
 
 function extraAjustes(){
-  var g=sec("Som e Ajuda"),n=sec("Notion"),fi=mk("input");
-
+  var g=sec("Som e Ajuda");
   g.appendChild(rw([
-    btn(SFX_ON?"🔊 Efeitos sonoros: ON":"🔇 Efeitos sonoros: OFF",function(){
+    btn(SFX_ON?"🔊 Sons":"🔇 Sons",function(){
       SFX_ON=!SFX_ON;
       save("jv.sfx",SFX_ON);
       sfx(SFX_ON?"sfx_on":"sfx_off",true);
       buildSettings();
     }),
-    btn(TUT?"🎓 Modo tutorial: ligado":"🎓 Modo tutorial: desligado",function(){
+    btn(TUT?"🎓 Tutorial":"❌ Tutorial",function(){
       TUT=!TUT;
       save("jv.tut",TUT);
       sfx(TUT?"sfx_on":"sfx_off");
@@ -2248,22 +2270,7 @@ function extraAjustes(){
       buildSettings();
     })
   ]));
-
-  g.appendChild(mk("p","note","Com o tutorial ligado aparece um ❔ em cada área. Toque nele pra ver o que ela é e como usar."));
-  fi.type="file";fi.accept=".md,.txt,text/markdown,text/plain";fi.hidden=true;
-  n.appendChild(rw([btn("⬇️ Exportar (.md)",mdExport),btn("⬆️ Importar (.md)",function(){fi.click()}),fi]));
-  fi.onchange=function(){var fl=fi.files[0];fi.value="";if(!fl)return;var r=new FileReader();
-    r.onload=function(){var L=mdImport(r.result);
-      if(!L.length){alert("Não achei nenhuma lista nesse arquivo");return}
-      var c=L.reduce(function(s,l){return s+l.i.length},0);
-      if(!confirm("Importar "+c+" itens em "+L.length+" lista(s)? Eles são somados às suas listas atuais."))return;
-      L.forEach(function(l){var j=-1;lists.forEach(function(x,q){if(x.n===l.n)j=q});
-        if(j<0){if(lists.length>=12)j=0;else{lists.push({n:l.n,i:[]});j=lists.length-1}}
-        lists[j].i=lists[j].i.concat(l.i)});
-      commit()};
-    r.readAsText(fl)};
-  n.appendChild(mk("p","note","O Notion não deixa sites soltos conversarem direto com ele (bloqueio de segurança), então a ponte é por arquivo: exporte aqui e arraste o .md pra dentro de uma página do Notion. Pra trazer de lá, exporte a página como Markdown e importe aqui."));
-  return[g,n]}
+  return g}
 
 document.querySelectorAll("#v-diario .dtabs .pill").forEach(function(x){x.onclick=function(){if(dTab!==x.dataset.d){dTab=x.dataset.d;sfx(dTab);dRender()}}});
 
