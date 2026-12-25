@@ -894,6 +894,7 @@ function hClean(o){o=o||{};var out={h:[],log:{}};
     var tp=(x.tp==="h"||x.tp==="r"||x.tp==="s")?x.tp:"n";
     var xpObj={id:sx(x.id,30),n:sx(x.n,60),e:sx(x.e,12),c:/^#[0-9a-f]{6}$/i.test(x.c)?x.c:HCOR[0],d:d,q:!!x.q,tp:tp,hd:x.hd==="after"?"after":"before",u:sx(x.u,20),m:tp==="h"?Math.min(1439,hNum(x.m)):(hNum(x.m)||1),st:(x.st==="p"||x.st==="x")?x.st:"a"};
     if(tp==="s"){
+      xpObj.mx=typeof x.mx==="number"&&x.mx>=xpObj.m?Math.min(18,x.mx):10;
       xpObj.sMd=(x.sMd==="after"||x.sMd==="between")?x.sMd:"before";
       xpObj.sMin=typeof x.sMin==="number"?x.sMin:1380;
       xpObj.sMax=typeof x.sMax==="number"?x.sMax:90;
@@ -928,19 +929,20 @@ function hSonoRuleOk(m,md,a,b,isNight){
   return mm<=bb;
 }
 function hHoraOk(h,m){return h.hd==="after"?m>=h.m:m<=h.m}
-function hDone(h,v){if(h.tp==="s"){var d=hSonoDec(v);return !!d&&d.hrs>=h.m}if(h.tp==="r")return v===0;if(h.tp==="h")return v>0&&hHoraOk(h,v-1);return h.q?v>=h.m:v>0}
-function hMiss(h,v){if(h.tp==="s"){var d=hSonoDec(v);return !!d&&d.hrs<h.m}if(h.tp==="r")return v>0;return h.tp==="h"&&v>0&&!hHoraOk(h,v-1)}
+function hSonoHrsOk(h,hrs){var mn=h.m||8,mx=h.mx!=null?h.mx:10;return hrs>=mn&&hrs<=mx}
+function hDone(h,v){if(h.tp==="s"){var d=hSonoDec(v);return !!d&&hSonoHrsOk(h,d.hrs)}if(h.tp==="r")return v===0;if(h.tp==="h")return v>0&&hHoraOk(h,v-1);return h.q?v>=h.m:v>0}
+function hMiss(h,v){if(h.tp==="s"){var d=hSonoDec(v);return !!d&&!hSonoHrsOk(h,d.hrs)}if(h.tp==="r")return v>0;return h.tp==="h"&&v>0&&!hHoraOk(h,v-1)}
 function hMin(s){var m=/^(\d{1,2}):(\d{2})$/.exec(String(s).trim());if(!m)return -1;var a=+m[1],b=+m[2];return a>23||b>59?-1:a*60+b}
 function hHM(x){x=Math.round(x);return ("0"+Math.floor(x/60)).slice(-2)+":"+("0"+(x%60)).slice(-2)}
 
 // agr dá XP
 function hWeekFull(h,k){
-  var d=new Date(k+"T12:00:00"),m=new Date(d);
+  var d=new Date(k+"T12:00:00"),m=new Date(d),tk=hKey(new Date());
   m.setDate(m.getDate()-((m.getDay()+6)%7));
   var prev=0,feitos=0;
   for(var i=0;i<7;i++){
-    var dk=hKey(hDay(m,i)),sk=hSkip(h,dk);
-    if(h.d[i]&&!sk){prev++;if(hDone(h,hVal(h,dk)))feitos++}
+    var dk=hKey(hDay(m,i)),sk=hSkip(h,dk),fut=h.tp==="r"&&dk>tk;
+    if(h.d[i]&&!sk){prev++;if(!fut&&hDone(h,hVal(h,dk)))feitos++}
   }
   return prev>0&&feitos===prev;
 }
@@ -948,7 +950,7 @@ function hWeekFull(h,k){
 function hCalcXP(h,v){
   if(v==="p"||!v||v<=0||h.tp==="r")return 0;
   var base=(typeof h.xp==="number")?h.xp:XPC.hab;
-  if(h.tp==="s"){var d=hSonoDec(v);return d?Math.ceil(Math.min(1,d.hrs/h.m)*base):0}
+  if(h.tp==="s"){var d=hSonoDec(v);if(!d)return 0;var mn=h.m||8,mx=h.mx!=null?h.mx:10;return d.hrs>mx?Math.ceil(Math.max(0,mx/d.hrs)*base):Math.ceil(Math.min(1,d.hrs/mn)*base)}
   if(h.tp==="h")return hHoraOk(h,v-1)?base:0;
   if(h.q)return Math.ceil(Math.min(1,v/h.m)*base);
   return base;
@@ -972,7 +974,7 @@ addEventListener("keydown",function(e){if(e.key!=="Escape")return;var o=document
 function hRow(h,mon,tk){
   var r=mk("div","hrow"),inf=mk("div","hinfo"),ds=mk("div","hdays"),feitos=0,prev=0,tm=h.tp==="h",rv=h.tp==="r",sn=h.tp==="s";
   [0,1,2,3,4,5,6].forEach(function(i){
-    var dd=hDay(mon,i),k=hKey(dd),v=hVal(h,k),sk=hSkip(h,k),on=h.d[i],fut=rv&&k>tk,ok=!sk&&!fut&&hDone(h,v),ms=!sk&&hMiss(h,v);
+    var dd=hDay(mon,i),k=hKey(dd),v=hVal(h,k),sk=hSkip(h,k),on=h.d[i],fut=rv&&k>tk,ok=!sk&&!fut&&hDone(h,v),ms=!sk&&!fut&&hMiss(h,v);
     var c=mk("button","hc"+(sn?" sono-c":"")+(on?"":" off")+(k===tk?" hoje":"")+(ok?" full":"")+(ms?" miss":"")+(sk?" skip":""));c.type="button";
     c.style.setProperty("--c",h.c);
     c.style.setProperty("--f",(tm||rv||sn)?(ok?"100%":"0%"):Math.round((h.q?Math.min(1,v/h.m):(v>0?1:0))*100)+"%");
@@ -983,11 +985,14 @@ function hRow(h,mon,tk){
     else if(sn){
       var sd=hSonoDec(v);
       if(sd){
-        sp.appendChild(mk("small","",hHM(sd.s)));
+        var okS=hSonoRuleOk(sd.s,h.sMd||"before",h.sMin!=null?h.sMin:1380,h.sMax!=null?h.sMax:90,true);
+        var okW=hSonoRuleOk(sd.w,h.wMd||"between",h.wMin!=null?h.wMin:480,h.wMax!=null?h.wMax:600,false);
+        sp.appendChild(mk("small",okS?"ok":"no",hHM(sd.s)));
         sp.appendChild(mk("b","",Math.floor(sd.dur/60)+"h"+("0"+(sd.dur%60)).slice(-2)));
-        sp.appendChild(mk("small","",hHM(sd.w)));
+        sp.appendChild(mk("small",okW?"ok":"no",hHM(sd.w)));
       }
-    }else if(rv)sp.textContent=ms?"✕":(ok?"✓":"");
+    }
+    else if(rv)sp.textContent=ms?"✕":(ok?"✓":"");
     else if(tm)sp.textContent=v?hHM(v-1):"";
     else if(h.q)sp.textContent=v?hFmt(v):"";
     else sp.textContent=ok?"✓":"";
@@ -1001,7 +1006,8 @@ function hRow(h,mon,tk){
     if(sn){
       var sLbl=h.sMd==="between"?hHM(h.sMin!=null?h.sMin:1380)+"-"+hHM(h.sMax):(h.sMd==="after"?"≥":"≤")+hHM(h.sMd==="after"?(h.sMin!=null?h.sMin:1380):h.sMax);
       var wLbl=h.wMd==="before"?"≤"+hHM(h.wMax):(h.wMd==="after"?"≥"+hHM(h.wMin):hHM(h.wMin)+"-"+hHM(h.wMax));
-      snTxt="meta "+hFmt(h.m)+"h · dormir "+sLbl+" · acordar "+wLbl;
+      var mxV=h.mx!=null?h.mx:10;
+      snTxt="meta "+hFmt(h.m)+"h–"+hFmt(mxV)+"h · dormir "+sLbl+" · acordar "+wLbl;
     }
     tx.appendChild(mk("small","",sn?snTxt:(tm?(h.hd==="after"?"depois de ":"antes de ")+hHM(h.m):"meta "+hFmt(h.m)+(h.u?" "+h.u:""))));
   }
@@ -1031,9 +1037,9 @@ function hSono(h,k,dd){
   function calc(){
     var m1=hMin(t1.value),m2=hMin(t2.value);
     if(m1<0||m2<0){st.textContent="";cnd.textContent="";return -1}
-    var dur=m2>=m1?(m2-m1):(1440-m1+m2),hrs=dur/60,ok=hrs>=h.m;
+    var dur=m2>=m1?(m2-m1):(1440-m1+m2),hrs=dur/60,ok=hSonoHrsOk(h,hrs),mxV=h.mx!=null?h.mx:10;
     st.className="hst "+(ok?"ok":"no");
-    st.textContent=(ok?"✅ ":"❌ ")+Math.floor(dur/60)+"h"+("0"+(dur%60)).slice(-2)+" dormidas (meta "+hFmt(h.m)+"h)";
+    st.textContent=(ok?"✅ ":"❌ ")+Math.floor(dur/60)+"h"+("0"+(dur%60)).slice(-2)+" dormidas (meta "+hFmt(h.m)+"h–"+hFmt(mxV)+"h)";
     var okS=hSonoRuleOk(m1,h.sMd||"before",h.sMin!=null?h.sMin:1380,h.sMax!=null?h.sMax:90,true);
     var okW=hSonoRuleOk(m2,h.wMd||"between",h.wMin!=null?h.wMin:480,h.wMax!=null?h.wMax:600,false);
     cnd.textContent=(okS?"🌙 Dormiu no horário ✓":"🌙 Dormiu fora ✓".replace("✓","✕"))+" · "+(okW?"⛅ Acordou na janela ✓":"⛅ Acordou fora ✕");
@@ -1111,8 +1117,13 @@ function hEdit(h){
   bx.appendChild(pr);bx.appendChild(dw);paint();
   if(d.tp==="s"){
     bx.appendChild(mk("p","hlb","Regras do Sono"));
-    var c1=mk("div","sn-card"),sr1=mk("div","rw"),smi=mk("input","sm");smi.type="text";smi.inputMode="decimal";smi.value=hFmt(d.m);smi.oninput=function(){d.m=hNum(smi.value)||8};
-    sr1.appendChild(mk("span","","Meta de horas:"));sr1.appendChild(smi);c1.appendChild(sr1);bx.appendChild(c1);
+    var c1=mk("div","sn-card"),sr1=mk("div","rw"),smi=mk("input","sm"),smx=mk("input","sm");
+    smi.type="text";smi.inputMode="decimal";smi.value=hFmt(d.m||8);smi.setAttribute("aria-label","Mínimo de horas");
+    smx.type="text";smx.inputMode="decimal";smx.value=hFmt(d.mx!=null?d.mx:10);smx.setAttribute("aria-label","Máximo de horas");
+    function syncH(){var a=hNum(smi.value)||8,b=hNum(smx.value)||10;if(b<a)b=a;d.m=a;d.mx=b}
+    smi.oninput=smx.oninput=syncH;
+    sr1.appendChild(mk("span","","Meta de horas:"));sr1.appendChild(smi);sr1.appendChild(mk("span","note","até"));sr1.appendChild(smx);
+    c1.appendChild(sr1);bx.appendChild(c1);
 
     function makeModeSel(val,onChg){
       var s=mk("select","sn-sel");
@@ -1193,7 +1204,7 @@ function hEdit(h){
   function mark(){sw.forEach(function(b,i){b.classList.toggle("on",d.c.toLowerCase()===HCOR[i])})}
   ci.oninput=function(){d.c=ci.value;mark()};cr.appendChild(ci);mark();bx.appendChild(cr);
   function fim(st){
-    if(st)d.st=st;d.n=d.n.trim();d.e=d.e.trim();d.u=d.u.trim();if(d.tp!=="h")d.m=d.m||1;
+    if(st)d.st=st;d.n=d.n.trim();d.e=d.e.trim();d.u=d.u.trim();if(d.tp!=="h")d.m=d.m||1;if(d.tp==="s")d.mx=Math.max(d.m,d.mx!=null?d.mx:10);
     if(!d.n){alert("Dê um nome ao hábito");return}
     if(!d.d.some(Boolean)){alert("Escolha pelo menos um dia");return}
     if(nw)HB.h.push(d);else HB.h[HB.h.indexOf(h)]=d;
