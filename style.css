@@ -434,11 +434,12 @@ input[type=range]{width:100%;accent-color:var(--acc);display:block;margin:6px 0 
 .hvazio{display:grid;gap:4px;padding:26px 8px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:var(--r)}
 .hvazio b{color:var(--ink);font-size:18px}
 .ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:16px}
-.hed{width:min(450px,100%);max-height:calc(100dvh - 32px);overflow:auto;justify-items:stretch;position:relative;padding-top:24px}
+.hed{width:min(450px,100%);max-width:100%;max-height:calc(100dvh - 32px);overflow-x:hidden;overflow-y:auto;justify-items:stretch;position:relative;padding-top:24px;box-sizing:border-box}
+.hed>*,.hq-box>*,.hbt>*,.sn-card,.sn-card .rw{min-width:0;max-width:100%;box-sizing:border-box}
 .hed h2{margin:0;padding-right:36px}
 .hlb{margin:6px 0 0;font-weight:800;color:var(--mute);font-size:14px}
-.hdsel{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.hdb{padding:10px 0;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:13px}
+.hdsel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hdb{padding:10px 0;min-width:0;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:12px}
 .hdb.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .hsw{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid transparent}
 .hsw.on{border-color:var(--ink)}
@@ -491,7 +492,14 @@ body.v-habitos #hnew{display:grid}
 .hst.no{color:#ef6a63}
 .hc.miss{border-color:#ef6a63}
 .hc.miss::before{height:100%;background:#ef6a63;opacity:.4}
-input[type=time]{width:100%;font:800 34px "Rajdhani",var(--font);text-align:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px}
+input[type=time]{width:100%;min-width:0;box-sizing:border-box;font:800 34px "Rajdhani",var(--font);text-align:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px}
+@media (max-width:699px){
+  .ov{padding:10px}
+  .hed,.hq-box{padding-left:14px;padding-right:14px}
+  input[type=time]{font-size:22px;padding:8px 4px}
+  .hbt input[type=time],.sn-card input[type=time]{font-size:18px;padding:8px 2px}
+  .hbt .pill,.hbt button{padding-left:8px;padding-right:8px;font-size:14px}
+}
 
 .hvazio{cursor:pointer}
 .hrow{position:relative}

@@ -1036,6 +1036,7 @@ function hRev(h,k){
 }
 
 function hSono(h,k,dd){
+  dd=dd||new Date(k+"T12:00:00");
   var o=ov(true),bx=mk("div","rbox hq-box"),hj=k===hKey(new Date());o.appendChild(bx);
   var xb=mk("button","hx","✕");xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};bx.appendChild(xb);
   bx.appendChild(mk("div","hbig",h.e||"😴"));
@@ -1070,6 +1071,7 @@ function hSono(h,k,dd){
 }
 
 function hHora(h,k,dd){
+  dd=dd||new Date(k+"T12:00:00");
   var o=ov(true),bx=mk("div","rbox hq-box"),hj=k===hKey(new Date());o.appendChild(bx);
   var xb=mk("button","hx","✕");xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};bx.appendChild(xb);
   bx.appendChild(mk("div","hbig",h.e||"•"));
@@ -1089,6 +1091,7 @@ function hHora(h,k,dd){
   r2.appendChild(btn("↺ Reiniciar",function(){hSet(h,k,0);o.remove()}));bx.appendChild(r2)}
 
 function hQtd(h,k,dd){
+  dd=dd||new Date(k+"T12:00:00");
   var o=ov(true),bx=mk("div","rbox hq-box"),hj=k===hKey(new Date()),u=h.u?" "+h.u:"";o.appendChild(bx);
   var xb=mk("button","hx","✕");xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};bx.appendChild(xb);
   bx.appendChild(mk("div","hbig",h.e||"•"));
@@ -1202,7 +1205,7 @@ function hEdit(h){
     [["n","✅ Só Check"],["q","🔢 Quantidade"],["h","⏰ Horário"],["r","🚫 Abandonar"]].forEach(function(x){var b=btn(x[1],function(){setM(x[0])});b.classList.add("hopt");bs[x[0]]=b;md.appendChild(b)});
     modo();
     bx.appendChild(md);bx.appendChild(qr);bx.appendChild(tr);
-    bx.appendChild(mk("p","note","🔢 Quantidade: vários toques. ⏰ Horário: antes ou depois do limite. 🚫 Abandonar: começa ganho; toque se recair."));
+    bx.appendChild(mk("p","note","🔢 Quantidade: vários toques. ⏰ Horário: antes ou depois do limite. 🚫 Abandonar: marque ✓ se conseguiu ou ✕ se recaiu."));
   }
   bx.appendChild(mk("p","hlb","Recompensa (XP ao concluir 100%)"));
   var xpr=mk("div","rw"),xpi=mk("input","sm");
@@ -1517,6 +1520,9 @@ var OCA_SONGS=[
     "D:2.5","F:1.5","D:1.5",
     "A:2.5","F:2.5","D:2.5"
   ],nm:"🏜️ Requiem of Spirit"},
+  {seq:"",full:[
+
+  ],nm:"☠️ Megalovania"}
 ];
 
 var OCA_NMAP={D:["A","a"],F:["▼","c"],A:["►","c"],B:["","c"],D2:["▲","c"]};
