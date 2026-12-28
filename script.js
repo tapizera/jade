@@ -92,6 +92,15 @@ function addXP(pts,som){
 }
 function applyNav(){var r=root.style;root.setAttribute("data-nav",NAV.m);root.setAttribute("data-txt",NAV.txt?"1":"0");root.setAttribute("data-hud",NAV.hud==="ring"?"ring":"bar");r.setProperty("--nav-op",NAV.op+"%");r.setProperty("--nav-blur",NAV.blur+"px");r.setProperty("--nav-icon",NAV.s+"px");r.setProperty("--nav-h",NAV.h+"px");save("jv.nav2",NAV)}
 applyNav();
+(function(){
+  var cr=document.querySelector(".hero .core");
+  if(cr)cr.onclick=function(){
+    NAV.hud=NAV.hud==="ring"?"bar":"ring";
+    applyNav();
+    sfx("hud");
+    if($("v-ajustes")&&!$("v-ajustes").hidden)buildSettings();
+  };
+})();
 
 /* abas */ 
 function on(id,fn){var e=$(id);if(e)e.onclick=fn}

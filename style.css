@@ -781,94 +781,49 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   #v-relaxar .snd { width: 100% !important; justify-content: center !important; }
 }
 
+.hero .core { cursor: pointer !important; }
+
+/* Transforma o card da rodela em Barra HUD moderna (PC + mobile) */
+:root[data-hud="bar"] .hero .core {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  padding: 14px 16px !important;
+  gap: 8px !important;
+  text-align: left !important;
+}
+:root[data-hud="bar"] .hero .reactor { width: auto !important; height: auto !important; margin: 0 !important; }
+:root[data-hud="bar"] .hero .reactor svg { display: none !important; }
+:root[data-hud="bar"] .hero .core .center,
+:root[data-hud="bar"] .hero .reactor > div { position: static !important; transform: none !important; display: flex !important; align-items: baseline !important; gap: 6px !important; }
+:root[data-hud="bar"] .hero .big { font-size: 26px !important; line-height: 1 !important; }
+:root[data-hud="bar"] .hero .lbl { font-size: 13px !important; transform: none !important; }
+:root[data-hud="bar"] .hero .status { margin: 0 !important; font-size: 13px !important; color: var(--mute) !important; }
+:root[data-hud="bar"] .hero .core::before { content: attr(data-pct) " concluído" !important; font-size: 20px !important; font-weight: 800 !important; color: var(--acc) !important; line-height: 1 !important; }
+@property --shine { syntax: "<percentage>"; inherits: false; initial-value: -30%; }
+:root[data-hud="bar"] .hero .core::after {
+  content: "" !important;
+  width: 100% !important;
+  height: 8px !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(90deg, transparent calc(var(--shine) - 18%), rgba(255, 255, 255, 0.65) var(--shine), transparent calc(var(--shine) + 18%)) 0 0 / var(--pct, 0%) 100% no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--acc) 45%, var(--bg)) 0%, var(--acc) 100%) 0 0 / var(--pct, 0%) 100% no-repeat,
+    var(--track) !important;
+  animation: barShine 2.4s ease-in-out infinite !important;
+  margin-top: 2px !important;
+}
+@keyframes barShine { 0% { --shine: -25%; } 100% { --shine: 125%; } }
+
+:root[data-hud="bar"] .xphud { order: 2 !important; }
+
 @media (max-width: 699px) {
-  :root[data-hud="bar"] .hero {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 10px !important;
-  }
-
-  /* Transforma o card da rodela em Barra HUD moderna */
-  :root[data-hud="bar"] .hero .core {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    justify-content: space-between !important;
-    align-items: baseline !important;
-    padding: 14px 16px !important;
-    gap: 8px !important;
-    text-align: left !important;
-  }
-  :root[data-hud="bar"] .hero .reactor {
-    width: auto !important;
-    height: auto !important;
-    margin: 0 !important;
-  }
-  :root[data-hud="bar"] .hero .reactor svg {
-    display: none !important;
-  }
-  :root[data-hud="bar"] .hero .core .center,
-  :root[data-hud="bar"] .hero .reactor > div {
-    position: static !important;
-    transform: none !important;
-    display: flex !important;
-    align-items: baseline !important;
-    gap: 6px !important;
-  }
-  :root[data-hud="bar"] .hero .big { font-size: 26px !important; line-height: 1 !important; }
-  :root[data-hud="bar"] .hero .lbl { font-size: 13px !important; transform: none !important; }
-  :root[data-hud="bar"] .hero .status { margin: 0 !important; font-size: 13px !important; color: var(--mute) !important; }
-
-  /* Mostra "40% concluído" na esquerda da Barra HUD */
-  :root[data-hud="bar"] .hero .core::before {
-    content: attr(data-pct) " concluído" !important;
-    font-size: 20px !important;
-    font-weight: 800 !important;
-    color: var(--acc) !important;
-    line-height: 1 !important;
-  }
-
-  /* Faixa dinâmica de progresso na base do card */
-  :root[data-hud="bar"] .hero .core::after {
-    content: "" !important;
-    width: 100% !important;
-    height: 8px !important;
-    border-radius: 999px !important;
-    background: linear-gradient(
-      90deg,
-      var(--acc) 0%,
-      var(--acc) var(--pct, 0%),
-      var(--track) var(--pct, 0%),
-      var(--track) 100%
-    ) !important;
-    margin-top: 2px !important;
-    transition: background 0.35s ease !important;
-  }
-
-  :root[data-hud="bar"] .xphud {
-    order: 2 !important;
-  }
-
-  :root[data-hud="bar"] .side {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-  :root[data-hud="bar"] .side .timer {
-    min-height: 78px !important;
-    padding: 10px 6px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: center !important;
-  }
-  :root[data-hud="bar"] .side .timer h2 {
-    flex-direction: column !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    font-size: 13px !important;
-    line-height: 1.15 !important;
-  }
+  :root[data-hud="bar"] .hero { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; }
+  :root[data-hud="bar"] .side { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  :root[data-hud="bar"] .side .timer { min-height: 78px !important; padding: 10px 6px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; }
+  :root[data-hud="bar"] .side .timer h2 { flex-direction: column !important; justify-content: center !important; gap: 6px !important; font-size: 13px !important; line-height: 1.15 !important; }
   :root[data-hud="bar"] .side .ico { font-size: 24px !important; }
   :root[data-hud="bar"] .side .ttl span { display: inline !important; }
   :root[data-hud="bar"] .side .timer .note { display: none !important; }
@@ -876,13 +831,25 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
 /* === BARRA DOURADA DE XP (PC + MOBILE) === */
 .xphud {
+  position: relative;
   width: 100%;
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  border-top: 0;
   display: grid;
   gap: 5px;
 }
+.xphud::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--acc) 55%, var(--line)) 0 6px, transparent 6px 14px) 0 0 / 14px 100% repeat-x;
+  animation: divDash 1.6s linear infinite;
+}
+@keyframes divDash { to { background-position: 14px 0; } }
 .xptop {
   display: flex;
   justify-content: space-between;
@@ -899,12 +866,26 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
   overflow: hidden;
 }
 .xpfill {
+  position: relative;
+  overflow: hidden;
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--warm), #fde047);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--warm) 60%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--warm) 35%, #2b1d04), var(--warm) 72%, #fde047);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--warm) 45%, transparent);
   transition: width 0.45s ease;
+}
+.xpfill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-100%);
+  animation: xpShine 2.4s ease-in-out infinite;
+}
+@keyframes xpShine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
 }
 
 /* Ocultar concluídos sem tirar da posição e badge de data/hora */
