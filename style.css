@@ -705,7 +705,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 
 @media (max-width: 699px) {
   h2:has(#roll) { font-size: 18px !important; gap: 5px !important; }
-  #roll, #edL { height: 34px !important; padding: 0 9px !important; font-size: 13px !important; }
+  #roll, #edL, #addL { height: 34px !important; padding: 0 9px !important; font-size: 13px !important; }
 
   .side .timer {
     padding: 12px !important;
