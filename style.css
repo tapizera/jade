@@ -452,7 +452,9 @@ input[type=color]{width:38px;height:30px;padding:0;border:1px solid var(--line);
 .hh-pg{color:var(--mute);font-weight:700;font-size:15px}
 .hh-pg .pb{flex:1;width:auto}
 .hx{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:18px;z-index:2}
-.hq-box{position:relative;width:min(380px,100%);padding:26px 18px 18px;gap:10px}
+.hq-box{position:relative;width:min(380px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;scrollbar-width:none;padding:26px 18px 18px;gap:10px}
+.hq-box::-webkit-scrollbar{display:none}
+.hq-box ul{max-height:min(36vh,300px)!important;overflow-y:auto!important;padding-right:4px}
 .hbig{width:76px;height:76px;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 50%,transparent);display:grid;place-items:center;font-size:40px}
 .hnm{font-size:19px;text-align:center}
 .hnum{display:flex;align-items:baseline;justify-content:center;gap:8px;color:var(--mute)}
@@ -486,12 +488,14 @@ body.v-habitos #hnew{display:grid}
 .hbt.p4{grid-template-columns:1fr 1fr 1fr 52px}
 .hbt .hm{padding:12px 0;font-size:20px}
 .hed .rw:has(.hopt){display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:8px 12px}
+.hed .rw:has(.hopt[hidden]) .hopt:nth-child(5){grid-column:1/-1;justify-self:center;min-width:136px}
 .hq-box ul{margin:2px 0;padding:0;list-style:none}
 .hq-box li.it{padding:8px 2px;align-items:center}
 .hq-box li.it input{margin-top:0;width:20px;height:20px}
 @media (max-width:699px){
-  .hed .rw:has(.hopt){grid-template-columns:1fr 1fr;width:100%}
-  .hed .hopt{width:100%;justify-content:center;padding:9px 6px;font-size:13.5px}
+  .hed .rw:has(.hopt){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:center;gap:8px 12px;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  .hed .rw:has(.hopt) .hopt{width:100%;justify-content:center}
+  .hed .rw:has(.hopt[hidden]) .hopt:nth-child(5){grid-column:1/-1;justify-self:center;width:auto;min-width:130px}
   .hed input[type=text]{min-width:0}
   .hed .rw .pill{padding:8px 10px}
 }

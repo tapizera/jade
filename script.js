@@ -893,7 +893,7 @@ function hClean(o){o=o||{};var out={h:[],log:{}};
     var d=Array.isArray(x.d)?x.d.slice(0,7).map(function(v){return !!v}):[];while(d.length<7)d.push(true);
     var tp=(x.tp==="h"||x.tp==="r"||x.tp==="s"||x.tp==="l")?x.tp:"n";
     var xpObj={id:sx(x.id,30),n:sx(x.n,60),e:sx(x.e,12),c:/^#[0-9a-f]{6}$/i.test(x.c)?x.c:HCOR[0],d:d,q:!!x.q,tp:tp,hd:x.hd==="after"?"after":"before",u:sx(x.u,20),m:tp==="h"?Math.min(1439,hNum(x.m)):(hNum(x.m)||1),st:(x.st==="p"||x.st==="x")?x.st:"a"};
-    if(tp==="l")xpObj.it=(Array.isArray(x.it)?x.it:[]).slice(0,20).map(function(s){return sx(s,80)}).filter(Boolean);
+    if(tp==="l"){xpObj.it=(Array.isArray(x.it)?x.it:[]).slice(0,20).map(function(s){return sx(s,80)}).filter(Boolean);xpObj.num=!!x.num}
     if(tp==="s"){
       xpObj.mx=typeof x.mx==="number"&&x.mx>=xpObj.m?Math.min(18,x.mx):10;
       xpObj.sMd=(x.sMd==="after"||x.sMd==="between")?x.sMd:"before";
@@ -1134,21 +1134,21 @@ function hList(h,k,dd){
   bx.appendChild(mk("b","hnm",h.n));
   bx.appendChild(mk("small","note",hj?"Hoje":HDIAL[(dd.getDay()+6)%7]+", "+dd.getDate()+" "+HMES[dd.getMonth()]));
   var pb=mk("span","pb big"),pf=mk("i"),fl=mk("small","note"),ul=mk("ul");
-  pf.style.background=h.c;pb.appendChild(pf);ul.style.cssText="width:100%;text-align:left;margin:4px 0";
+  pf.style.background=h.c;pb.appendChild(pf);ul.style.cssText="width:100%;text-align:left;margin:4px 0;max-height:42vh;overflow-y:auto;padding-right:4px";
   function draw(){
     var mask=hVal(h,k),dn=0;ul.textContent="";
     items.forEach(function(txt,idx){
       var on=!!(mask&(1<<idx));if(on)dn++;
       var li=mk("li","it"+(on?" done":"")),cb=mk("input");cb.type="checkbox";cb.checked=on;
       cb.onchange=function(){var m2=hVal(h,k);m2=cb.checked?(m2|(1<<idx)):(m2&~(1<<idx));hSet(h,k,m2);draw()};
-      li.appendChild(cb);li.appendChild(mk("span","",txt));ul.appendChild(li);
+      li.appendChild(cb);li.appendChild(mk("span","",(h.num?(idx+1)+". ":"")+txt));ul.appendChild(li);
     });
     pf.style.width=(items.length?Math.round(dn/items.length*100):0)+"%";
     fl.textContent=dn>=items.length?"Tudo concluído 🎉":dn+" de "+items.length+" feitos";
   }
   bx.appendChild(pb);bx.appendChild(fl);bx.appendChild(ul);
   var r1=mk("div","hbt"),mt=btn("✓ Marcar tudo",function(){hSet(h,k,(1<<items.length)-1);o.remove()});mt.className+=" hok";
-  r1.appendChild(mt);r1.appendChild(btn("Fechar",function(){o.remove()}));bx.appendChild(r1);
+  r1.appendChild(mt);r1.appendChild(btn("Continuo depois",function(){o.remove()}));bx.appendChild(r1);
   var r2=mk("div","hbt");
   r2.appendChild(btn("⊘ Pular "+(hj?"hoje":"este dia"),function(){hSet(h,k,"p");o.remove()}));
   r2.appendChild(btn("↺ Reiniciar",function(){hSet(h,k,0);o.remove()}));bx.appendChild(r2);
@@ -1248,17 +1248,31 @@ function hEdit(h){
         ]));
       });
     }
-    function addSubItem(){var v=lIn.value.trim();if(!v||d.it.length>=20)return;d.it.push(v);lIn.value="";drawSubEd()}
+    function addSubLines(raw){
+      String(raw||"").split(/\r?\n/).forEach(function(line){
+        var v=line.replace(/^\s*(?:[-*•+]|\d+[.)]|\[[ xX]?\])\s*/,"").trim().slice(0,80);
+        if(v&&d.it.length<20)d.it.push(v);
+      });
+      drawSubEd();
+    }
+    function addSubItem(){if(!lIn.value.trim())return;addSubLines(lIn.value);lIn.value=""}
+    lIn.onpaste=function(e){
+      var txt=(e.clipboardData||window.clipboardData).getData("text");
+      if(txt&&/\r?\n/.test(txt)){e.preventDefault();addSubLines(txt);lIn.value=""}
+    };
     lIn.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();addSubItem()}};
+    var numBtn=btn(d.num?"🔢 Numerar: ON":"🔢 Numerar: OFF",function(){d.num=!d.num;numBtn.textContent=d.num?"🔢 Numerar: ON":"🔢 Numerar: OFF"});
+    numBtn.classList.add("hopt");
     lAddRow.appendChild(lIn);lAddRow.appendChild(btn("＋",addSubItem));
     lr.appendChild(lList);lr.appendChild(lAddRow);drawSubEd();
 
-    function modo(){var t=(d.tp==="h"||d.tp==="r"||d.tp==="l")?d.tp:(d.q?"q":"n");qr.hidden=t!=="q";tr.hidden=t!=="h";lr.hidden=t!=="l";Object.keys(bs).forEach(function(x){bs[x].classList.toggle("on",x===t)})}
+    function modo(){var t=(d.tp==="h"||d.tp==="r"||d.tp==="l")?d.tp:(d.q?"q":"n");qr.hidden=t!=="q";tr.hidden=t!=="h";lr.hidden=t!=="l";numBtn.hidden=t!=="l";Object.keys(bs).forEach(function(x){bs[x].classList.toggle("on",x===t)})}
     function setM(t){
       if(t==="h"&&d.tp!=="h"){d.m=420;ti.value=hHM(420)}
       if(t==="q"&&d.tp==="h"){d.m=1;mi.value=hFmt(1)}
       d.tp=(t==="h"||t==="r"||t==="l")?t:"n";d.q=(t==="q"||t==="h");modo()}
     [["n","✅ Só Check"],["q","🔢 Quantidade"],["h","⏰ Horário"],["r","🚫 Abandonar"],["l","☑️ Lista"]].forEach(function(x){var b=btn(x[1],function(){setM(x[0])});b.classList.add("hopt");bs[x[0]]=b;md.appendChild(b)});
+    md.appendChild(numBtn);
     modo();
     bx.appendChild(md);bx.appendChild(qr);bx.appendChild(tr);bx.appendChild(lr);
     bx.appendChild(mk("p","note","🔢 Quantidade: vários toques. ⏰ Horário: antes ou depois do limite. 🚫 Abandonar: ✓ ou ✕. ☑️ Lista: vários subitens recorrentes."));
