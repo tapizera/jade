@@ -581,8 +581,8 @@ function buildSettings(){
     applyBg();pv.hidden=true;st.textContent="Nenhuma imagem personalizada neste tema."}),f]));
   b.appendChild(pv);b.appendChild(st);b.appendChild(mk("p","note","GIF ou imagem de até 3 MB. Cada tema guarda o seu próprio fundo."));
   c1.appendChild(b);
-  var nv=navAjustes();nv.classList.add("aj-nav");c2.appendChild(nv);
   c2.appendChild(extraAjustes());
+  var nv=navAjustes();nv.classList.add("aj-nav");c2.appendChild(nv);
 
   var xps=sec("Sistema de XP");
   var xpd=mk("details","lst");
@@ -806,7 +806,8 @@ function fillListsEd(c){
 
 function togG(){sfx("editar");edG=!edG;$("drawers").hidden=edG;$("drawersEd").hidden=!edG;$("edG").textContent=edG?"✅":"✏️";if(edG)fillDrawersEd($("drawersEd"))}
 function togA(){sfx("editar");edA=!edA;$("apps").hidden=edA;$("appsEd").hidden=!edA;$("edA").textContent=edA?"✅":"✏️";if(edA)fillAppsEd($("appsEd"))}
-function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;if($("addL"))$("addL").hidden=lists.length>=12;if($("roll"))$("roll").style.display=edL?"none":"";$("edL").textContent=edL?"✅ Pronto":"✏️ Editar";if(edL)fillListsEd($("listsEd"))}
+if($("edL"))$("edL").textContent="✏️";
+function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;if($("addL"))$("addL").hidden=lists.length>=12;if($("roll"))$("roll").style.display=edL?"none":"";$("edL").textContent=edL?"✅":"✏️";if(edL)fillListsEd($("listsEd"))}
 
 if($("addL")){$("addL").hidden=lists.length>=12;$("addL").textContent="+";$("addL").parentNode.appendChild($("addL"));}
 on("addL",function(){if(lists.length>=12)return;var nm=prompt("Nome da nova lista:");if(!nm||!nm.trim())return;lists.unshift({n:nm.trim().slice(0,60),i:[]});openIdx=openIdx.map(function(x){return x+1});openIdx.unshift(0);commit();if(edL)fillListsEd($("listsEd"));if($("addL"))$("addL").hidden=lists.length>=12});
