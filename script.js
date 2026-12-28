@@ -613,15 +613,15 @@ function buildSettings(){
     var o=ov(true),bx=mk("div","rbox hq-box"),xb=mk("button","hx","✕");o.appendChild(bx);
     xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};
     bx.appendChild(xb);bx.appendChild(mk("div","hbig","📝"));bx.appendChild(mk("b","hnm","Backup Notion (.md)"));
-    bx.appendChild(mk("p","note","O Notion não deixa sites soltos conversarem direto com ele (bloqueio de segurança), então a ponte é por arquivo: exporte aqui (⬇️ .md) e arraste pra dentro de uma página do Notion. Pra trazer de lá, exporte a página como Markdown e importe aqui (⬆️ .md)."));
+    bx.appendChild(mk("p","note","O Notion não deixa sites soltos conversarem direto com ele (bloqueio de segurança), então a ponte é por arquivo: exporte aqui (⬆️ .md) e arraste pra dentro de uma página do Notion. Pra trazer de lá, exporte a página como Markdown e importe aqui (⬇️ .md)."));
   });
   qMd.setAttribute("aria-label","Ajuda sobre backup Notion");
-  z.appendChild(rw([btn("⬇️ Exportar",function(){
+  z.appendChild(rw([btn("⬆️ Exportar",function(){
       var data=JSON.stringify({v:2,cfg:CFG,lists:lists,bg:BG_J,bgS:BG_S,cards:kc,trash:trash,hab:HB,dia:DI,xp:XP,xpc:XPC},null,2);
       var a=mk("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="jade-backup.json";
       document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}),
-    btn("⬆️ Importar",function(){imp.click()}),imp]));
-  z.appendChild(rw([btn("⬇️ (.md)",mdExport),btn("⬆️ (.md)",function(){fi.click()}),qMd,fi]));
+    btn("⬇️ Importar",function(){imp.click()}),imp]));
+  z.appendChild(rw([btn("⬆️ (.md)",mdExport),btn("⬇️ (.md)",function(){fi.click()}),qMd,fi]));
   imp.onchange=function(){var fl=imp.files[0];if(!fl)return;var r=new FileReader();
     r.onload=function(){try{
       var o=JSON.parse(r.result);if(!o||!Array.isArray(o.lists))throw 0;
