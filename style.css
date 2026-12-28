@@ -486,6 +486,15 @@ body.v-habitos #hnew{display:grid}
 .hbt.p4{grid-template-columns:1fr 1fr 1fr 52px}
 .hbt .hm{padding:12px 0;font-size:20px}
 .hed .rw:has(.hopt){display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:8px 12px}
+.hq-box ul{margin:2px 0;padding:0;list-style:none}
+.hq-box li.it{padding:8px 2px;align-items:center}
+.hq-box li.it input{margin-top:0;width:20px;height:20px}
+@media (max-width:699px){
+  .hed .rw:has(.hopt){grid-template-columns:1fr 1fr;width:100%}
+  .hed .hopt{width:100%;justify-content:center;padding:9px 6px;font-size:13.5px}
+  .hed input[type=text]{min-width:0}
+  .hed .rw .pill{padding:8px 10px}
+}
 .hopt.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .hst{margin:0;font-weight:800;text-align:center;min-height:1.4em}
 .hst.ok{color:var(--ok)}
@@ -704,8 +713,9 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 }
 
 @media (max-width: 699px) {
-  h2:has(#roll) { font-size: 18px !important; gap: 5px !important; }
-  #roll, #edL, #addL { height: 34px !important; padding: 0 9px !important; font-size: 13px !important; }
+  h2:has(#roll) { display: flex !important; align-items: center !important; font-size: 19px !important; gap: 5px !important; }
+  #roll, #edL { height: 34px !important; padding: 0 9px !important; font-size: 13px !important; }
+  #addL { width: 34px !important; height: 34px !important; font-size: 20px !important; }
 
   .side .timer {
     padding: 12px !important;
@@ -1543,3 +1553,9 @@ li.it.skip input[type=checkbox],li.sb.skip input[type=checkbox]{opacity:.45}
   #v-diario .it small.sc{grid-column:2;grid-row:2;justify-self:start;font-size:11.5px}
   #v-diario .it button{grid-column:3;grid-row:1/span 2}
 }
+#v-painel .cols>.col:nth-child(2)>.panel>h2,
+#v-painel .cols>.col:nth-child(3)>.panel>h2{display:flex!important;align-items:center!important;gap:8px!important;font-size:21px!important}
+#roll{order:2;margin-left:auto}
+#edL{order:3}
+#addL{order:4;display:inline-grid!important;place-items:center!important;width:34px!important;height:34px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--acc)!important;color:var(--bg)!important;box-shadow:var(--sh)!important;font-size:20px!important;font-weight:800!important;line-height:1!important}
+@media (max-width:699px){#addL{width:32px!important;height:32px!important;font-size:19px!important}}
