@@ -795,7 +795,6 @@ function fillListsEd(c){
   b2.innerHTML=showDoneAt?"⌚ Ocultar<br>data e hora":"🕒 Mostrar<br>data e hora";
   top.appendChild(b1);top.appendChild(b2);c.appendChild(top);
 
-  var al=$("addL");if(al)al.hidden=lists.length>=12;
   lists.forEach(function(l,k){
     c.appendChild(rw([
       inp("Nome da lista",l.n,"",function(v){l.n=v;save("jv.lists3",lists);render()}),
@@ -807,10 +806,10 @@ function fillListsEd(c){
 function togG(){sfx("editar");edG=!edG;$("drawers").hidden=edG;$("drawersEd").hidden=!edG;$("edG").textContent=edG?"✅":"✏️";if(edG)fillDrawersEd($("drawersEd"))}
 function togA(){sfx("editar");edA=!edA;$("apps").hidden=edA;$("appsEd").hidden=!edA;$("edA").textContent=edA?"✅":"✏️";if(edA)fillAppsEd($("appsEd"))}
 if($("edL"))$("edL").textContent="✏️";
-function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;if($("addL"))$("addL").hidden=lists.length>=12;if($("roll"))$("roll").style.display=edL?"none":"";$("edL").textContent=edL?"✅":"✏️";if(edL)fillListsEd($("listsEd"))}
+function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;if($("roll"))$("roll").style.display=edL?"none":"";$("edL").textContent=edL?"✅":"✏️";if(edL)fillListsEd($("listsEd"))}
 
-if($("addL")){$("addL").hidden=lists.length>=12;$("addL").textContent="+";$("addL").parentNode.appendChild($("addL"));}
-on("addL",function(){if(lists.length>=12)return;var nm=prompt("Nome da nova lista:");if(!nm||!nm.trim())return;lists.unshift({n:nm.trim().slice(0,60),i:[]});openIdx=openIdx.map(function(x){return x+1});openIdx.unshift(0);commit();if(edL)fillListsEd($("listsEd"));if($("addL"))$("addL").hidden=lists.length>=12});
+if($("addL")){$("addL").textContent="+";$("addL").parentNode.appendChild($("addL"));}
+on("addL",function(){if(lists.length>=25){alert("Limite de 25 listas atingido!");return}var nm=prompt("Nome da nova lista:");if(!nm||!nm.trim())return;lists.unshift({n:nm.trim().slice(0,60),i:[]});openIdx=openIdx.map(function(x){return x+1});openIdx.unshift(0);commit();if(edL)fillListsEd($("listsEd"))});
 
 on("edG",togG);on("edA",togA);on("edL",togL);
 
