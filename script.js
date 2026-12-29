@@ -1307,8 +1307,8 @@ function hEdit(h){
   if(d.tp==="s"){
     bx.appendChild(mk("p","hlb","Regras do Sono"));
     var c1=mk("div","sn-card"),sr1=mk("div","rw"),smi=mk("input","sm"),smx=mk("input","sm");
-    smi.type="text";smi.inputMode="decimal";smi.value=hFmt(d.m||8);smi.setAttribute("aria-label","Mínimo de horas");
-    smx.type="text";smx.inputMode="decimal";smx.value=hFmt(d.mx!=null?d.mx:10);smx.setAttribute("aria-label","Máximo de horas");
+    smi.type="text";smi.inputMode="decimal";smi.value=hFmt(d.m||8);smi.style.cssText="width:46px;min-width:0;padding:8px 4px;text-align:center";smi.setAttribute("aria-label","Mínimo de horas");
+    smx.type="text";smx.inputMode="decimal";smx.value=hFmt(d.mx!=null?d.mx:10);smx.style.cssText="width:46px;min-width:0;padding:8px 4px;text-align:center";smx.setAttribute("aria-label","Máximo de horas");
     function syncH(){var a=hNum(smi.value)||8,b=hNum(smx.value)||10;if(b<a)b=a;d.m=a;d.mx=b}
     smi.oninput=smx.oninput=syncH;
     sr1.appendChild(mk("span","","Meta de horas:"));sr1.appendChild(smi);sr1.appendChild(mk("span","note","até"));sr1.appendChild(smx);
