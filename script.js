@@ -964,7 +964,7 @@ function fillListsEd(c){
 function togG(){sfx("editar");edG=!edG;$("drawers").hidden=edG;$("drawersEd").hidden=!edG;$("edG").textContent=edG?"✅":"✏️";if(edG)fillDrawersEd($("drawersEd"))}
 function togA(){sfx("editar");edA=!edA;$("apps").hidden=edA;$("appsEd").hidden=!edA;$("edA").textContent=edA?"✅":"✏️";if(edA)fillAppsEd($("appsEd"))}
 
-function edTxt(on){return on?"✅":(matchMedia("(max-width:699px)").matches?"✏️":"✏️ Editar")}
+function edTxt(on){var m=matchMedia("(max-width:699px)").matches;return on?(m?"✅":"✅ Pronto"):(m?"✏️":"✏️ Editar")}
 function syncEdBtns(){
   if($("edL"))$("edL").textContent=edTxt(edL);
   if($("hedit"))$("hedit").textContent=edTxt(typeof hEd!=="undefined"&&hEd);
