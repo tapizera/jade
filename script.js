@@ -2616,9 +2616,10 @@ function dRemForm(date){
     DI.rem.push(item);dSave();dRender()}
   t.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();add()}};
   var ad=dCapBtn(add,"Adicionar lembrete");
-  f.appendChild(t);f.appendChild(ad);
-  r2.appendChild(w);r2.appendChild(sel);r2.appendChild(xd);
+  f.appendChild(t);
+  r2.appendChild(sel);r2.appendChild(xd);r2.appendChild(w);r2.appendChild(ad);
   f.appendChild(r2);return f}
+
 
 function dMsgCard(m,arr,idx,kk){
   var card=mk("div","dmsg"),hd=mk("div","dmsg-hd"),acts=mk("div","dmsg-acts");
@@ -2895,13 +2896,11 @@ var dDesEd=false;
 function dDes(b){
   dSecHead(b,"⏳ Desde",dDesEd,function(){dDesEd=!dDesEd;dRender()});
   if(!Array.isArray(DI.des))DI.des=new Array();
-  var tk=hKey(new Date()),f=mk("div","rw"),t=mk("input"),dtWrap=mk("div","des-dt-wrap"),dtBtn=btn("📅",function(){if(dt.showPicker)dt.showPicker();else dt.click()}),dt=mk("input");
+  var tk=hKey(new Date()),f=mk("div","rw"),t=mk("input"),dt=mk("input");
   b.appendChild(mk("p","note","Registre a última vez que você fez algo importante ou esporádico (cortar o cabelo, limpar o PC, trocar filtro) e acompanhe há quanto tempo foi."));
   t.type="text";t.maxLength=160;t.placeholder="Ex.: Cortei o cabelo";t.setAttribute("aria-label","Ação");
   dt.type="date";dt.value=tk;dt.max=tk;dt.setAttribute("aria-label","Data");
-  dtBtn.className+=" des-dt-btn";dtBtn.title="Escolher data";
-  dt.onchange=function(){dtBtn.title="Data: "+dt.value.split("-").reverse().join("/")};
-  dtWrap.appendChild(dtBtn);dtWrap.appendChild(dt);
+  dt.style.cssText="font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color-scheme:dark";
   function add(){
     var v=t.value.trim(),d=dt.value||tk;
     if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(d)||DI.des.length>=80)return;
@@ -2909,7 +2908,7 @@ function dDes(b){
     dSave();dRender();
   }
   t.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();add()}};
-  f.appendChild(t);f.appendChild(dtWrap);f.appendChild(dCapBtn(add,"Registrar"));
+  f.appendChild(t);f.appendChild(dt);f.appendChild(dCapBtn(add,"Registrar"));
   b.appendChild(f);
   if(!DI.des.length)b.appendChild(mk("p","note","Nenhum marco registrado ainda ⏳"));
   DI.des.forEach(function(item,idx){
