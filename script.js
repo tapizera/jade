@@ -629,7 +629,7 @@ function applyBg(){
 }*/
 
 function applyBg(){
-  var s=root.getAttribute("data-theme")==="safira",img=s?(BG_S||"safira.gif"):(BG_J||"jade.gif"),el=$("bgimg");
+  var s=root.getAttribute("data-theme")==="safira",img=s?(BG_S||"fundo/safira.gif"):(BG_J||"fundo/jade.gif"),el=$("bgimg");
   el.style.backgroundImage=(s?"linear-gradient(rgba(0,2,42,.55),rgba(0,2,42,.78))":"linear-gradient(rgba(6,18,12,.55),rgba(6,18,12,.74))")+',url("'+img+'")';
   el.style.display="block";
 }
