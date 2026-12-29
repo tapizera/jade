@@ -1241,7 +1241,8 @@ function hQtd(h,k,dd){
   pf.style.background=h.c;pb.appendChild(pf);
   function draw(){var v=hVal(h,k);nb.textContent="";nb.appendChild(mk("b","",hFmt(v)));nb.appendChild(mk("span","",(h.u?h.u+" ":"")+"de "+hFmt(h.m)));
     pf.style.width=Math.min(100,Math.round(v/h.m*100))+"%";
-    fl.textContent=v>=h.m?"Meta batida 🎉":"faltam "+hFmt(Math.round((h.m-v)*100)/100)+u}
+    var extra=Math.round((v-h.m)*100)/100;
+    fl.textContent=v>=h.m?(extra>0?"Meta batida 🎉 (+"+hFmt(extra)+u+")":"Meta batida 🎉"):"faltam "+hFmt(Math.round((h.m-v)*100)/100)+u}
   function add(n){hSet(h,k,Math.max(0,hVal(h,k)+n));draw()}
   bx.appendChild(nb);bx.appendChild(pb);bx.appendChild(fl);
   var r1=mk("div","hbt p4");
@@ -1252,7 +1253,7 @@ function hQtd(h,k,dd){
   function somar(){var n=parseFloat(String(ot.value).replace(",","."));if(isFinite(n)&&n){add(n);ot.value=""}}
   ot.onkeydown=function(e){if(e.key==="Enter")somar()};
   r2.appendChild(ot);r2.appendChild(btn("+ Somar",somar));bx.appendChild(r2);
-  var r3=mk("div","hbt"),mt=btn("✓ Bati a meta",function(){hSet(h,k,h.m);o.remove()});mt.className+=" hok";
+  var r3=mk("div","hbt"),mt=btn("✓ Bati a meta",function(){if(hVal(h,k)<h.m)hSet(h,k,h.m);o.remove()});mt.className+=" hok";
   r3.appendChild(mt);r3.appendChild(btn("Continuo depois",function(){o.remove()}));bx.appendChild(r3);
   var r4=mk("div","hbt");
   var sk=btn("⊘ Pular "+(hj?"hoje":"este dia"),function(){hSet(h,k,"p");o.remove()});
