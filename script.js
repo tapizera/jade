@@ -1089,7 +1089,7 @@ function hCalcXP(h,v){
   if(h.tp==="l"){var c=hListCount(h,v);return c[1]?Math.ceil(Math.min(1,c[0]/c[1])*base):0}
   if(h.tp==="s"){var d=hSonoDec(v);if(!d)return 0;var mn=h.m||8,mx=h.mx!=null?h.mx:10;return d.hrs>mx?Math.ceil(Math.max(0,mx/d.hrs)*base):Math.ceil(Math.min(1,d.hrs/mn)*base)}
   if(h.tp==="h")return hHoraOk(h,v-1)?base:0;
-  if(h.q)return Math.ceil(Math.min(1,v/h.m)*base);
+  if(h.q)return Math.ceil((v/h.m)*base);
   return base;
 }
 
