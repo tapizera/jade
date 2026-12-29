@@ -2766,10 +2766,13 @@ function dCal(b){
   sndBox.appendChild(ta);sndBox.appendChild(prevBox);sndBox.appendChild(rowB);p.appendChild(sndBox);
   b.appendChild(p)}
 var dRemEd=false;
-function dSecHead(b,ttl,isEd,onTog){
+function dSecHead(b,ttl,isEd,onTog,extraBtn){
   var hd=mk("div","d-sec-hd");
   hd.appendChild(mk("h2","d-mob-title",ttl));
-  hd.appendChild(btn(edTxt(isEd),function(){sfx("editar");onTog()}));
+  var acts=mk("div","daf-acts");
+  if(extraBtn)acts.appendChild(extraBtn);
+  acts.appendChild(btn(edTxt(isEd),function(){sfx("editar");onTog()}));
+  hd.appendChild(acts);
   b.appendChild(hd);
 }
 function dRem(b){
@@ -2808,18 +2811,44 @@ function dSpark(a,ks){
   });
   return s}
 var dAffDesc=load("jv.affdesc",false)===true,dAffEd=false;
+function dAffPick(a,tk){
+  var o=ov(true),bx=mk("div","rbox hq-box"),xb=mk("button","hx","✕");o.appendChild(bx);
+  xb.type="button";xb.setAttribute("aria-label","Fechar");xb.onclick=function(){o.remove()};bx.appendChild(xb);
+  bx.appendChild(mk("div","hbig","👀"));
+  bx.appendChild(mk("b","hnm",a.t));
+  bx.appendChild(mk("small","note","Quanto você concorda hoje?"));
+  var cur=a.r.hasOwnProperty(tk)?a.r[tk]:5;
+  var cols=["#3b82f6","#2596be","#14b8a6","#10b981","#22c55e","#84cc16","#eab308","#f59e0b","#f97316","#ea580c","#ef4444"];
+  var num=mk("div","daf-sval",String(cur));
+  var sbox=mk("div","daf-sbox"),sl=mk("input","daf-sl"),tks=mk("div","daf-sticks");
+  sl.type="range";sl.min="0";sl.max="10";sl.step="1";sl.value=String(cur);
+  function upd(v){num.textContent=String(v);num.style.color=cols[v]||"var(--ink)"}
+  upd(cur);
+  sl.oninput=function(){upd(parseInt(sl.value,10))};
+  for(var i=0;i<=10;i++)tks.appendChild(mk("span","",String(i)));
+  sbox.appendChild(sl);sbox.appendChild(tks);
+  bx.appendChild(num);bx.appendChild(sbox);
+  var sv=btn("✓ Salvar nota",function(){a.r[tk]=parseInt(sl.value,10);sfx("capturar");dSave();o.remove();dRender()});
+  sv.className+=" hok";sv.style.width="100%";
+  bx.appendChild(sv);
+}
 function dAff(b){
-  dSecHead(b,"👀 Perspectiva",dAffEd,function(){dAffEd=!dAffEd;dRender()});
+  var bOrd=null;
+  if(dAffEd&&DI.aff.length>1){
+    bOrd=btn(dAffDesc?"⬇️":"⬆️",function(){dAffDesc=!dAffDesc;save("jv.affdesc",dAffDesc);dRender()});
+    bOrd.className+=" daf-ord";
+    bOrd.title=dAffDesc?"Mais recentes primeiro":"Mais antigas primeiro";
+  }
+  dSecHead(b,"👀 Perspectiva",dAffEd,function(){dAffEd=!dAffEd;dRender()},bOrd);
   var tk=hKey(new Date()),f=mk("div","rw"),t=mk("input");
   b.appendChild(mk("p","note","Escreva uma frase sobre como você enxerga algo hoje e dê uma nota de 0 a 10. Volte de tempos em tempos e compare como sua perspectiva mudou."));
   t.type="text";t.maxLength=200;t.placeholder="Nova perspectiva…";t.setAttribute("aria-label","Nova perspectiva");
   function add(){var v=t.value.trim();if(!v||DI.aff.length>=30)return;DI.aff.push({id:"a"+Date.now().toString(36),t:v,r:{}});dSave();dRender()}
   t.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();add()}};
   f.appendChild(t);f.appendChild(dCapBtn(add,"Adicionar perspectiva"));
-  if(DI.aff.length>1){var bOrd=btn(dAffDesc?"⬇️":"⬆️",function(){dAffDesc=!dAffDesc;save("jv.affdesc",dAffDesc);dRender()});bOrd.className+=" daf-ord";bOrd.title=dAffDesc?"Mais recentes primeiro":"Mais antigas primeiro";f.appendChild(bOrd)}
   b.appendChild(f);
   (dAffDesc?DI.aff.slice().reverse():DI.aff).forEach(function(a){ 
-    var c=mk("div","daf"),h=mk("div","hl"),rb=mk("div","dstars"),ks=Object.keys(a.r).sort(),realIdx=DI.aff.indexOf(a);
+    var c=mk("div","daf"),h=mk("div","hl"),ks=Object.keys(a.r).sort(),realIdx=DI.aff.indexOf(a);
     if(dAffEd){
       var er=mk("div","rw"),ei=mk("input");ei.type="text";ei.maxLength=200;ei.value=a.t;
       ei.onchange=function(){var nv=ei.value.trim();if(nv){a.t=nv;dSave()}};
@@ -2840,12 +2869,14 @@ function dAff(b){
       }
     }else{
       h.appendChild(mk("b","",a.t));
-      h.appendChild(ib("✕",function(){if(confirm("Apagar esta perspectiva e o histórico dela?")){DI.aff=DI.aff.filter(function(y){return y!==a});dSave();dRender()}}));
       c.appendChild(h);
     }
-    c.appendChild(mk("small","note","Quanto você concorda hoje?"));
-    for(var i=0;i<=10;i++)(function(i){var s=mk("button","dst"+((a.r.hasOwnProperty(tk)&&a.r[tk]===i)?" on":""),String(i));s.type="button";s.onclick=function(){a.r[tk]=i;dSave();dRender()};rb.appendChild(s)})(i);
-    c.appendChild(rb);
+    var rRow=mk("div","daf-rate-row"),hasHoje=a.r.hasOwnProperty(tk);
+    rRow.appendChild(mk("small","note","Quanto você concorda hoje?"));
+    var bRate=btn(hasHoje?"Nota: "+a.r[tk]:"Dar nota",function(){dAffPick(a,tk)});
+    bRate.className+=" daf-rate-btn"+(hasHoje?" has":"");
+    rRow.appendChild(bRate);
+    c.appendChild(rRow);
     if(ks.length){
       c.appendChild(dSpark(a,ks));
       var p0=ks.slice(0,1).pop(),p1=ks.slice(-1).pop(),v0=a.r.hasOwnProperty(p0)?a.r[p0]:0,v1=a.r.hasOwnProperty(p1)?a.r[p1]:0,df=v1-v0,med=Math.round(ks.reduce(function(s,k){return s+(a.r.hasOwnProperty(k)?a.r[k]:0)},0)/ks.length*10)/10;
@@ -2907,7 +2938,6 @@ function dDes(b){
       }
     }else{
       h.appendChild(mk("b","",item.t));
-      h.appendChild(ib("✕",function(){if(confirm("Apagar este registro?")){DI.des=DI.des.filter(function(y){return y!==item});dSave();dRender()}}));
       c.appendChild(h);
     }
     var row=mk("div","des-row"),left=mk("div","des-acts"),rActs=mk("div","des-acts");
