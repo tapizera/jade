@@ -749,8 +749,9 @@ function buildSettings(){
   });
   qMd.setAttribute("aria-label","Ajuda sobre backup Notion");
   z.appendChild(rw([btn("⬆️ Exportar",function(){
+      var nw=new Date(),ts=nw.getFullYear()+"-"+("0"+(nw.getMonth()+1)).slice(-2)+"-"+("0"+nw.getDate()).slice(-2)+"_"+("0"+nw.getHours()).slice(-2)+"-"+("0"+nw.getMinutes()).slice(-2);
       var data=JSON.stringify({v:2,cfg:CFG,lists:lists,bg:BG_J,bgS:BG_S,cards:kc,trash:trash,hab:HB,dia:DI,xp:XP,xpc:XPC},null,2);
-      var a=mk("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="jade-backup.json";
+      var a=mk("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="jade-backup-"+ts+".json";
       document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}),
     btn("⬇️ Importar",function(){imp.click()}),imp]));
   z.appendChild(rw([btn("⬆️ (.md)",mdExport),btn("⬇️ (.md)",function(){fi.click()}),qMd,fi]));
