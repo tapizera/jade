@@ -76,23 +76,39 @@ function xpHistOpen(){
     if(!m)return 0;
     return new Date(yr,+m[2]-1,+m[1],+(m[3]||0),+(m[4]||0)).getTime();
   }
+  function fmtXPLbl(m){
+    var s=String(m||"XP");
+    if(/^Tarefa:\s*/i.test(s))return "✅ "+s.replace(/^Tarefa:\s*/i,"");
+    if(/^Subitem:\s*/i.test(s))return "☑️ "+s.replace(/^Subitem:\s*/i,"");
+    if(/^Hábito 100% semana:\s*/i.test(s)){
+      var nm=s.replace(/^Hábito 100% semana:\s*/i,"");
+      var hb=(typeof HB!=="undefined"&&HB&&HB.h||[]).find(function(x){return x.n===nm});
+      return "🏆 "+(hb&&hb.e?hb.e+" ":"")+nm+" (100% semana)";
+    }
+    if(/^Hábito:\s*/i.test(s)){
+      var nm2=s.replace(/^Hábito:\s*/i,"");
+      var hb2=(typeof HB!=="undefined"&&HB&&HB.h||[]).find(function(x){return x.n===nm2});
+      return "📅 "+(hb2&&hb2.e?hb2.e+" ":"")+nm2;
+    }
+    return s;
+  }
   XPH.forEach(function(x,idx){
     if(!x||x.p<=0||/^Desmarcou/i.test(x.m||""))return;
     if(x.m==="Tarefa: última vez q fiz cada coisa, n sei como implementar isso aq no jade")return;
-    var k=(x.m+"|"+x.at);
-    pushUniq(k,x.p,x.m,x.at,parseOrd(x.at)-(idx*0.001));
+    var lbl=fmtXPLbl(x.m);
+    pushUniq(lbl+"|"+x.at,x.p,lbl,x.at,parseOrd(x.at)-(idx*0.001));
   });
   (lists||[]).forEach(function(l,li){
     (l.i||[]).forEach(function(it,ii){
       if(it.d){
-        var lbl="Tarefa: "+it.t;
+        var lbl="✅ "+it.t;
         var pt=it.xpGot!==undefined?it.xpGot:(it.xp!==undefined?it.xp:XPC.tar);
         var at=it.doneAt?it.doneAt.replace(" · "," "):"Anteriores";
         pushUniq(lbl+"|"+at,pt,lbl,at,parseOrd(at)-(li*100+ii)*0.0001);
       }
       (it.s||[]).forEach(function(y,si){
         if(y.d){
-          var slbl="Subitem: "+y.t;
+          var slbl="☑️ "+y.t;
           var spt=y.xpGot!==undefined?y.xpGot:XPC.sub;
           var sat=it.doneAt?it.doneAt.replace(" · "," "):"Anteriores";
           pushUniq(slbl+"|"+sat,spt,slbl,sat,parseOrd(sat)-(li*100+ii*10+si)*0.0001);
@@ -110,7 +126,7 @@ function xpHistOpen(){
         if(!v||v==="p")return;
         var pts=hCalcXP(h,v);
         if(pts>0){
-          var hlbl="Hábito: "+h.n;
+          var hlbl="📅 "+(h.e?h.e+" ":"")+h.n;
           pushUniq(hlbl+"|"+dt,pts,hlbl,dt,ord);
         }
         var dObj=new Date(dk+"T12:00:00"),mObj=new Date(dObj);
@@ -118,7 +134,7 @@ function xpHistOpen(){
         var wkKey=h.id+"|"+hKey(mObj);
         if(!wks[wkKey]&&hWeekFull(h,dk)){
           wks[wkKey]=true;
-          var wlbl="Hábito 100% semana: "+h.n;
+          var wlbl="🏆 "+(h.e?h.e+" ":"")+h.n+" (100% semana)";
           pushUniq(wlbl+"|"+dt,XPC.habW,wlbl,dt,ord+1);
         }
       });
@@ -141,7 +157,15 @@ function xpHistOpen(){
     groups[dt].push({m:it.m,p:it.p,hm:hm});
   });
   gOrder.forEach(function(dt){
-    ul.appendChild(mk("li","xph-day",dt));
+    var tot=groups[dt].reduce(function(s,it){return s+it.p},0);
+    var hd=mk("li","xph-day"),items=[];
+    hd.appendChild(mk("span","",dt));
+    hd.appendChild(mk("b","","+"+tot+" XP"));
+    hd.onclick=function(){
+      var hide=!hd.classList.toggle("shut");
+      items.forEach(function(el){el.hidden=!hide});
+    };
+    ul.appendChild(hd);
     groups[dt].forEach(function(it){
       var li=mk("li","it");
       li.appendChild(mk("span","",it.m));
@@ -149,6 +173,7 @@ function xpHistOpen(){
       if(it.hm)r.appendChild(mk("small","",it.hm));
       r.appendChild(mk("b","","(+"+it.p+" XP)"));
       li.appendChild(r);ul.appendChild(li);
+      items.push(li);
     });
   });
   bx.appendChild(ul);
@@ -933,9 +958,14 @@ function fillListsEd(c){
 function togG(){sfx("editar");edG=!edG;$("drawers").hidden=edG;$("drawersEd").hidden=!edG;$("edG").textContent=edG?"✅":"✏️";if(edG)fillDrawersEd($("drawersEd"))}
 function togA(){sfx("editar");edA=!edA;$("apps").hidden=edA;$("appsEd").hidden=!edA;$("edA").textContent=edA?"✅":"✏️";if(edA)fillAppsEd($("appsEd"))}
 
-function edTxt(on){return on?"✅":(window.innerWidth<700?"✏️":"✏️ Editar")}
-if($("edL"))$("edL").textContent=edTxt(false);
+function edTxt(on){return on?"✅":(matchMedia("(max-width:699px)").matches?"✏️":"✏️ Editar")}
+function syncEdBtns(){
+  if($("edL"))$("edL").textContent=edTxt(edL);
+  if($("hedit"))$("hedit").textContent=edTxt(typeof hEd!=="undefined"&&hEd);
+}
+syncEdBtns();addEventListener("resize",syncEdBtns);
 function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;if($("roll"))$("roll").style.display=edL?"none":"";$("edL").textContent=edTxt(edL);if(edL)fillListsEd($("listsEd"))}
+
 
 if($("addL")){$("addL").textContent="+";$("addL").parentNode.appendChild($("addL"));}
 on("addL",function(){if(lists.length>=25){alert("Limite de 25 listas atingido!");return}var nm=prompt("Nome da nova lista:");if(!nm||!nm.trim())return;lists.unshift({n:nm.trim().slice(0,60),i:[]});openIdx=openIdx.map(function(x){return x+1});openIdx.unshift(0);commit();if(edL)fillListsEd($("listsEd"))});
@@ -2774,7 +2804,9 @@ function dSecHead(b,ttl,isEd,onTog,extraBtn){
   hd.appendChild(mk("h2","d-mob-title",ttl));
   var acts=mk("div","daf-acts");
   if(extraBtn)acts.appendChild(extraBtn);
-  acts.appendChild(btn(edTxt(isEd),function(){sfx("editar");onTog()}));
+  var eb=btn(edTxt(isEd),function(){sfx("editar");onTog()});
+  eb.classList.add("d-ed-btn");
+  acts.appendChild(eb);
   hd.appendChild(acts);
   b.appendChild(hd);
 }
