@@ -648,22 +648,10 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 .dmonth-feed{display:grid;gap:14px;width:min(620px,100%);margin:0 auto}
 .dm-day{display:grid;gap:8px}
 .dm-day h3{margin:0;font-size:16px;color:var(--acc);padding-bottom:4px;border-bottom:1px solid var(--line)}
-.dmonth-feed .dmsg:has(.dmsg-imgs){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:14px;align-items:start}
-.dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-hd{grid-column:1;grid-row:1}
-.dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-ed{display:contents}
-.dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-tx{grid-column:1;grid-row:2;min-width:0}
-.dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-imgs{grid-column:2;grid-row:1 / span 2;gap:6px;margin-top:0;align-self:center;justify-self:end}
-.dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-imgs:has(> :only-child){grid-template-columns:108px}
-.dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-imgs:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,96px)}
-.dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-imgs:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,86px)}
-.dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-imgs:has(> :nth-child(4)){grid-template-columns:repeat(2,92px)}
+.dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-imgs{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 6px}
 @media (max-width:699px){
-  .dmonth-feed .dmsg:has(.dmsg-imgs){display:grid;grid-template-columns:1fr;grid-template-rows:auto;row-gap:6px;padding:10px}
-  .dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-hd{grid-column:1;grid-row:1}
-  .dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-ed{display:grid;gap:6px}
-  .dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-tx{grid-column:1;grid-row:1}
-  .dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-imgs{grid-column:1;grid-row:2;display:flex;gap:6px;margin-top:2px;justify-self:start}
-  .dmonth-feed .dmsg-img{width:54px;height:54px;aspect-ratio:1}
+  .dmonth-feed .dmsg:has(.dmsg-imgs){padding:10px}
+  .dmonth-feed .dmsg:has(.dmsg-imgs) .dmsg-imgs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px 0 4px}
 }
 .drem input{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color-scheme:dark}
 .drem input[type=time],.drem input[type=datetime-local]{width:auto;min-width:0;text-align:left}
