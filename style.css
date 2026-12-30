@@ -1642,7 +1642,7 @@ li.it.skip input[type=checkbox],li.sb.skip input[type=checkbox]{opacity:.45}
 }
 
 .des-hist{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--mute)}
-#drawers.as-table{display:block!important}
+#drawers.as-table:not([hidden]){display:block!important}
 #drawers.as-table table{width:100%;border-collapse:collapse}
 #drawers.as-table td{padding:8px 0;border-top:1px solid var(--line);vertical-align:middle}
 #drawers.as-table tr:first-child td{border-top:0}

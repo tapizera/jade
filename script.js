@@ -946,7 +946,7 @@ function fillDrawersEd(c){
       inp("Link (https://...)",w.u,"",function(v){w.u=ux(v);saveCfg();renderPanel()}),
       btn("▲",function(){if(mvIn(CFG.drawers,k,-1)){saveCfg();renderPanel();fillDrawersEd(c)}}),
       btn("▼",function(){if(mvIn(CFG.drawers,k,1)){saveCfg();renderPanel();fillDrawersEd(c)}}),
-      btn("✕",function(){CFG.drawers.splice(k,1);saveCfg();renderPanel();fillDrawersEd(c)})]));
+      btn("✕",function(){jConfirm("Apagar a gaveta “"+(w.n||"sem nome")+"”?",function(){sfx("lixeira");CFG.drawers.splice(k,1);saveCfg();renderPanel();fillDrawersEd(c)})})]));
     c.appendChild(cell)});
   if(CFG.drawers.length<12)c.appendChild(btn("+ Adicionar gaveta",function(){CFG.drawers.push({e:"📁",n:"Nova gaveta",d:"",u:""});saveCfg();renderPanel();fillDrawersEd(c)}));
   c.appendChild(mk("p","note","Link opcional, só https. Sem link, tocar na gaveta abre este editor."))}
