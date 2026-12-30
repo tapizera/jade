@@ -1642,3 +1642,24 @@ li.it.skip input[type=checkbox],li.sb.skip input[type=checkbox]{opacity:.45}
 }
 
 .des-hist{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--mute)}
+#drawers.as-table{display:block!important}
+#drawers.as-table table{width:100%;border-collapse:collapse}
+#drawers.as-table td{padding:8px 0;border-top:1px solid var(--line);vertical-align:middle}
+#drawers.as-table tr:first-child td{border-top:0}
+#drawers.as-table td:first-child{color:var(--ink);font-weight:700;width:48%;padding-right:8px}
+#drawers.as-table td:last-child{color:var(--mute);font-size:14.5px}
+#drawers.as-table tr.clickable{cursor:pointer}
+#drawers.as-table tr.clickable:hover td:first-child{color:var(--acc)}
+#v-painel .cols>.col:nth-child(3)>.panel:nth-child(1)>h2{gap:5px!important}
+#gView,#edG{padding:0 10px!important;height:36px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin-right:0!important}
+#v-painel .cols>.col:nth-child(3)>.panel:nth-child(1).tqh:has(.tq)>h2{padding-right:34px}
+#v-painel .cols>.col:nth-child(3)>.panel:nth-child(1)>.tq{top:18px;right:17px;bottom:auto;width:30px;height:30px}
+#drawersEd{display:grid;gap:10px;min-width:0;max-width:100%}
+#drawersEd .cell{display:grid!important;gap:6px;padding:10px;min-width:0;max-width:100%;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 35%,transparent)}
+#drawersEd .cell>.rw{margin:0!important;align-items:center!important;min-width:0;max-width:100%}
+#drawersEd .cell>.rw:first-child{display:grid!important;grid-template-columns:54px minmax(0,1fr);gap:6px}
+#drawersEd .cell>.rw:first-child textarea:nth-child(3){grid-column:1/-1;width:100%;min-width:0}
+#drawersEd .cell>.rw:last-child{display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important;gap:6px;align-items:center}
+#drawersEd .cell>.rw:last-child textarea{flex:1 1 100%;width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;min-height:40px!important}
+#drawersEd .cell>.rw:last-child .pill{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center}
+#drawersEd textarea.sm{width:54px!important;min-width:54px!important;padding:8px 4px!important}

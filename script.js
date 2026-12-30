@@ -627,26 +627,50 @@ $("trs").onclick=function(){if((tRun||(tLeft<tTotal&&tLeft>0))&&!confirm("Reseta
 $("tmin").onchange=function(){setMin(this.value)};
 document.querySelectorAll(".pre").forEach(function(b){b.onclick=function(){setMin(b.dataset.m)}});
 
-/* painel: gavetas e apps */
+/* painel: gavetas (cards ou tabela) */
+var G_TABLE=load("jv.gtable",false)===true;
+if(Array.isArray(CFG.apps)&&CFG.apps.length){
+  CFG.apps.forEach(function(a){
+    var nm=String(a.a||a.f||"").trim();
+    if(!nm||CFG.drawers.length>=12)return;
+    if(!CFG.drawers.some(function(d){return d.n===nm||(a.u&&d.u===a.u)})){
+      CFG.drawers.push({e:"",n:nm.slice(0,40),d:String(a.f||"").slice(0,60),u:ux(a.u||"")});
+    }
+  });
+  CFG.apps=[];
+  save("jade.cfg",CFG);
+}
 function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function renderPanel(){
-  var g=$("drawers");g.textContent="";
+  var g=$("drawers"),gv=$("gView");
+  if(gv){gv.textContent=G_TABLE?"🗂️":"🗄️";gv.title=G_TABLE?"Ver em Gavetas":"Ver em Tabela"}
+  g.textContent="";
+  g.classList.toggle("as-table",G_TABLE);
   if(!CFG.drawers.length){
     var emG=mk("div","hvazio jvazio");
     emG.appendChild(mk("b","","+ Nova gaveta"));
     emG.onclick=function(){if(!edG)togG();CFG.drawers.push({e:"📁",n:"Nova gaveta",d:"",u:""});saveCfg();renderPanel();fillDrawersEd($("drawersEd"))};
     g.appendChild(emG);
+    return;
+  }
+  if(G_TABLE){
+    var tb=mk("table");
+    CFG.drawers.forEach(function(d){
+      var r=mk("tr","clickable");
+      r.appendChild(mk("td","",(d.e?d.e+" ":"")+d.n));
+      r.appendChild(mk("td","",d.d||(d.u?d.u.replace(/^https:\/\//,"").slice(0,32):"")));
+      r.onclick=function(){if(d.u)window.open(d.u,"_blank","noopener");else if(!edG)togG()};
+      tb.appendChild(r);
+    });
+    g.appendChild(tb);
+    return;
   }
   CFG.drawers.forEach(function(d){
     var c=mk("div","dr");c.setAttribute("role","link");c.tabIndex=0;
     c.appendChild(mk("b","",(d.e?d.e+" ":"")+d.n));c.appendChild(mk("span","",d.d));
     function go(){if(d.u)window.open(d.u,"_blank","noopener");else if(!edG)togG()}
     c.onclick=go;c.onkeydown=function(e){if(e.key==="Enter")go()};g.appendChild(c)});
-  var t=$("apps");t.textContent="";
-  CFG.apps.forEach(function(a){var r=mk("tr");r.appendChild(mk("td","",a.f));var c=mk("td");
-    if(a.u){var l=mk("a","",a.a);l.href=a.u;l.target="_blank";l.rel="noopener";c.appendChild(l)}else c.textContent=a.a;
-    r.appendChild(c);t.appendChild(r)});
-  var o=$("out");o.textContent=CFG.out?"❌ Fora: "+CFG.out:"";o.hidden=!CFG.out}
+}
 function saveCfg(){save("jade.cfg",CFG)}
 
 /*
@@ -915,7 +939,7 @@ function fillDrawersEd(c){
   CFG.drawers.forEach(function(w,k){
     var cell=mk("div","cell");
     cell.appendChild(rw([
-      inp("😀",w.e,"sm",function(v){w.e=v.slice(0,8);saveCfg();renderPanel()}),
+      inp("🗄️",w.e,"sm",function(v){w.e=v.slice(0,8);saveCfg();renderPanel()}),
       inp("Nome",w.n,"",function(v){w.n=v.slice(0,40);saveCfg();renderPanel()}),
       inp("Descrição",w.d,"",function(v){w.d=v.slice(0,60);saveCfg();renderPanel()})]));
     cell.appendChild(rw([
@@ -989,8 +1013,9 @@ function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden
 if($("addL")){$("addL").textContent="+";$("addL").parentNode.appendChild($("addL"));}
 on("addL",function(){sfx("mais");if(lists.length>=25){alert("Limite de 25 listas atingido!");return}var nm=prompt("Nome da nova lista:");if(!nm||!nm.trim())return;lists.unshift({n:nm.trim().slice(0,60),i:[]});openIdx=openIdx.map(function(x){return x+1});openIdx.unshift(0);commit();if(edL)fillListsEd($("listsEd"))});
 
-
-on("edG",togG);on("edA",togA);on("edL",togL);
+if($("gView"))$("gView").style.marginLeft="auto";
+on("gView",function(){G_TABLE=!G_TABLE;save("jv.gtable",G_TABLE);sfx("feed_trocar");renderPanel()});
+on("edG",togG);on("edL",togL);
 
 var kc=load("jv.cards",[]);if(!Array.isArray(kc))kc=[];
 kc=kc.filter(function(c){return c&&typeof c.se==="string"&&typeof c.en==="string"}).slice(0,200).map(function(c){return{se:sx(c.se,120),en:sx(c.en,400),w:sx(c.w,80),e:sx(c.e,8)}});
@@ -1003,7 +1028,7 @@ function kNew(){if(kc.length>=200)return;kc.push({se:"",en:"",w:""});kReset();ki
 function kFill(e,i,o){
   var c=kc[i],ed=o===0&&ke,h=mk("div","ch"),b=mk("div","cb");e.textContent="";
   var hl=mk("div","hl");hl.appendChild(mk("small","","SE"));
-  if(ed){var ei=kIn("😀",c.e||"",8,function(v){c.e=v});ei.rows=1;ei.classList.add("em-in");hl.appendChild(ei)}
+  if(ed){var ei=kIn("✨",c.e||"",8,function(v){c.e=v});ei.rows=1;ei.classList.add("em-in");hl.appendChild(ei)}
   else if(c.e)hl.appendChild(mk("span","em",c.e));
   h.appendChild(hl);b.appendChild(mk("small","","ENTÃO"));
   if(ed){h.appendChild(kIn("SE…",c.se,120,function(v){c.se=v}));b.appendChild(kIn("ENTÃO…",c.en,400,function(v){c.en=v}))}
@@ -3165,8 +3190,7 @@ var TUTL=[
  ["#v-painel .side .timer:nth-child(3)","Cartas Se-Então","Cartas de plano: SE acontecer tal coisa, ENTÃO eu faço tal ação. Toque na carta pra virar ou use 🎲 pra sortear uma.","🃏"],
  ["#v-painel .cols .col:nth-child(2)>.panel","Minhas listas","Capture ideias e tarefas rápido. Toque no ⋯ do item pra renomear, descrever, mover, criar subitem ou anexar link e imagem. A 🎡 Roleta sorteia uma tarefa pendente.","✅"],
  ["#v-painel .cols .col:nth-child(2) details.lst:has(#trl)","Lixeira","Tarefas apagadas ficam guardadas aqui até você esvaziar. Use ↩️ para restaurar pro lugar original ou 🔥 para apagar de vez.","🗑️"],
- ["#v-painel .cols .col:nth-child(3)>.panel:nth-child(1)","Gavetas","Atalhos com nome, ícone e link pros seus lugares de sempre. Use o ✏️ pra editar.","🗄️"],
- ["#v-painel .cols .col:nth-child(3)>.panel:nth-child(2)","Atalhos","Seus atalhos rápidos, com nome e link personalizável para abrir o que você precisa.","🔗"],
+ ["#v-painel .cols .col:nth-child(3)>.panel:nth-child(1)","Gavetas","Seus links e áreas principais em um só lugar. Alterne entre visualização de Gavetas (cards) ou Tabela no botão do topo e use o ✏️ pra editar.","🗄️"],
  ["#v-habitos","Hábitos","Marque os quadradinhos de cada dia da semana. Hábitos podem ser só de marcar, de quantidade (ex.: copos d'água) ou de horário (ex.: acordar até as 7h).","📅"],
  ["#v-diario:has(.dgrid)","Diário · Calendário","Toque em qualquer dia do calendário para registrar anotações com horário e fotos no feed daquele dia.","📅"],
  ["#v-diario:has(.drem):not(:has(.dgrid))","Diário · Lembretes","Crie avisos com data e hora. Eles tocam som e enviam notificação no navegador mesmo se você estiver em outra aba.","🔔"],
@@ -3264,8 +3288,7 @@ function welcomeCheck(){
 (function(){
   var mp=[
     ["#v-painel .cols>.col:nth-child(2)>.panel>h2","📌 "],
-    ["#v-painel .cols>.col:nth-child(3)>.panel:nth-child(1)>h2","🗄️ "],
-    ["#v-painel .cols>.col:nth-child(3)>.panel:nth-child(2)>h2","🔗 "]
+    ["#v-painel .cols>.col:nth-child(3)>.panel:nth-child(1)>h2","🗄️ "]
   ];
   mp.forEach(function(x){
     var h=document.querySelector(x[0]);
