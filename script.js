@@ -566,10 +566,10 @@ $("roll").onclick=function(){
   var s=$("rsel"),cur=s.value||"all";s.textContent="";
   var o=document.createElement("option");o.value="all";o.textContent="🎡 Todas as listas";s.appendChild(o);
   lists.forEach(function(l,k){var q=document.createElement("option");q.value=k;q.textContent=l.n;s.appendChild(q)});
-  s.value=cur;sfx("open");$("rl").hidden=false;rprep()};
+  s.value=cur;sfx("entrar");$("rl").hidden=false;rprep()};
 $("rsel").onchange=rprep;
-$("rx").onclick=function(){sfx("close");$("rl").hidden=true};
-if($("rl"))$("rl").onclick=function(e){if(e.target===$("rl")){sfx("close");$("rl").hidden=true}};
+$("rx").onclick=function(){sfx("sair");$("rl").hidden=true};
+if($("rl"))$("rl").onclick=function(e){if(e.target===$("rl")){sfx("sair");$("rl").hidden=true}};
   
 function rTick(){
   if(!SFX_ON)return;
@@ -2980,7 +2980,7 @@ function dAffPick(a,tk){
   for(var i=0;i<=10;i++)tks.appendChild(mk("span","",String(i)));
   sbox.appendChild(sl);sbox.appendChild(tks);
   bx.appendChild(num);bx.appendChild(sbox);
-  var sv=btn("✓ Salvar nota",function(){a.r[tk]=parseInt(sl.value,10);sfx("persp_score");dSave();o._close?o._close():o.remove();dRender()});
+  var sv=btn("✓ Salvar nota",function(){a.r[tk]=parseInt(sl.value,10);sfx("persp_score");dSave();o.remove();dRender()});
   sv.className+=" hok";sv.style.width="100%";
   bx.appendChild(sv);
 }
