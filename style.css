@@ -1626,9 +1626,19 @@ li.it.skip input[type=checkbox],li.sb.skip input[type=checkbox]{opacity:.45}
 .des-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-weight:800;font-size:13.5px;white-space:nowrap}
 .des-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;margin-top:8px}
 .des-acts{display:flex;align-items:center;gap:5px;min-width:0}
+
 @media (max-width:699px){
-  .des-row .note{font-size:12px;white-space:nowrap}
-  .des-row .pill{padding:6px 10px;font-size:13.5px;white-space:nowrap}
-  .des-badge{padding:3px 8px;font-size:12.5px}
+  #v-diario #dbody:has(.des-row){grid-template-columns:minmax(0,1fr)!important}
+  .daf:has(.des-row){min-width:0!important;max-width:100%!important;overflow:hidden!important}
+  .des-form{width:100%!important;max-width:100%!important}
+  .des-form input[type=text]{flex:1 1 0!important;width:0!important;min-width:0!important}
+  .des-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:6px 10px!important}
+  .des-row>*:first-child:not(.des-badge){display:contents!important}
+  .des-badge{grid-column:1!important;grid-row:1!important;justify-self:start!important;padding:4px 10px!important;font-size:12.5px!important;white-space:nowrap!important}
+  .des-row .note{grid-column:1!important;grid-row:2!important;justify-self:start!important;white-space:nowrap!important;font-size:12.5px!important;margin:0!important}
+  .des-acts{grid-column:2!important;grid-row:1/span 2!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:6px!important}
+  .des-row .pill{padding:7px 12px!important;font-size:13.5px!important;white-space:nowrap!important}
+  .des-row .x{width:34px!important;height:34px!important;min-width:34px!important;padding:0!important;font-size:16px!important;display:grid!important;place-items:center!important}
 }
+
 .des-hist{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--mute)}
