@@ -237,7 +237,7 @@ applyNav();
   if(cr)cr.onclick=function(){
     NAV.hud=NAV.hud==="ring"?"bar":"ring";
     applyNav();
-    sfx("hud");
+    sfx("anel");
     if($("v-ajustes")&&!$("v-ajustes").hidden)buildSettings();
   };
 })();
