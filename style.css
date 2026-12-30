@@ -587,7 +587,7 @@ input[type=time]{width:100%;min-width:0;box-sizing:border-box;font:800 34px "Raj
 #hnew .hn-txt{display:none}
 @media (min-width:700px){
   #hnew .hn-txt{display:inline!important}
-  #v-habitos #hnew{position:absolute!important;top:14px!important;right:16px!important;bottom:auto!important;width:auto!important;height:36px!important;padding:0 14px!important;border-radius:999px!important;font-size:14.5px!important;font-weight:700!important;display:inline-flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important}
+  #v-habitos #hnew{position:absolute!important;top:14px!important;right:16px!important;bottom:auto!important;width:auto!important;height:36px!important;padding:0 14px!important;border-radius:999px!important;font-size:14.5px!important;font-weight:800!important;display:inline-flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important}
   #v-habitos #hedit{position:absolute!important;top:14px!important;right:152px!important;width:auto!important;height:36px!important;padding:0 13px!important;font-size:14.5px!important;display:inline-flex!important;align-items:center!important;gap:6px!important}
 }
 
@@ -975,7 +975,7 @@ li.it .tim{margin:2px 0 6px 28px;max-width:min(200px,70%);border-radius:10px;cur
 #v-relaxar[hidden],#v-ocarina[hidden]{display:none !important}
 
 @media (min-width:700px){
-  #v-relaxar{bottom:-200px!important}
+  #v-relaxar{bottom:-170px!important}
   #v-relaxar .oca-open{order:-1}
 }
 
@@ -1650,10 +1650,10 @@ li.it.skip input[type=checkbox],li.sb.skip input[type=checkbox]{opacity:.45}
 #drawers.as-table td:last-child{color:var(--mute);font-size:14.5px}
 #drawers.as-table tr.clickable{cursor:pointer}
 #drawers.as-table tr.clickable:hover td:first-child{color:var(--acc)}
-#v-painel .cols>.col:nth-child(3)>.panel:nth-child(1)>h2{gap:5px!important}
-#gView,#edG{padding:0 10px!important;height:36px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin-right:0!important}
-#v-painel .cols>.col:nth-child(3)>.panel:nth-child(1).tqh:has(.tq)>h2{padding-right:34px}
-#v-painel .cols>.col:nth-child(3)>.panel:nth-child(1)>.tq{top:18px;right:17px;bottom:auto;width:30px;height:30px}
+#gav-box h2,#v-painel .cols>.col:nth-child(3)>.panel:nth-child(1)>h2{display:flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important}
+#gView,#edG{width:36px!important;height:36px!important;padding:0!important;border-radius:50%!important;display:inline-grid!important;place-items:center!important;margin:0!important;flex:none!important}
+#gView{margin-left:auto!important}
+#addG{width:36px!important;height:36px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--acc)!important;color:var(--bg)!important;box-shadow:var(--sh)!important;font-size:21px!important;font-weight:800!important;line-height:1!important;display:inline-grid!important;place-items:center!important;margin:0!important;flex:none!important}
 #drawersEd{display:grid;gap:10px;min-width:0;max-width:100%}
 #drawersEd .cell{display:grid!important;gap:6px;padding:10px;min-width:0;max-width:100%;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 35%,transparent)}
 #drawersEd .cell>.rw{margin:0!important;align-items:center!important;min-width:0;max-width:100%}
