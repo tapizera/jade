@@ -1624,6 +1624,11 @@ li.it.skip input[type=checkbox],li.sb.skip input[type=checkbox]{opacity:.45}
 .xph-r small{font-size:12px;color:var(--mute);font-weight:700}
 .xph-r b{font-size:12px;color:var(--ok);font-weight:800}
 .des-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-weight:800;font-size:13.5px;white-space:nowrap}
-.des-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
-.des-acts{display:flex;align-items:center;gap:6px}
+.des-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;margin-top:8px}
+.des-acts{display:flex;align-items:center;gap:5px;min-width:0}
+@media (max-width:699px){
+  .des-row .note{font-size:12px;white-space:nowrap}
+  .des-row .pill{padding:6px 10px;font-size:13.5px;white-space:nowrap}
+  .des-badge{padding:3px 8px;font-size:12.5px}
+}
 .des-hist{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--mute)}
