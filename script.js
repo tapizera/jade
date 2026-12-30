@@ -38,7 +38,7 @@ var SFX_VAR={
   tarefa: 3  // <- toca tarefa1 -> tarefa2 -> tarefa3 em loop!
 };
 
-var SFX_WAV={ajustes:1,editar:1,entrar:1,jade:1,levelup:1,roleta_win:1,safira:1,sair:1,sfx_off:1,sfx_on:1};
+var SFX_WAV={ajustes:1,ajustes_abrir:1,ajustes_fechar:1,anel:1,backup_exportar:1,backup_importar:1,capturar_desde:1,capturar_lembrete:1,capturar_perspectiva:1,close:1,editar:1,entrar:1,feed_trocar:1,hoje:1,hover:1,intro:1,jade:1,levelup:1,mais:1,mes_passar:1,open:1,persp_score:1,reordenar:1,roleta_win:1,safira:1,sair:1,salvar_item:1,salvar_nota:1,sfx_off:1,sfx_on:1,xp_abrir:1,xp_fechar:1};
 
 function sfx(nome,force){
   if(!SFX_ON&&!force)return;
@@ -716,7 +716,7 @@ function buildSettings(){
   if(hdAj){
     var oldCp=$("b-compact");if(oldCp)oldCp.remove();
     var bCl=$("b-cols");
-    if(!bCl){bCl=btn("",function(){AJ_COLS=!AJ_COLS;save("jv.ajcols",AJ_COLS);buildSettings()});bCl.id="b-cols";hdAj.appendChild(bCl)}
+    if(!bCl){bCl=btn("",function(){AJ_COLS=!AJ_COLS;save("jv.ajcols",AJ_COLS);sfx(AJ_COLS?"ajustes_abrir":"ajustes_fechar");buildSettings()});bCl.id="b-cols";hdAj.appendChild(bCl)}
     bCl.textContent=AJ_COLS?"✅ Expandir":"❌ Expandir";
   }
   var c1=mk("div","aj-col"),c2=mk("div","aj-col");
