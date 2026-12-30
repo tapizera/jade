@@ -331,13 +331,20 @@ var Q=[
 ["Transforme a dificuldade em diversão",""],
 ["Os programadores de amanhã são os magos do futuro","Gabe Newell"]
 ];
+var Q_DEF=Q.slice();
+var Q_USR=load("jv.quotes",[]);
+if(!Array.isArray(Q_USR))Q_USR=[];
+Q_USR=Q_USR.filter(function(x){return Array.isArray(x)&&typeof x[0]==="string"&&x[0].trim()}).map(function(x){return[sx(x[0].trim(),240),sx(String(x[1]||"").trim(),80)]});
+function qAll(){return Q_DEF.concat(Q_USR)}
+function qSave(){save("jv.quotes",Q_USR)}
 var SHOW_Q=load("jv.quote",true)!==false;
 function applyQuote(){var bx=$("qt")&&$("qt").parentNode;if(bx)bx.hidden=!SHOW_Q}
 var qi=-1;
-function setQ(i){$("qt").textContent="“"+Q[i][0]+"”";$("qa").textContent=Q[i][1]?"— "+Q[i][1]:""}
+function setQ(i){var all=qAll();if(!all.length)return;if(i>=all.length)i=0;$("qt").textContent="“"+all[i][0]+"”";$("qa").textContent=all[i][1]?"— "+all[i][1]:""}
 function nextQ(){
-  if(!SHOW_Q)return;
-  var n;do{n=Math.floor(Math.random()*Q.length)}while(n===qi&&Q.length>1);qi=n;
+  var all=qAll();
+  if(!SHOW_Q||!all.length)return;
+  var n;do{n=Math.floor(Math.random()*all.length)}while(n===qi&&all.length>1);qi=n;
   var box=$("qt").parentNode;
   if(reduce){setQ(n);return}
   box.classList.remove("gl");void box.offsetWidth;box.classList.add("gl");
@@ -801,7 +808,7 @@ function buildSettings(){
   z.appendChild(rw([btn("⬆️ Exportar",function(){
       sfx("backup_exportar");
       var nw=new Date(),ts=nw.getFullYear()+"-"+("0"+(nw.getMonth()+1)).slice(-2)+"-"+("0"+nw.getDate()).slice(-2)+"_"+("0"+nw.getHours()).slice(-2)+"-"+("0"+nw.getMinutes()).slice(-2);
-      var data=JSON.stringify({v:2,cfg:CFG,lists:lists,bg:BG_J,bgS:BG_S,cards:kc,trash:trash,hab:HB,dia:DI,xp:XP,xpc:XPC},null,2);
+      var data=JSON.stringify({v:2,cfg:CFG,lists:lists,bg:BG_J,bgS:BG_S,cards:kc,trash:trash,hab:HB,dia:DI,xp:XP,xpc:XPC,quotes:Q_USR},null,2);
       var a=mk("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="jade-backup-"+ts+".json";
       document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}),
     btn("⬇️ Importar",function(){imp.click()}),imp]));
@@ -825,6 +832,7 @@ function buildSettings(){
         if(Array.isArray(o.trash)){trash=o.trash.filter(function(x){return x&&typeof x.t==="string"}).slice(0,200);tsave();trender()}
         if(o.hab){HB=hClean(o.hab);hSave();hRender()}
         if(o.dia){DI=dClean(o.dia);dSave();dRender()}
+        if(Array.isArray(o.quotes)){Q_USR=o.quotes.filter(function(x){return Array.isArray(x)&&typeof x[0]==="string"&&x[0].trim()}).map(function(x){return[sx(x[0].trim(),240),sx(String(x[1]||"").trim(),80)]});qSave();nextQ()}
         if(o.xp&&typeof o.xp.t==="number"){XP={t:o.xp.t};save("jv.xp",XP);xpRender()}
         if(o.xpc&&typeof o.xpc==="object"){XPC=Object.assign({},XP_DEF,o.xpc);xpcSave()}
         BG_J=(typeof o.bg==="string"&&o.bg.indexOf("data:image/")===0&&o.bg.length<4500000)?o.bg:"";save("jade.bg",BG_J);
@@ -905,6 +913,13 @@ function buildSettings(){
             else if(ed){var mg=Array.from(new Set([].concat(ed.h||[],ds.h||[]))).sort().reverse();ed.h=mg;if(mg[0])ed.at=mg[0]}
           });
           dSave();dRender();
+        }
+        if(Array.isArray(o.quotes)){
+          o.quotes.filter(function(x){return Array.isArray(x)&&typeof x[0]==="string"&&x[0].trim()}).forEach(function(x){
+            var f=sx(x[0].trim(),240),au=sx(String(x[1]||"").trim(),80);
+            if(!Q_USR.some(function(e){return e[0]===f}))Q_USR.push([f,au]);
+          });
+          qSave();
         }
         if(o.xp&&typeof o.xp.t==="number"){XP.t=Math.max(XP.t,o.xp.t);save("jv.xp",XP);xpRender()}
         if(!BG_J&&typeof o.bg==="string"&&o.bg.indexOf("data:image/")===0&&o.bg.length<4500000){BG_J=o.bg;save("jade.bg",BG_J)}
@@ -3247,6 +3262,30 @@ function extraAjustes(){
       buildSettings();
     })
   ]));
+  var qd=mk("details","lst"),qdSm=mk("summary","","💬 Minhas frases ("+Q_USR.length+")");
+  qdSm.onclick=function(){sfx(!qd.open?"ajustes_abrir":"ajustes_fechar")};
+  qd.appendChild(qdSm);
+  var qIn=inp("Nova frase…","","",function(){}),aIn=inp("Autor (opcional)","","",function(){});
+  function addQ(){
+    var f=qIn.value.trim();if(!f)return;
+    var au=aIn.value.trim();
+    Q_USR.unshift([sx(f,240),sx(au,80)]);
+    qSave();qi=-1;setQ(Q_DEF.length);
+    sfx("cap_afflemdes");buildSettings();
+    var det=document.querySelector("#set details.lst:has(.q-ed)");if(det)det.open=true;
+  }
+  qd.appendChild(rw([qIn,aIn,btn("+ Adicionar",addQ)]));
+  if(!Q_USR.length)qd.appendChild(mk("p","note","Suas frases entram na rotação junto com as "+Q_DEF.length+" frases originais."));
+  Q_USR.forEach(function(item,idx){
+    var row=rw([
+      inp("Frase",item[0],"",function(v){item[0]=sx(v,240);qSave()}),
+      inp("Autor",item[1],"",function(v){item[1]=sx(v,80);qSave()}),
+      btn("✕",function(){sfx("lixeira");Q_USR.splice(idx,1);qSave();qi=-1;nextQ();buildSettings();var det=document.querySelector("#set details.lst:has(.q-ed)");if(det)det.open=true})
+    ]);
+    row.classList.add("q-ed");
+    qd.appendChild(row);
+  });
+  g.appendChild(qd);
   return g}
 
 document.querySelectorAll("#v-diario .dtabs .pill").forEach(function(x){x.onclick=function(){if(dTab!==x.dataset.d){dTab=x.dataset.d;dFeedAll=false;sfx(dTab);dRender()}else if(dTab==="cal"&&dFeedAll){dFeedAll=false;sfx("feed_trocar");dRender()}}});
