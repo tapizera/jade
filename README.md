@@ -49,15 +49,15 @@ Tudo fica salvo **só no seu navegador** (`localStorage`). Não existe servidor 
 
 ## 🗂️ Estrutura
 
-```
+```text
 jade/
 ├── index.html            # estrutura da página
 ├── style.css             # temas, layout e efeitos
-├── script.js             # lógica (listas, timer, temas, ajustes)
-├── manifest.webmanifest  # configuração do app instalável
-└── icons/                # ícones e favicons dos temas Jade e Safira
+├── script.js             # lógica (listas, diário, hábitos, timer, temas, ajustes)
+├── manifest.webmanifest  # configuração do app instalável (PWA)
+├── icons/                # ícones, favicons e banners dos temas Jade e Safira
+└── sons/                 # efeitos sonoros e áudios ambiente
 ```
-
 
 ## 🛣️ Próximos passos
 
