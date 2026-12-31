@@ -4,7 +4,7 @@
 ## 🍃 Jade / Safira 💎
 Painel pessoal de foco, clareza e organização, feito em **HTML, CSS e JavaScript puro** (sem frameworks), que roda direto no navegador e funciona como app no celular.
 
-🔗 **Acesse:** https://github.io
+🔗 **Acesse:** https://tapizera.github.io/jade
 
 
 ## 💡 A ideia por trás do Jade
