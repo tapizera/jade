@@ -842,7 +842,7 @@ function buildSettings(){
           if(!nl.i.length)return;
           var idx=lists.findIndex(function(el){return el.n===nl.n});
           if(idx<0){
-            if(lists.length<12)lists.splice(Math.min(pos,lists.length),0,nl);
+            if(lists.length<12)lists.unshift(nl);
             return;
           }
           if(idx!==pos&&pos<lists.length){
@@ -866,25 +866,25 @@ function buildSettings(){
         if(o.cfg){
           var nc=clean(o.cfg);
           if(!CFG.name&&nc.name)CFG.name=nc.name;
-          nc.drawers.forEach(function(nd){var i=CFG.drawers.findIndex(function(ed){return ed.n===nd.n});if(i>-1)CFG.drawers[i]=nd;else if(CFG.drawers.length<12)CFG.drawers.push(nd)});
-          nc.apps.forEach(function(na){var i=CFG.apps.findIndex(function(ea){return ea.f===na.f});if(i>-1)CFG.apps[i]=na;else if(CFG.apps.length<20)CFG.apps.push(na)});
+          nc.drawers.slice().reverse().forEach(function(nd){var i=CFG.drawers.findIndex(function(ed){return ed.n===nd.n});if(i>-1)CFG.drawers[i]=nd;else if(CFG.drawers.length<12)CFG.drawers.unshift(nd)});
+          nc.apps.slice().reverse().forEach(function(na){var i=CFG.apps.findIndex(function(ea){return ea.f===na.f});if(i>-1)CFG.apps[i]=na;else if(CFG.apps.length<20)CFG.apps.unshift(na)});
           saveCfg();
         }
         if(Array.isArray(o.cards)){
-          o.cards.filter(function(c){return c&&typeof c.se==="string"&&typeof c.en==="string"}).forEach(function(c){
-            if(kc.length<200&&!kc.some(function(ec){return ec.se===c.se&&ec.en===c.en}))kc.push({se:sx(c.se,120),en:sx(c.en,400),w:sx(c.w,80),e:sx(c.e,8)});
+          o.cards.filter(function(c){return c&&typeof c.se==="string"&&typeof c.en==="string"}).reverse().forEach(function(c){
+            if(kc.length<200&&!kc.some(function(ec){return ec.se===c.se&&ec.en===c.en}))kc.unshift({se:sx(c.se,120),en:sx(c.en,400),w:sx(c.w,80),e:sx(c.e,8)});
           });
           kSave();kReset();kRender();
         }
         if(Array.isArray(o.trash)){
-          o.trash.filter(function(x){return x&&typeof x.t==="string"}).forEach(function(x){
-            if(trash.length<200&&!trash.some(function(et){return et.t===x.t&&et.from===x.from}))trash.push(x);
+          o.trash.filter(function(x){return x&&typeof x.t==="string"}).reverse().forEach(function(x){
+            if(trash.length<200&&!trash.some(function(et){return et.t===x.t&&et.from===x.from}))trash.unshift(x);
           });
           tsave();trender();
         }
         if(o.hab){
           var nh=hClean(o.hab);
-          nh.h.forEach(function(h){if(HB.h.length<40&&!HB.h.some(function(eh){return eh.id===h.id||eh.n===h.n}))HB.h.push(h)});
+          nh.h.slice().reverse().forEach(function(h){if(HB.h.length<40&&!HB.h.some(function(eh){return eh.id===h.id||eh.n===h.n}))HB.h.unshift(h)});
           Object.keys(nh.log).forEach(function(dt){
             HB.log[dt]=HB.log[dt]||{};
             Object.keys(nh.log[dt]).forEach(function(id){
@@ -901,15 +901,15 @@ function buildSettings(){
             if(!DI.notes[dt])DI.notes[dt]=nd.notes[dt];
             else nd.notes[dt].forEach(function(m){if(!DI.notes[dt].some(function(em){return em.id===m.id||(em.t===m.t&&em.at===m.at&&((em.imgs&&em.imgs.length)||0)===((m.imgs&&m.imgs.length)||0))}))DI.notes[dt].push(m)});
           });
-          nd.rem.forEach(function(r){if(DI.rem.length<300&&!DI.rem.some(function(er){return er.id===r.id||(er.t===r.t&&er.at===r.at)}))DI.rem.push(r)});
-          nd.aff.forEach(function(a){
+          nd.rem.slice().reverse().forEach(function(r){if(DI.rem.length<300&&!DI.rem.some(function(er){return er.id===r.id||(er.t===r.t&&er.at===r.at)}))DI.rem.unshift(r)});
+          nd.aff.slice().reverse().forEach(function(a){
             var ea=DI.aff.find(function(x){return x.id===a.id||x.t===a.t});
-            if(!ea&&DI.aff.length<30)DI.aff.push(a);
+            if(!ea&&DI.aff.length<30)DI.aff.unshift(a);
             else if(ea)Object.assign(ea.r,a.r);
           });
-          (nd.des||[]).forEach(function(ds){
+          (nd.des||[]).slice().reverse().forEach(function(ds){
             var ed=DI.des.find(function(x){return x.id===ds.id||x.t===ds.t});
-            if(!ed&&DI.des.length<80)DI.des.push(ds);
+            if(!ed&&DI.des.length<80)DI.des.unshift(ds);
             else if(ed){var mg=Array.from(new Set([].concat(ed.h||[],ds.h||[]))).sort().reverse();ed.h=mg;if(mg[0])ed.at=mg[0]}
           });
           dSave();dRender();
