@@ -1002,17 +1002,18 @@ function fillListsEd(c){
       btn("✕",function(){jConfirm("Apagar a lista “"+l.n+"”"+(l.i.length?" e os "+l.i.length+" itens dela":"")+"?",function(){sfx("lixeira");lists.splice(k,1);commit();fillListsEd($("listsEd"))})})]))});
   var ft=mk("div","rw ctr"),ok=mk("button","btn","Pronto");ok.type="button";ok.onclick=togL;ft.appendChild(ok);c.appendChild(ft);
 }
-function togG(){sfx("editar");edG=!edG;$("drawers").hidden=edG;$("drawersEd").hidden=!edG;$("edG").textContent=edG?"✅":"✏️";if(edG)fillDrawersEd($("drawersEd"))}
+function togG(){sfx("editar");edG=!edG;$("drawers").hidden=edG;$("drawersEd").hidden=!edG;$("edG").textContent=edTxt(edG);if(edG)fillDrawersEd($("drawersEd"))}
 function togA(){sfx("editar");edA=!edA;$("apps").hidden=edA;$("appsEd").hidden=!edA;$("edA").textContent=edA?"✅":"✏️";if(edA)fillAppsEd($("appsEd"))}
 
-function edTxt(on){var m=matchMedia("(max-width:699px)").matches;return on?(m?"✅":"✅ Pronto"):(m?"✏️":"✏️ Editar")}
+function edTxt(on){return on?"✅ Pronto":"✏️ Editar"}
+function edListTxt(on){var m=matchMedia("(max-width:699px)").matches;return on?(m?"✅":"✅ Pronto"):(m?"✏️":"✏️ Editar")}
 function syncEdBtns(){
-  if($("edL"))$("edL").textContent=edTxt(edL);
+  if($("edL"))$("edL").textContent=edListTxt(edL);
+  if($("edG"))$("edG").textContent=edTxt(edG);
   if($("hedit"))$("hedit").textContent=edTxt(typeof hEd!=="undefined"&&hEd);
 }
 syncEdBtns();addEventListener("resize",syncEdBtns);
-function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;if($("roll"))$("roll").style.display=edL?"none":"";$("edL").textContent=edTxt(edL);if(edL)fillListsEd($("listsEd"))}
-
+function togL(){sfx("editar");edL=!edL;$("lists").hidden=edL;$("listsEd").hidden=!edL;if($("roll"))$("roll").style.display=edL?"none":"";$("edL").textContent=edListTxt(edL);if(edL)fillListsEd($("listsEd"))}
 
 if($("addL")){$("addL").textContent="+";$("addL").parentNode.appendChild($("addL"));}
 on("addL",function(){sfx("mais");if(lists.length>=25){alert("Limite de 25 listas atingido!");return}var nm=prompt("Nome da nova lista:");if(!nm||!nm.trim())return;lists.unshift({n:nm.trim().slice(0,60),i:[]});openIdx=openIdx.map(function(x){return x+1});openIdx.unshift(0);commit();if(edL)fillListsEd($("listsEd"))});
@@ -3076,9 +3077,16 @@ function dAgoTxt(dk){
   return"Há "+m+(m===1?" mês":" meses")+(r>0?" e "+r+"d":"");
 }
 var dDesEd=false;
+var dDesAsc=load("jv.desasc",false)===true;
 function dDes(b){
-  dSecHead(b,"⏳ Desde",dDesEd,function(){dDesEd=!dDesEd;dRender()});
   if(!Array.isArray(DI.des))DI.des=new Array();
+  var bOrd=null;
+  if(dDesEd&&DI.des.length>1){
+    bOrd=btn(dDesAsc?"⬆️":"⬇️",function(){dDesAsc=!dDesAsc;save("jv.desasc",dDesAsc);sfx("reordenar");dRender()});
+    bOrd.className+=" daf-ord";
+    bOrd.title=dDesAsc?"Mais antigos primeiro":"Mais recentes primeiro";
+  }
+  dSecHead(b,"⏳ Desde",dDesEd,function(){dDesEd=!dDesEd;dRender()},bOrd);
   var tk=hKey(new Date()),selDate=tk,f=mk("div","rw des-form"),t=mk("input");
   b.appendChild(mk("p","note","Registre a última vez que você fez algo importante ou esporádico (cortar o cabelo, limpar o PC, trocar filtro) e acompanhe há quanto tempo foi."));
   t.type="text";t.maxLength=160;t.placeholder="Ex.: Cortei o cabelo";t.setAttribute("aria-label","Ação");
@@ -3100,14 +3108,14 @@ function dDes(b){
   f.appendChild(t);f.appendChild(dtBtn);f.appendChild(dCapBtn(add,"Registrar"));
   b.appendChild(f);
   if(!DI.des.length)b.appendChild(mk("p","note","Nenhum marco registrado ainda ⏳"));
-  DI.des.forEach(function(item,idx){
-    var c=mk("div","daf"),h=mk("div","hl");
+  DI.des.slice().sort(function(a,b){return a.at===b.at?0:(dDesAsc?(a.at<b.at?-1:1):(a.at>b.at?-1:1))}).forEach(function(item){
+    var c=mk("div","daf"),h=mk("div","hl"),realIdx=DI.des.indexOf(item);
     if(dDesEd){
       var er=mk("div","rw"),ei=mk("input");ei.type="text";ei.maxLength=160;ei.value=item.t;
       ei.onchange=function(){var nv=ei.value.trim();if(nv){item.t=nv;dSave()}};
       var mv=mk("div","d-mv");
-      mv.appendChild(btn("▲",function(){if(idx>0){var x=DI.des.splice(idx,1).pop();DI.des.splice(idx-1,0,x);dSave();dRender()}}));
-      mv.appendChild(btn("▼",function(){if(idx<DI.des.length-1){var x=DI.des.splice(idx,1).pop();DI.des.splice(idx+1,0,x);dSave();dRender()}}));
+      mv.appendChild(btn("▲",function(){if(realIdx>0){var x=DI.des.splice(realIdx,1).pop();DI.des.splice(realIdx-1,0,x);dSave();dRender()}}));
+      mv.appendChild(btn("▼",function(){if(realIdx<DI.des.length-1){var x=DI.des.splice(realIdx,1).pop();DI.des.splice(realIdx+1,0,x);dSave();dRender()}}));
       mv.appendChild(ib("✕",function(){jConfirm("Apagar este registro?",function(){sfx("lixeira");DI.des=DI.des.filter(function(y){return y!==item});dSave();dRender()})}));
       er.appendChild(ei);er.appendChild(mv);c.appendChild(er);
       if(Array.isArray(item.h)&&item.h.length){
