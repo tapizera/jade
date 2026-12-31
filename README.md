@@ -1,8 +1,6 @@
 ![Jade](icons/banner-jade.png)
 ![Safira](icons/banner-safira.png)
 
-# 💎 Jade
-
 Painel pessoal de foco, clareza e organização, feito em **HTML, CSS e JavaScript puro** (sem frameworks), que roda direto no navegador e funciona como app no celular.
 
 🔗 **Acesse:** https://github.io
