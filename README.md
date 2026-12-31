@@ -5,13 +5,9 @@ Painel pessoal de foco, clareza e organização, feito em **HTML, CSS e JavaScri
 
 🔗 **Acesse:** https://github.io
 
----
-
 ## 💡 A ideia por trás do Jade
 
 Inspirado na ideia de ter um assistente pessoal estilo *Jarvis* aliado à atmosfera tranquila e reconfortante de clássicos como *The Legend of Zelda: Ocarina of Time* e *Super Mario 64*. O **Jade** nasceu para transformar problemas e tarefas acumuladas em algo simples, leve e silencioso — minimizando o ruído mental com um ambiente puro, calmo e objetivo.
-
----
 
 ## ✨ O que tem aqui
 
@@ -24,8 +20,6 @@ Inspirado na ideia de ter um assistente pessoal estilo *Jarvis* aliado à atmosf
 - 🍃 **Relaxar:** modo imersivo com sons ambiente combináveis (**Chuva**, **Ondas**, **Vento** e **Fogueira**) e controle de volume individual
 - 🗄️ **Gavetas:** atalhos rápidos personalizáveis com visualização em lista ou grade
 - ⚙️ **Ajustes:** personalização de nome, fundo próprio por tema, barra de navegação mobile, **🎓 Modo tutorial**, backup em `.json` e importação/exportação em Markdown (`.md`) para o **Notion**
-
----
 
 ## 🎨 Temas
 
@@ -44,13 +38,9 @@ Cada tema guarda o **seu próprio fundo** (imagem ou GIF de até 3 MB).
 - Instalável na tela inicial (PWA), com ícone próprio
 - Relógio compacto no canto superior direito
 
----
-
 ## 🔒 Privacidade
 
 Tudo fica salvo **só no seu navegador** (`localStorage`). Não existe servidor, login nem conta. Em **Ajustes → Backup** dá para exportar e importar todos os seus dados em um arquivo `.json`.
-
----
 
 ## 🗂️ Estrutura
 
@@ -63,8 +53,6 @@ jade/
 ├── icons/                # ícones, favicons e banners dos temas Jade e Safira
 └── sons/                 # efeitos sonoros e áudios ambiente
 ```
-
----
 
 ## 💚 Notas
 
