@@ -1,4 +1,7 @@
-# 💎 Jade 🍃
+<p align="center">
+  <img src="icons/banner-jade.png" alt="Jade" width="49%">
+  <img src="icons/banner-safira.png" alt="Safira" width="49%">
+</p>
 
 Painel pessoal de foco e organização, feito em **HTML, CSS e JavaScript puro** (sem frameworks), que roda direto no navegador e funciona como app no celular.
 
