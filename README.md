@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icons/banner-jade.png" alt="Jade" width="49%">
+  <img src="icons/banner-jade.png" alt="Jade" width="49%"><br>
   <img src="icons/banner-safira.png" alt="Safira" width="49%">
 </p>
 
