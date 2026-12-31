@@ -1204,7 +1204,7 @@ function jConfirm(msg,okFn,okTxt,noTxt){
   var bOk=btn(okTxt||"✓ Sim",function(){if(o.parentNode)o.remove();if(okFn)okFn()});
   bOk.className+=" hno";
   var bNo=btn(noTxt||"Cancelar",function(){o._close()});
-  r.appendChild(bOk);r.appendChild(bNo);bx.appendChild(r);
+  r.appendChild(bNo);r.appendChild(bOk);bx.appendChild(r);
 }
 function jDatePick(opt){
   opt=opt||{};
