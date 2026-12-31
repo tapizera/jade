@@ -15,7 +15,7 @@ Inspirado na ideia de ter um assistente pessoal estilo *Jarvis* aliado à atmosf
 ## ✨ O que tem aqui
 
 - 💎 **Painel:** saudação dinâmica, relógio e data, frase motivacional com efeito glitch, barra/anel de progresso geral e atalhos rápidos para **Relaxar**, **Foco e Pausa** e **Cartas Se-Então**
-- ✅ **Listas:** capture ideias e tarefas rápido, crie subitens, anexe links e imagens, acompanhe a porcentagem de conclusão, filtre itens e use a **🎡 Roleta** para decidir o que fazer agora
+- 📌 **Listas:** capture ideias e tarefas rápido, crie subitens, anexe links e imagens, acompanhe a porcentagem de conclusão, filtre itens e use a **🎡 Roleta** para decidir o que fazer agora
 - 📅 **Hábitos:** acompanhamento semanal com metas de marcação simples, quantidade ou horário limite, além de histórico e pausas
 - 📓 **Diário:** calendário com notas diárias, **🔔 Lembretes** com notificação e som, **👀 Perspectiva / Afirmações** com gráfico de evolução e **⏳ Desde** (contador de marcos e hábitos esporádicos)
 - ⏱️ **Foco e Pausa:** cronômetro personalizável (5, 15, 25, 50 min ou tempo livre) com aviso sonoro e vibração
