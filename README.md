@@ -1,7 +1,6 @@
-<p align="center">
-  <img src="icons/banner-jade.png" alt="Jade" width="49%"><br>
-  <img src="icons/banner-safira.png" alt="Safira" width="49%">
-</p>
+![Jade](icons/banner-jade.png)
+
+![Safira](icons/banner-safira.png)
 
 Painel pessoal de foco e organização, feito em **HTML, CSS e JavaScript puro** (sem frameworks), que roda direto no navegador e funciona como app no celular.
 
