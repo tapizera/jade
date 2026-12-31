@@ -37,9 +37,9 @@ Cada tema guarda o **seu próprio fundo** (imagem ou GIF de até 3 MB).
 
 ## 📱 No celular
 
-- Barra de navegação fixa embaixo: 🫧 Tema · 🍃 Relaxar · 💎 Painel · 🕸️ Grafo · ⚙️ Ajustes
-- Instalável na tela inicial (PWA), com ícone próprio
-- Relógio compacto no canto superior direito
+- Barra de navegação fixa embaixo: 🫧 Tema · 📓 Diário · 💎 Painel · 📆 Hábitos · ⚙️ Ajustes
+- Sub-abas do Diário: 🗓️ Calendário, 🔔 Lembretes, 👀 Perspectivas e ⌛ Desde
+- Instalável na tela inicial como PWA, com ícone próprio
 
 
 ## 🔒 Privacidade
