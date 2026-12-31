@@ -1,14 +1,16 @@
 ![Jade](icons/banner-jade.png)
 ![Safira](icons/banner-safira.png)
 
-## 💎 Jade / Safira 🍃
+## 🍃 Jade / Safira 💎
 Painel pessoal de foco, clareza e organização, feito em **HTML, CSS e JavaScript puro** (sem frameworks), que roda direto no navegador e funciona como app no celular.
 
 🔗 **Acesse:** https://github.io
 
+
 ## 💡 A ideia por trás do Jade
 
 Inspirado na ideia de ter um assistente pessoal estilo *Jarvis* aliado à atmosfera tranquila e reconfortante de clássicos como *The Legend of Zelda: Ocarina of Time* e *Super Mario 64*. O **Jade** nasceu para transformar problemas e tarefas acumuladas em algo simples, leve e silencioso — minimizando o ruído mental com um ambiente puro, calmo e objetivo.
+
 
 ## ✨ O que tem aqui
 
@@ -22,6 +24,7 @@ Inspirado na ideia de ter um assistente pessoal estilo *Jarvis* aliado à atmosf
 - 🗄️ **Gavetas:** atalhos rápidos personalizáveis com visualização em lista ou grade
 - ⚙️ **Ajustes:** personalização de nome, fundo próprio por tema, barra de navegação mobile, **🎓 Modo tutorial**, backup em `.json` e importação/exportação em Markdown (`.md`) para o **Notion**
 
+
 ## 🎨 Temas
 
 | Tema | Clima |
@@ -31,15 +34,18 @@ Inspirado na ideia de ter um assistente pessoal estilo *Jarvis* aliado à atmosf
 
 Cada tema guarda o **seu próprio fundo** (imagem ou GIF de até 3 MB).
 
+
 ## 📱 No celular
 
 - Barra de navegação fixa embaixo: 🫧 Tema · 🍃 Relaxar · 💎 Painel · 🕸️ Grafo · ⚙️ Ajustes
 - Instalável na tela inicial (PWA), com ícone próprio
 - Relógio compacto no canto superior direito
 
+
 ## 🔒 Privacidade
 
 Tudo fica salvo **só no seu navegador** (`localStorage`). Não existe servidor nem conta. Em **Ajustes → Backup** dá para exportar e importar tudo em um arquivo `.json`.
+
 
 ## 🗂️ Estrutura
 
@@ -51,6 +57,7 @@ jade/
 ├── manifest.webmanifest  # configuração do app instalável
 └── icons/                # ícones e favicons dos temas Jade e Safira
 ```
+
 
 ## 🛣️ Próximos passos
 
@@ -75,6 +82,7 @@ jade/
 - [x] Anexar imagem nas tarefas 🖼️
 - [x] Anexar links nas tarefas 🔗
 - [x] Notion por arquivo Markdown (exportar/importar) 📤
+
 
 ## 💚 Inspirações
 
