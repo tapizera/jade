@@ -28,35 +28,6 @@ Inspirado na ideia de ter um assistente pessoal estilo *Jarvis* aliado à atmosf
 |------|-------|
 | 🌲 **Jade** | Verde de floresta natural, com vaga-lumes voando |
 | 🫧 **Safira** | Azul profundo de fundo do mar, com bolhas subindo |
-<p align="center">
-  <img src="icons/banner-jade.png" alt="Jade" width="49%">
-  <img src="icons/banner-safira.png" alt="Safira" width="49%">
-</p>
-
-Painel pessoal de foco e organização, feito em **HTML, CSS e JavaScript puro** (sem frameworks), que roda direto no navegador e funciona como app no celular.
-
-🔗 **Acesse:** https://tapizera.github.io/jade/
-
----
-
-## ✨ O que tem aqui
-
-- 💎 **Painel:** saudação dinâmica, relógio e data, frase motivacional com efeito glitch, anel de progresso geral e atalhos rápidos para **Relaxar**, **Foco e Pausa** e **Cartas Se-Então**
-- ✅ **Minhas listas:** capture ideias e tarefas rápido, crie subitens, anexe links e imagens, acompanhe a porcentagem de cada lista e use a **🎡 Roleta** para decidir o que fazer agora
-- 📅 **Hábitos:** acompanhamento semanal com metas de marcação simples, quantidade ou horário limite, além de histórico e pausas
-- 📓 **Diário:** calendário com notas diárias, **🔔 Lembretes** com notificação e som, e **👀 Afirmações** com gráfico de evolução ao longo do tempo
-- ⏱️ **Foco e pausa:** cronômetro personalizável (5, 15, 25, 50 min ou tempo livre) com aviso sonoro e vibração
-- 🃏 **Cartas Se-Então:** planos de ação rápida (*SE acontecer X → ENTÃO faço Y*) com modos de visualização e sorteio
-- 🍃 **Relaxar:** modo imersivo com sons ambiente combináveis (**Chuva**, **Ondas**, **Vento** e **Fogueira**) e controle de volume
-- 🗄️ **Gavetas & Qual app para quê:** atalhos rápidos personalizáveis e tabela pessoal de organização
-- ⚙️ **Ajustes:** personalização de nome, fundo próprio por tema, barra de navegação mobile, **🎓 Modo tutorial**, backup em `.json` e importação/exportação em Markdown (`.md`) para o **Notion**
-
-## 🎨 Temas
-
-| Tema | Clima |
-|------|-------|
-| 🌲 **Jade** | Verde de floresta natural, com vaga-lumes voando |
-| 🫧 **Safira** | Azul profundo de fundo do mar, com bolhas subindo |
 
 Cada tema guarda o **seu próprio fundo** (imagem ou GIF de até 3 MB).
 
