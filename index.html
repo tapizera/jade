@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=3">
+<link href="https://googleapis.com" rel="stylesheet">
 
 </head>
 <body>
@@ -97,6 +98,15 @@
   </div>
 
   <div class="col">
+   <section class="panel" id="meta-box">
+     <h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+       <span>🔥 Metas</span>
+       <button class="pill" id="meta-open" type="button" style="font-size:14px;margin-left:auto">Abrir</button>
+       <button class="pill" id="edM" type="button">✏️ Editar</button>
+       <button class="pill" id="meta-add" type="button" aria-label="Nova meta">+</button>
+     </h2>
+     <div id="meta-prev" class="meta-prev"></div>
+   </section>
    <section class="panel">
      <h2 style="display:flex;justify-content:space-between;align-items:center">Gavetas <button class="pill" id="gView" type="button" style="font-size:15px;margin-left:auto;margin-right:8px" title="Mudar visualização">📋</button><button class="pill" id="edG" type="button" style="font-size:15px">✏️ Editar</button></h2>
      <div class="grid" id="drawers"></div>
@@ -137,13 +147,18 @@
 </section>
 
 
+<section id="v-metas" hidden>
+  <div id="metas-view"></div>
+</section>
+
 <section class="panel" id="v-diario" hidden>
+
   <div class="dtabs">
     <button class="pill on" data-d="cal" type="button">📅 <span class="dt-t">Calendário</button>
     <button class="pill" data-d="rem" type="button">🔔 <span class="dt-t">Lembretes</button>
     <button class="pill" data-d="aff" type="button">👀 <span class="dt-t">Perspectiva</button>
     <button class="pill" data-d="des" type="button">⏳ <span class="dt-t">Desde</button>
-  </div>
+    <button class="pill" data-d="cad" type="button">📖 <span class="dt-t">Caderno</button>
   </div>
   <div id="dbody"></div>
 </section>
