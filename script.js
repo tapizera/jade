@@ -3739,5 +3739,5 @@ new MutationObserver(aoMudar).observe(document.documentElement, { attributes: tr
 new MutationObserver(aoMudar).observe(document.body, { attributes: true });
 aoMudar();
 
-addEventListener("focusin",function(e){var t=e.target;if(t.matches&&t.matches("input,textarea,select")&&t.type!=="range")document.body.dataset.kb="1"});
-addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement;if(!a||!a.matches||!a.matches("input,textarea,select"))delete document.body.dataset.kb},150)});
+addEventListener("focusin",function(e){var t=e.target;if(t&&(t.isContentEditable||(t.matches&&t.matches("input,textarea,select")&&t.type!=="range")))document.body.dataset.kb="1"});
+addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement;if(!a||(!a.isContentEditable&&(!a.matches||!a.matches("input,textarea,select"))))delete document.body.dataset.kb},150)});
